@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Fournisseur;
+use App\Models\Transaction;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Http\Requests\TransactionRequest;
+
+class TransactionsController extends Controller
+{
+    public function __construct()
+    {
+        
+    }
+    public function index(Request $request){
+        // $search = $request->input('fournisseurs');
+        // $orders = $request->input('order', []);
+
+        $transactions = Fournisseur::select('fournisseurs.*', DB::raw('COUNT(f2.id) AS count'), DB::raw('SUM(f2.price) AS total'))
+            ->Join('transactions AS f2', 'fournisseurs.id', '=', 'f2.fournisseur_id')
+            ->groupBy('fournisseurs.id')
+            //->filter($search, $orders)
+            ->get();
+           
+        return view('transactions.index',compact('transactions'));
+    }
+    public function create($id = null){
+        if($id){
+            $fournisseurs = Fournisseur::findOrFail($id);
+            $fournisseurs = [$fournisseurs];
+        }
+        else {
+            $fournisseurs = Fournisseur::all();
+        }
+        return view('transactions.create',compact('fournisseurs','id'));
+    }
+    public function store(TransactionRequest $request){
+        Transaction::create($request->validated());
+        return redirect()->route('transactions.index')->with('succes','added succesfully');
+    }
+    public function edit(Transaction $transaction){
+        return view('transactions.edit',compact('transaction'));
+    }
+    public function update(Transaction $transaction,TransactionRequest $request){
+        $transaction->fill($request->validated())->save();
+        return redirect()->route('transactions.index')->with('succes','updated succesfully');
+    }
+    public function destroy(Transaction $transaction){
+        $transaction->delete();
+        return redirect()->route('fournisseurs.show',$transaction->fournisseur->id)->with('succes','transaction delete succesfully');
+    }
+
+
+}
