@@ -34,6 +34,8 @@ class MarqueRequest extends FormRequest
 
         if ($this->isMethod('post')) {
             $rules['image'] = 'required|image|mimes:jpg,jpeg,png|max:5000';
+        }else{
+            $rules['image'] = 'image|mimes:jpg,jpeg,png|max:5000';
         }
 
         return $rules;

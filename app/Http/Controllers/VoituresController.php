@@ -37,22 +37,22 @@ class VoituresController extends Controller
         return redirect()->route('voitures.index',$marque)->with("succes", "Voiture ".$formfields['modele']." créée avec succès pour la marque $marque->nom.");
     }
 
-    public function edit(Voiture $voiture){
-        return view('voitures.edit',compact('voiture'));
+    public function edit(Marque $marque,Voiture $voiture){
+        return view('voitures.edit_voiture',compact('marque','voiture'));
     }
 
-    public function update(VoitureUpdateRequest $request,Voiture $voiture){
+    public function update(Marque $marque,Voiture $voiture,VoitureRequest $request){
         $formfields = $request->validated();
         if ($request->hasFile('img')) {
             $formfields['img'] = $request->file('img')->store('images', 'public');
         }
         $voiture->fill($formfields)->save();
-        return redirect()->route('voitures.index')->with('succes','voiture updated succesfully');;
+        return redirect()->route('voitures.show',compact('marque','voiture'))->with('succes',"La voiture $voiture->modele a été mise à jour avec succès.");
     }
 
-    public function destroy(Voiture $voiture){
+    public function destroy(Marque $marque,Voiture $voiture){
         $voiture->delete();
-        return redirect()->route('voitures.index')->with('succes','voiture deleted succesfully');
+        return redirect()->route('voitures.index',$marque)->with('succes',"La voiture $voiture->modele supprimée avec succès.");
     }
 
 }

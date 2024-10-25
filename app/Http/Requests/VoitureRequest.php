@@ -21,30 +21,37 @@ class VoitureRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'modele'=>'required|max:50',
-            'coleur'=>'required|max:50',
-            'prix'=>'required|numeric|min:0',
-            'klm'=>'required|numeric|min:0',
-            'passagers'=>'required|numeric|min:0',
-            'bagages'=>'required|numeric|min:0',
-            'boite_vitesse'=>'required|numeric|min:0',
-            'carburant'=>'required|max:50',
-            'taxe' => 'required|date|before:tomorrow',
-            'taxe_period'=>'required|in:semestrielle,annuelle',
-            'visite_technique'=>'required|date|before:tomorrow',
-            'visite_technique_period'=>'required|in:semestrielle,annuelle',
-            'assurance'=>'required|date|before:tomorrow',
-            'assurance_period'=>'required|in:semestrielle,annuelle',
-            'reparation'=>'required|numeric|min:0',
-            'penalite'=>'required|numeric|min:0',
-            'gamme'=>'required|max:50',
-            'img'=>'required|image|mimes:jpg,jpeg,png|max:5000',
-            'marque_id'=> 'required',
-            
-            
-            
-        ];
+        
+            $rules = [
+                'modele'=>'required|max:50',
+                'coleur'=>'required|max:50',
+                'prix'=>'required|numeric|min:0',
+                'klm'=>'required|numeric|min:0',
+                'passagers'=>'required|numeric|min:0',
+                'bagages'=>'required|numeric|min:0',
+                'boite_vitesse'=>'required|numeric|min:0',
+                'carburant'=>'required|max:50',
+                'taxe' => 'required|date|before:tomorrow',
+                'taxe_period'=>'required|in:semestrielle,annuelle',
+                'visite_technique'=>'required|date|before:tomorrow',
+                'visite_technique_period'=>'required|in:semestrielle,annuelle',
+                'assurance'=>'required|date|before:tomorrow',
+                'assurance_period'=>'required|in:semestrielle,annuelle',
+                'reparation'=>'required|numeric|min:0',
+                'penalite'=>'required|numeric|min:0',
+                'gamme'=>'required|max:50',
+                'marque_id'=> 'required',
+                
+            ];
+    
+            if ($this->isMethod('post')) {
+                $rules['img'] = 'required|image|mimes:jpg,jpeg,png|max:5000';
+            }else{
+                $rules['img'] = 'image|mimes:jpg,jpeg,png|max:5000';
+            }
+
+            return $rules;
+        
     }
 
     public function messages()

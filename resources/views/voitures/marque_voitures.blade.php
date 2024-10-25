@@ -25,7 +25,7 @@
                 </div>
 
                 <div class="card-body">
-                    <img class="img-fluid  custom-img-voiture" src="{{ asset('storage/' . $voiture->img) }}" alt="voiture">
+                    <img class="img-fluid rounded custom-img-voiture" src="{{ asset('storage/' . $voiture->img) }}" alt="voiture">
                     
                 </div>
             </div>

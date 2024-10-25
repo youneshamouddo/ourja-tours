@@ -47,7 +47,7 @@
                 </div>
 
                 <div class="card-body">
-                    <img class="img-fluid   custom-img-voiture" src="{{ asset('storage/' . $marque->image) }}" alt="l'image de la marque {{$marque->nom}}">
+                    <img class="img-fluid rounded  custom-img-voiture" src="{{ asset('storage/' . $marque->image) }}" alt="l'image de la marque {{$marque->nom}}">
                 </div>
             </div>
         @endforeach

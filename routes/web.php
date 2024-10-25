@@ -58,9 +58,9 @@ Route::get('/voitures/{marque}',[VoituresController::class,'index'])->name('voit
 Route::get('/voitures/{marque}/creer',[VoituresController::class,'create'])->name('voitures.create');
 Route::get('/voitures/afficher/{marque}/{voiture}',[VoituresController::class,'show'])->name('voitures.show');
 Route::post('/voitures/{marque}/enregistrer',[VoituresController::class,'store'])->name('voitures.store');
-Route::get('/voitures/{voiture}/modifier',[VoituresController::class,'edit'])->name('voitures.edit');
-Route::put('/voitures/mise_a_jour/{voiture}',[VoituresController::class,'update'])->name('voitures.update');
-Route::delete('/voitures/supprimer/{voiture}',[VoituresController::class,'destroy'])->name('voitures.delete');
+Route::get('/voitures/{marque}/{voiture}/modifier',[VoituresController::class,'edit'])->name('voitures.edit');
+Route::put('/voitures/mise_a_jour/{marque}/{voiture}',[VoituresController::class,'update'])->name('voitures.update');
+Route::delete('/voitures/supprimer/{marque}/{voiture}',[VoituresController::class,'destroy'])->name('voitures.delete');
 
 
 
