@@ -59,6 +59,14 @@
 </div>
 
 
+
+@endsection
+
+@section('title')
+    list clients
+@endsection
+
+@section('scripts')
 <script>
     document.getElementById('clientTypeFilter').addEventListener('change', function() {
         var selectedType = this.value;
@@ -77,8 +85,4 @@
         });
     });
 </script>
-@endsection
-
-@section('title')
-    list clients
 @endsection

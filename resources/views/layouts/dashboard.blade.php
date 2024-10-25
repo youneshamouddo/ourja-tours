@@ -21,7 +21,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        
+        table td ,table th{
+            white-space: nowrap; /* Prevent text from wrapping */
+        }
                
         th.hidden-tr.sorting::before, th.hidden-tr.sorting::after, th.hidden-tr.sorting.sorting_desc::after,th.hidden-tr.sorting.sorting_asc::before{
             display: none !important;
@@ -51,6 +53,11 @@
        
        .title-hd{
         color: @yield('style','#007bff');
+       }
+
+       .custom-img-voiture{
+        height: 90%;
+        width: 100%;
        }
     
        
@@ -473,6 +480,8 @@
                 
             <!-- Footer -->
             <footer class="sticky-footer bg-danger">
+                
+
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
                       <h6 style="color: black;">  <span>Ourjatours © Best Location</span> </h6>
@@ -516,30 +525,13 @@
             </div>
         </div>
     </div>
+    
 
-    <!--modal delete-->
+    
 
-    <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Ready to Delete acoount?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">Select "Delete" below if you are ready to end your current session and delete your account.</div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <form class="ml-3" method="POST" action="{{ route('admin.destroyCurrentAdmin', Auth::user()->id) }}" style="display:inline;">
-                        @method('delete')
-                        @csrf
-                        <input class="btn btn-danger" type="submit" value="delete">
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+   
+
+    
 
     <!-- Bootstrap core JavaScript-->
     <script src="{{asset('assets/vendor/jquery/jquery.min.js')}}"></script>
@@ -574,7 +566,7 @@
         });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
-
+    @yield('scripts')
 
 
 

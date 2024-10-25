@@ -15,7 +15,7 @@ class Marque extends Model
 
     public function voitures()
     {
-        return $this->hasMany(Voiture::class, 'marque_id', 'id');
+        return $this->hasMany(Voiture::class);
     }
     
 }

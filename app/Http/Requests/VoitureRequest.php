@@ -28,15 +28,39 @@ class VoitureRequest extends FormRequest
             'klm'=>'required|numeric|min:0',
             'passagers'=>'required|numeric|min:0',
             'bagages'=>'required|numeric|min:0',
-            'boite_vitesse'=>'required|max:50',
+            'boite_vitesse'=>'required|numeric|min:0',
             'carburant'=>'required|max:50',
-            'taxe'=>'required|date',
-            'visite_technique'=>'required|max:50',
-            'assurance'=>'required|max:50',
-            'reparation'=>'required|max:50',
-            'penalite'=>'required|max:50',
+            'taxe' => 'required|date|before:tomorrow',
+            'taxe_period'=>'required|in:semestrielle,annuelle',
+            'visite_technique'=>'required|date|before:tomorrow',
+            'visite_technique_period'=>'required|in:semestrielle,annuelle',
+            'assurance'=>'required|date|before:tomorrow',
+            'assurance_period'=>'required|in:semestrielle,annuelle',
+            'reparation'=>'required|numeric|min:0',
+            'penalite'=>'required|numeric|min:0',
             'gamme'=>'required|max:50',
+            'img'=>'required|image|mimes:jpg,jpeg,png|max:5000',
+            'marque_id'=> 'required',
             
+            
+            
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'taxe.before' => 'Le champ taxe doit être une date avant demain.',
+            'visite_technique.before' => 'Le champ visite technique doit être une date avant demain.',
+            'assurance.before' => 'Le champ assurance doit être une date avant demain.',
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'klm' => 'kilométrage',
+            'img' => 'image',
         ];
     }
 }

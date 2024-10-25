@@ -47,19 +47,22 @@ Route::get('/fournisseurs/transactions/{transaction}/edit',[TransactionsControll
 Route::put('/fournisseurs/transactions/update/{transaction}',[TransactionsController::class,'update'])->name('transactions.update');
 Route::delete('/fournisseurs/transactions/delete/{transaction}',[TransactionsController::class,'destroy'])->name('transactions.delete');
 
-Route::get('/voitures/creer',[VoituresController::class,'create'])->name('voitures.create');
-Route::get('/voitures/afficher/{voiture}',[VoituresController::class,'show'])->name('voitures.show');
-Route::post('/voitures/enregistrer',[VoituresController::class,'store'])->name('voitures.store');
-Route::get('/voitures/{voiture}/modifier',[VoituresController::class,'edit'])->name('voitures.edit');
-Route::put('/voitures/mise_a_jour/{voiture}',[VoituresController::class,'update'])->name('voitures.update');
-Route::delete('/voitures/supprimer/{voiture}',[VoituresController::class,'destroy'])->name('voitures.delete');
-
 Route::get('/voitures/marques',[MarquesController::class,'index'])->name('marques.index');
 Route::get('/voitures/marques/creer',[MarquesController::class,'create'])->name('marques.create');
 Route::post('/voitures/marques/enregistrer',[MarquesController::class,'store'])->name('marques.store');
 Route::get('/voitures/marques/{marque}/modifier',[MarquesController::class,'edit'])->name('marques.edit');
 Route::put('/voitures/marques/mise_a_jour/{marque}',[MarquesController::class,'update'])->name('marques.update');
 Route::delete('/voitures/marques/supprimer/{marque}',[MarquesController::class,'destroy'])->name('marques.delete');
+
+Route::get('/voitures/{marque}',[VoituresController::class,'index'])->name('voitures.index');
+Route::get('/voitures/{marque}/creer',[VoituresController::class,'create'])->name('voitures.create');
+Route::get('/voitures/afficher/{marque}/{voiture}',[VoituresController::class,'show'])->name('voitures.show');
+Route::post('/voitures/{marque}/enregistrer',[VoituresController::class,'store'])->name('voitures.store');
+Route::get('/voitures/{voiture}/modifier',[VoituresController::class,'edit'])->name('voitures.edit');
+Route::put('/voitures/mise_a_jour/{voiture}',[VoituresController::class,'update'])->name('voitures.update');
+Route::delete('/voitures/supprimer/{voiture}',[VoituresController::class,'destroy'])->name('voitures.delete');
+
+
 
 Route::get('/option_supplementaires',[OptionsController::class,'index'])->name('options.index');
 Route::get('/option_supplementaires/create',[OptionsController::class,'create'])->name('options.create');

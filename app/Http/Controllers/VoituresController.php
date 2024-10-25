@@ -6,6 +6,7 @@ use App\Models\Voiture;
 use Illuminate\Http\Request;
 use App\Http\Requests\VoitureRequest;
 use App\Http\Requests\VoitureUpdateRequest;
+use App\Models\Marque;
 
 class VoituresController extends Controller
 {
@@ -14,23 +15,26 @@ class VoituresController extends Controller
         
     }
     
-
-    public function show(Voiture $voiture){
-        return view('voitures.show',compact('voiture'));
+    public function index(Marque $marque){
+        return view('voitures.marque_voitures',compact('marque'));
     }
 
-    public function create(){
-        return view('voitures.create');
+    public function show(Marque $marque,Voiture $voiture){
+        return view('voitures.show_voiture',compact('voiture','marque'));
+    }
+
+    public function create(Marque $marque){
+        return view('voitures.create_voiture',compact('marque'));
     } 
 
-    public function store(VoitureRequest $request){
+    public function store(VoitureRequest $request,Marque $marque){
         
         $formfields = $request->validated();
         if ($request->hasFile('img')) {
             $formfields['img'] = $request->file('img')->store('images', 'public');
         }
         Voiture::create($formfields);
-        return redirect()->route('voitures.index');
+        return redirect()->route('voitures.index',$marque)->with("succes", "Voiture ".$formfields['modele']." créée avec succès pour la marque $marque->nom.");
     }
 
     public function edit(Voiture $voiture){
