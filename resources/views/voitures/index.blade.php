@@ -1,26 +1,29 @@
 @extends('layouts.dashboard')
 @section('content')
-<div class="modal fade" id="deleteMarque" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Prêt à supprimer ?</h5>
-                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+<div class="modal fade" id="deleteMarque" tabindex="-1" role="dialog" aria-labelledby="deleteMarqueLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title font-weight-bold" id="deleteMarqueLabel">Supprimer cette marque ?</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Fermer">
                     <span aria-hidden="true">×</span>
                 </button>
             </div>
-            <div class="modal-body">Sélectionnez « Supprimer» ci-dessous si vous êtes prêt à supprimer cette marque.</div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir supprimer cette marque ? Cette action est irréversible.
+            </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" type="button" data-dismiss="modal">Anuller</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
                 <form class="delete-marque" method="POST">
                     @method('delete')
                     @csrf
-                    <input class="btn btn-danger" type="submit" value="Supprimer">
+                    <input type="submit" class="btn btn-danger" value="Supprimer">
                 </form>
             </div>
         </div>
     </div>
 </div>
+
 <div class="mx-0 d-flex justify-content-around mb-5" > 
     <a href="{{route('marques.create')}}" class="mt-3 btn btn-success">Ajouter une marque</a>
 </div>

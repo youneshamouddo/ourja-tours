@@ -78,6 +78,7 @@ Route::post('/admin/login',[AdminController::class,'login'])->name('admin.login'
 Route::post('/admin/logout',[AdminController::class,'logout'])->name('admin.logout');
 Route::get('/admins',[AdminController::class,'showAdmins'])->name('admin.showAdmins');
 Route::get('/admins/profile',[AdminController::class,'showAdmin'])->name('admin.show');
+Route::get('/admins/{admin}',[AdminController::class,'showOtherAdmin'])->name('admin.showOtherAdmin');
 Route::delete('/admins/profile/delete/{admin}',[AdminController::class,'destroyCurrentAdmin'])->name('admin.destroyCurrentAdmin');
 Route::get('admin/edit',[AdminController::class,'edit'])->name('admin.edit');
 Route::put('admin/update/{admin}',[AdminController::class,'update'])->name('admin.update');

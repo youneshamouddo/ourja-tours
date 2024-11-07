@@ -6,23 +6,28 @@
             <table class="table table-bordered table-striped">
                 <thead class="thead-dark">
                     <tr>
-                        <th>Nom</th>
-                        <th>Prenom</th>
-                        <th>Email</th>
-                        <th>Created At</th>
-                        <th>Updated At</th>
+                        <th class="bg-white border-0"></th>
+                        @foreach ($permissions as $permission)
+                            <th>{{$permission->title}}</th>
+                        @endforeach
                         
                     </tr>
                 </thead>
                 <tbody>
     @endif
                     <tr>
-                        <td>{{ $admin->nom }}</td>
-                        <td>{{ $admin->prenom }}</td>
-                        <td>{{ $admin->email }}</td>
-                        <td>{{ $admin->created_at->format('d/m/Y') }}</td>
-                        <td>{{ $admin->updated_at->format('d/m/Y') }}</td>
-                        
+                        <td>
+                            <a href="{{route('admin.showOtherAdmin',$admin)}}">
+                                {{ "$admin->nom $admin->prenom"}}
+                            </a>
+                        </td>
+                        @foreach ($permissions as $permission)
+                            @if ($admin->permissions->contains($permission->id))
+                                <td class="bg-success" ></td>
+                            @else
+                                <td class="bg-danger" ></td></td>
+                            @endif
+                        @endforeach
                     </tr>
     @if ($loop->last)
                 </tbody>
@@ -42,5 +47,5 @@
 @endsection
 
 @section('title')
-    list admins
+    Espace Admin
 @endsection

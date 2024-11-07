@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\AdminRegisterRequest;
 use App\Http\Requests\AdminUpdateRequest;
+use App\Models\Permission;
 
 class AdminController extends Controller
 {
@@ -19,24 +20,27 @@ class AdminController extends Controller
     }
 
     public function create(){
-        return view('admin.create');
+        $permissions = Permission::where('id', '!=', '1')->get();
+        return view('admin.create',compact('permissions'));
     }
 
     public function store(AdminRegisterRequest $request){
+        
         $formfields =   $request->validated();
         $formfields['type'] = 'admin';
         $formfields['password'] =  Hash::make($formfields['password']);
-        User::create($formfields);
-        return redirect()->route('admin.showAdmins')->with('succes','admin added succesfully');
+        $user = User::create($formfields);
+        if (isset($formfields['permissions'])) {
+            $user->permissions()->attach($formfields['permissions']);
+        }
+        return redirect()->route('admin.showAdmins')->with('succes','Administrateur ajouté avec succès.');
     }
 
     public function showLogin(){
         return view('admin.login');
     }
 
-    public function login(AdminLoginRequest $request)
-
-    {
+    public function login(AdminLoginRequest $request){
         
         $credentials = $request->validated();
         
@@ -79,13 +83,18 @@ class AdminController extends Controller
         $admins = User::where('type', 'admin') 
             ->where('id', '!=', Auth::id())
             ->get();
-        return view('admin.index',compact('admins'));
+        $permissions = Permission::where('id', '!=', '1')->get();
+        return view('admin.index',compact('admins','permissions'));
     }
 
     
 
     public function showAdmin(){
-        return view('admin.show');
+        return view('admin.show_current_admin');
+    }
+
+    public function showOtherAdmin(User $admin){
+        return view('admin.show_other_admin',compact('admin'));
     }
 
     public function edit(){

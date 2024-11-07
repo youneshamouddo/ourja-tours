@@ -1,5 +1,29 @@
 @extends('layouts.dashboard')
 @section('content')
+<div class="modal fade" id="deleteVoiture" tabindex="-1" role="dialog" aria-labelledby="deleteVoitureLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title font-weight-bold" id="deleteVoitureLabel">Supprimer cette voiture ?</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Fermer">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir supprimer cette voiture ? Cette action est irréversible.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                <form class="delete-marque" action="{{ route('voitures.delete', [$marque, $voiture]) }}" method="POST">
+                    @method('delete')
+                    @csrf
+                    <input type="submit" class="btn btn-danger" value="Supprimer">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="table-responsive">
     <table class="voiture-info-table table table-bordered table-striped" id="clientTable">
         <thead class="thead-dark">
@@ -46,11 +70,7 @@
 </div>
 <div class="mx-0 d-flex  mt-4">
     <a href="{{route('voitures.edit',[$marque,$voiture])}}" class="mr-4 btn btn-success">Mettre à jour les informations de cette voiture</a>
-    <form action="{{route('voitures.delete',[$marque,$voiture])}}" method="POST">
-        @method("delete")
-        @csrf
-        <input type="submit" class="btn btn-danger" value="Supprimer cette voiture">
-    </form>
+    <a class=" btn btn-danger" data-toggle="modal" data-target="#deleteVoiture">Supprimer cette voiture</a>
 </div>
 
 

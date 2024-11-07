@@ -51,4 +51,9 @@ class User extends Authenticatable
         return $this->hasOne(Client::class);
     }
 
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class, 'user_permission');
+    }
+
 }

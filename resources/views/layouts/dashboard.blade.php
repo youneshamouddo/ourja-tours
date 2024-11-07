@@ -3,8 +3,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+  
 
     <title>Ourjatours</title>
 
@@ -21,6 +20,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
+        .card {
+            border: 1px solid #ced4da; /* Border style */
+            border-radius: 0.25rem; /* Rounded corners */
+            transition: box-shadow 0.2s; /* Smooth hover effect */
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Shadow on hover */
+        }
+
+        .form-check-input {
+            margin-right: 10px; /* Space between checkbox and label */
+        }
+
+
         .voiture-info-table td ,.voiture-info-table th{
             white-space: nowrap; /* Prevent text from wrapping */
         }
@@ -52,17 +66,19 @@
        }
        
        .title-hd{
-        color: @yield('style','#007bff');
+        color: #007bff;
        }
 
        .custom-img-voiture{
         height: 90%;
         width: 100%;
        }
-    
-       
 
+       
+       
     </style>
+    @yield('styles')
+   
 
 
 
@@ -85,14 +101,17 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="index.html">
+                <a class="nav-link" href="">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
 
             <!-- Divider -->
-           
+            <hr class="sidebar-divider">
 
+            <div class="sidebar-heading">
+                Tout sur les voitures
+            </div>
           
 
             <!-- Nav Item - Pages vehicule Menu -->
@@ -110,6 +129,23 @@
                         {{-- <a class="collapse-item" href="Vehicules/categories.html">Categories </a>
                         <a class="collapse-item" href="Vehicules/liste des contrats.html">Liste des contrats </a> --}}
 
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOption" aria-expanded="true" aria-controls="collapsePages">
+                    <i class="fas fa-fw fa-list"></i>
+                    <span>option supplementaire</span>
+                </a>
+                <div id="collapseOption" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        
+                       <a class="collapse-item" href="{{route('options.index')}}">All option supplementaire</a>
+                       <a class="collapse-item" href="{{route('options.create')}}">Create option </a>
+                        
+                       
                     </div>
                 </div>
             </li>
@@ -137,42 +173,10 @@
 
 
 
-                     <!-- Nav Item - Clients Collapse Menu -->
-
-                     <li class="nav-item">
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseclients" aria-expanded="true" aria-controls="collapseclients">
-                            <i class="fa-solid fa-users"></i>
-                            <span>Clients
-                            </span>
-                        </a>
-                        <div id="collapseclients" class="collapse" aria-labelledby="headingclients" data-parent="#accordionSidebar">
-                            <div class="bg-white py-2 collapse-inner rounded">
-                                
-                                <a class="collapse-item" href="{{route('clients.showClients')}}">Liste des clients</a>
-                                
-                                
-                                
-                        </div>
-                    </div></li>
+                     
 
 
-                     <!-- Nav Item - agences Collapse Menu -->
-
-                     <li class="nav-item">
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseagences" aria-expanded="true" aria-controls="collapseagences">
-                            <i class="fa-solid fa-building"></i>
-                            <span>agence
-                            </span>
-                        </a>
-                        <div id="collapseagences" class="collapse" aria-labelledby="headingagences" data-parent="#accordionSidebar">
-                            <div class="bg-white py-2 collapse-inner rounded">
-                                
-                                <a class="collapse-item" href="agence/Liste des agences.html">Liste des agences</a>
-                                <a class="collapse-item" href="agence/nouvelle agence.html">nouvelle  agence</a>
-                                
-                                
-                        </div>
-                    </div></li>
+                     
 
 
 
@@ -181,7 +185,7 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                state vehicule
+                Tout sur les utilisateurs
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
@@ -194,57 +198,39 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         
                         
-                        <a class="collapse-item" href="{{route('admin.showAdmins')}}">list admins</a>
-                        <a class="collapse-item" href="{{route('admin.create')}}">Add admin</a>
+                        <a class="collapse-item" href="{{route('admin.showAdmins')}}">Espace Admin</a>
+                        <a class="collapse-item" href="{{route('admin.create')}}">Crée un compte admin</a>
                         
                        
                     </div>
                 </div>
             </li>
 
-            <!-- Nav charge - Charts -->
-            {{-- <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseEntretien" aria-expanded="true" aria-controls="collapseEntretien">
-                    <i class="fa-solid fa-arrows-spin"></i>
-                    <span>charge</span>
-                </a>
-                <div id="collapseEntretien" class="collapse" aria-labelledby="headingEntretien" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        
-                        <a class="collapse-item" href="charge/charge voiture.html">charge voiture</a>
-                        <a class="collapse-item" href="charge/charge bureau.html">charge bureau</a>
-                       
-                        
-                       
-                    </div>
-                </div>
-            </li> --}}
-
-            <!-- Nav Item - Tables -->
-            {{-- <li class="nav-item">
-                <a class="nav-link" href="option supplementaire.html">
-                    <i class="fas fa-fw fa-cogs"></i>
-                    <span>Tables</span></a>
-            </li> --}}
+            <!-- Nav Item - Clients Collapse Menu -->
 
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOption" aria-expanded="true" aria-controls="collapsePages">
-                    <i class="fas fa-fw fa-list"></i>
-                    <span>option supplementaire</span>
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseclients" aria-expanded="true" aria-controls="collapseclients">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Clients
+                    </span>
                 </a>
-                <div id="collapseOption" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                <div id="collapseclients" class="collapse" aria-labelledby="headingclients" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         
-                       <a class="collapse-item" href="{{route('options.index')}}">All option supplementaire</a>
-                       <a class="collapse-item" href="{{route('options.create')}}">Create option </a>
+                        <a class="collapse-item" href="{{route('clients.showClients')}}">Liste des clients</a>
                         
-                       
-                    </div>
+                        
+                        
                 </div>
-            </li>
-
+            </div></li>
 
             
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">
+                autres
+            </div>
 
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFournisseurs" aria-expanded="true" aria-controls="collapsePages">
@@ -261,45 +247,12 @@
                 </div>
             </li>
 
-            {{-- <li class="nav-item">
-                <a class="nav-link" href="Statistiques.html">
-                    <i class="fas fa-fw fa-chart-area"></i>
-                    <span>Statistiques</span></a>
-            </li> --}}
-
-            {{-- <hr class="sidebar-divider"> --}}
-
-            <!-- Nav Item - papers -->
-
-            {{-- <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePaper" aria-expanded="true" aria-controls="collapsePaper">
-                    <i class="fa-solid fa-paperclip"></i>
-                    <span>Paper</span>
-                </a>
-                <div id="collapsePaper" class="collapse" aria-labelledby="headingPaper" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        
-                        <a class="collapse-item" href="Papier/Devis.html">Devis</a>
-                        <a class="collapse-item" href="Papier/contracts.html">contrats</a>
-                        <a class="collapse-item" href="Papier/Factures.html">Factures</a>
-                        <a class="collapse-item" href="Papier/infractions.html">infractions</a>
-                       
-                        
-                       
-                    </div>
-                </div>
-            </li> --}}
-
-
-
-
-
-
-
 
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
+
+            
 
             <!-- Sidebar Toggler (Sidebar) -->
             <div class="text-center d-none d-md-inline">
@@ -357,59 +310,7 @@
                             </div>
                         </li>
 
-                        <!-- Nav Item - Alerts -->
-                        {{-- <li class="nav-item dropdown no-arrow mx-1">
-                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-bell fa-fw"></i>
-                                <!-- Counter - Alerts -->
-                                <span class="badge badge-danger badge-counter">3+</span>
-                            </a>
-                            <!-- Dropdown - Alerts -->
-                            <div  class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="alertsDropdown">
-                                <h6 class="dropdown-header">
-                                    Alerts Center
-                                </h6>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-primary">
-                                            <i class="fas fa-file-alt text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 12, 2019</div>
-                                        <span class="font-weight-bold">A new monthly report is ready to download!</span>
-                                    </div>
-                                </a>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-success">
-                                            <i class="fas fa-donate text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 7, 2019</div>
-                                        $290.29 has been deposited into your account!
-                                    </div>
-                                </a>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-warning">
-                                            <i class="fas fa-exclamation-triangle text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 2, 2019</div>
-                                        Spending Alert: We've noticed unusually high spending for your account.
-                                    </div>
-                                </a>
-                                <a class="dropdown-item text-center small text-gray-500" href="#">Show All Alerts</a>
-                            </div>
-                        </li> --}}
-
-                        <!-- Nav Item - Messages -->
                         
-
-                        {{-- <div class="topbar-divider d-none d-sm-block"></div> --}}
 
                         <!-- Nav Item - User Information -->
                         <li class="nav-item dropdown no-arrow">
@@ -486,11 +387,7 @@
                     <div class="copyright text-center my-auto">
                       <h6 style="color: black;">  <span>Ourjatours © Best Location</span> </h6>
                     </div>
-                    {{-- <div class="footer-icon">
-                         <a href="#"> <i class="fa-brands fa-instagram"> </i> </a>
-                         <a href="#"> <i class="fa-brands fa-facebook"> </i> </a>
-                         <a href="#"> <i class="fa-brands fa-tiktok"> </i> </a>
-                    </div> --}}
+                    
                 </div>
             </footer>
             <!-- End of Footer -->
