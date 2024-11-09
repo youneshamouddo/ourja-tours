@@ -22,18 +22,19 @@ class FournisseursController extends Controller
        return view('fournisseurs.show',compact('fournisseur'));
    }
    public function store(FournisseurRequest $request){
-       Fournisseur::create($request->validated());
-       return redirect()->route('transactions.index')->with('succes','added succesfully');
+       $fournisseur = Fournisseur::create($request->validated());
+       $id = $fournisseur->id;
+       return redirect()->route('transactions.create',compact('id'))->with('succes','Fournisseur ajouté avec succès.');
    }
    public function edit(Fournisseur $fournisseur){
        return view('fournisseurs.edit',compact('fournisseur'));
    }
    public function update(FournisseurRequest $request,Fournisseur $fournisseur){
        $fournisseur->fill($request->validated())->save();
-       return redirect()->route('fournisseurs.show',$fournisseur)->with('succes','updated succesfully');
+       return redirect()->route('fournisseurs.show',$fournisseur)->with('succes',"Les informations du fournisseur mises à jour avec succès");
    }
    public function destroy(Fournisseur $fournisseur){
        $fournisseur->delete();
-       return redirect()->route('transactions.index')->with('succes','deleted succesfully');
+       return redirect()->route('transactions.index')->with('succes',"Le fournisseur $fournisseur->name supprimé avec succès.");
    }
 }

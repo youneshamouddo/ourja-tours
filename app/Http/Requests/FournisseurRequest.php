@@ -30,4 +30,12 @@ class FournisseurRequest extends FormRequest
             
         ];
     }
+
+    public function attributes()
+    {
+        return [
+            'fournisseurs' => 'type de fournisseur',
+            'name' => 'nom',
+        ];
+    }
 }

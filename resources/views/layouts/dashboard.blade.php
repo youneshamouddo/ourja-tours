@@ -19,61 +19,9 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}">
     <style>
-        .card {
-            border: 1px solid #ced4da; /* Border style */
-            border-radius: 0.25rem; /* Rounded corners */
-            transition: box-shadow 0.2s; /* Smooth hover effect */
-        }
-
-        .card:hover {
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Shadow on hover */
-        }
-
-        .form-check-input {
-            margin-right: 10px; /* Space between checkbox and label */
-        }
-
-
-        .voiture-info-table td ,.voiture-info-table th{
-            white-space: nowrap; /* Prevent text from wrapping */
-        }
-               
-        th.hidden-tr.sorting::before, th.hidden-tr.sorting::after, th.hidden-tr.sorting.sorting_desc::after,th.hidden-tr.sorting.sorting_asc::before{
-            display: none !important;
-           
-        }
-
-        .navbar-nav{
-           background: black;
-        }
-
-       .navbar {
-           background: black;
-       } 
-
-       .footer-icon{
-           display: flex;
-          justify-content: center;
-           
-       }
-
-       .footer-icon a{
-           text-decoration: none;
-           padding: 10px;
-           color: black;
-           font-size: 20px;
-       }
-       
-       .title-hd{
-        color: #007bff;
-       }
-
-       .custom-img-voiture{
-        height: 90%;
-        width: 100%;
-       }
-
+        
        
        
     </style>
@@ -240,8 +188,8 @@
                 <div id="collapseFournisseurs" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         
-                        <a class="collapse-item" href="{{route('transactions.index')}}">All Transactions</a>
-                        <a class="collapse-item" href="{{route('transactions.create')}}">Add Transactions</a>
+                        <a class="collapse-item" href="{{route('transactions.index')}}">Toutes les transactions</a>
+                        <a class="collapse-item" href="{{route('transactions.create')}}">Ajouter des transactions</a>
                         
                     </div>
                 </div>
@@ -316,24 +264,20 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->prenom  }} {{ Auth::user()->nom  }}</span>
-                                <img class="img-profile rounded-circle" src="{{ asset('assets/img/undraw_profile.svg') }}">
+                                <img class="img-profile rounded-circle" src="{{ asset('assets/img/profile.png') }}">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="{{route('admin.show')}}">
+                                <a class="dropdown-item" href="">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
+                                    Profil
                                 </a>
-                                {{-- <a class="dropdown-item" href="#">
-                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Settings
-                                </a> --}}
                                
                                 <div class="dropdown-divider"></div>
-                                <div class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <a class="dropdown-item " href="#" data-toggle="modal" data-target="#logoutModal">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    <a href="#">Logout</a>
-                                </div>
+                                    Se déconnecter
+                                </a>
                             </div>
                         </li>
 
@@ -406,22 +350,23 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <h5 class="modal-title" id="exampleModalLabel">Prêt à partir ?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Fermer">
                         <span aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-body">Sélectionnez « Se déconnecter » ci-dessous si vous êtes prêt à mettre fin à votre session actuelle.</div>
                 <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Annuler</button>
                     <form method="POST" action="{{route('admin.logout')}}">
                         @csrf
-                        <input class="btn btn-primary" type="submit" value="Logout">
+                        <input class="btn btn-primary" type="submit" value="Se déconnecter">
                     </form>
                 </div>
             </div>
         </div>
     </div>
+    
     
 
     

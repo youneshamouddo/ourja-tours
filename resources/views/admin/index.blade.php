@@ -37,8 +37,11 @@
 @empty
     <div class="row justify-content-center" style="height: 100vh;">
         <div class="col-md-6 text-center align-self-center">
-            <h1 class="display-4">No admins</h1>
-            <p class="lead">You are the only admin in ourja tours,<a href="{{route('admin.create')}}">add admin</a></p>
+            <h1 class="display-5">Aucun administrateur</h1>
+            <p class="lead">
+                Vous êtes le seul administrateur de Ourja Tours. 
+                <a href="{{ route('admin.create') }}">Ajouter un administrateur</a>
+            </p>
         </div>
     </div>
 @endforelse

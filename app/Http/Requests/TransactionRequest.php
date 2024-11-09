@@ -26,4 +26,11 @@ class TransactionRequest extends FormRequest
             'fournisseur_id'=>'required'
         ];
     }
+
+    public function attributes()
+    {
+        return [
+            'price'=>'prix',
+        ];
+    }
 }

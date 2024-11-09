@@ -15,13 +15,9 @@ class TransactionsController extends Controller
         
     }
     public function index(Request $request){
-        // $search = $request->input('fournisseurs');
-        // $orders = $request->input('order', []);
-
         $transactions = Fournisseur::select('fournisseurs.*', DB::raw('COUNT(f2.id) AS count'), DB::raw('SUM(f2.price) AS total'))
             ->Join('transactions AS f2', 'fournisseurs.id', '=', 'f2.fournisseur_id')
             ->groupBy('fournisseurs.id')
-            //->filter($search, $orders)
             ->get();
            
         return view('transactions.index',compact('transactions'));
@@ -34,22 +30,25 @@ class TransactionsController extends Controller
         else {
             $fournisseurs = Fournisseur::all();
         }
+        if(!count($fournisseurs)>0){
+            return redirect()->route('fournisseurs.create');
+        }
         return view('transactions.create',compact('fournisseurs','id'));
     }
     public function store(TransactionRequest $request){
-        Transaction::create($request->validated());
-        return redirect()->route('transactions.index')->with('succes','added succesfully');
+        $transaction = Transaction::create($request->validated());
+        return redirect()->route('transactions.index')->with('succes',"La transaction a été ajoutée avec succès au fournisseur"." ".$transaction->fournisseur->name);
     }
     public function edit(Transaction $transaction){
         return view('transactions.edit',compact('transaction'));
     }
     public function update(Transaction $transaction,TransactionRequest $request){
         $transaction->fill($request->validated())->save();
-        return redirect()->route('transactions.index')->with('succes','updated succesfully');
+        return redirect()->route('fournisseurs.show',$transaction->fournisseur->id)->with('succes','Transaction mise à jour avec succès');
     }
     public function destroy(Transaction $transaction){
         $transaction->delete();
-        return redirect()->route('fournisseurs.show',$transaction->fournisseur->id)->with('succes','transaction delete succesfully');
+        return redirect()->route('fournisseurs.show',$transaction->fournisseur->id)->with('succes','Transaction supprimée avec succès du fournisseur'.' '.$transaction->fournisseur->name);
     }
 
 

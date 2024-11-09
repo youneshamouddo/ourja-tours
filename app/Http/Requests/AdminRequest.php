@@ -2,9 +2,10 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class AdminRegisterRequest extends FormRequest
+class AdminRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -21,13 +22,28 @@ class AdminRegisterRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $userId = $this->route('admin');
+        $rules = [
             'nom'=>'required|string|max:20',
             'prenom'=>'required|string|max:20',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:6|confirmed',
             'permissions.*' => 'exists:permissions,id|not_in:1',
         ];
+
+        if ($this->isMethod('post')) {
+            $rules['email']='required|string|email|max:255|unique:users';
+            $rules['password'] = 'required|string|min:6|confirmed';
+        }else{
+            $rules['email']= [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users')->ignore($userId)
+            ];
+            $rules['password'] = 'nullable|string|min:6|confirmed';
+        }
+
+        return $rules;
     }
 
     public function messages()

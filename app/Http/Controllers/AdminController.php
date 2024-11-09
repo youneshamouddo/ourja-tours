@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Http\Requests\AdminRegisterRequest;
+use App\Http\Requests\AdminRequest;
 use App\Http\Requests\AdminUpdateRequest;
 use App\Models\Permission;
 
@@ -24,7 +24,7 @@ class AdminController extends Controller
         return view('admin.create',compact('permissions'));
     }
 
-    public function store(AdminRegisterRequest $request){
+    public function store(AdminRequest $request){
         
         $formfields =   $request->validated();
         $formfields['type'] = 'admin';
@@ -74,9 +74,9 @@ class AdminController extends Controller
         $clients = User::where('type', 'client')->get();
         return view('client.clients',compact('clients'));
     }
-    public function destroy(User $client){
-        $client->delete();
-        return redirect()->route('clients.showClients')->with('succes','client deleted succesfully');
+    public function destroy(User $admin){
+        $admin->delete();
+        return redirect()->route('admin.showAdmins')->with('succes',"L'administrateur $admin->prenom a été supprimé avec succès.");
     }
 
     public function showAdmins(){
@@ -97,21 +97,21 @@ class AdminController extends Controller
         return view('admin.show_other_admin',compact('admin'));
     }
 
-    public function edit(){
-        return view('admin.edit');
+    public function edit(User $admin){
+        $permissions = Permission::where('id', '!=', '1')->get();
+        return view('admin.edit',compact('admin','permissions'));
     }
 
-    public function update(AdminUpdateRequest $request,User $admin){
+    public function update(AdminRequest $request,User $admin){
         $validatedData = $request->validated();
         if (empty($validatedData['password'])) {
             unset($validatedData['password']);
         }else{
             $validatedData['password']= Hash::make( $validatedData['password']);
         }
-
-        
         $admin->fill($validatedData)->save();
-        return redirect()->route('admin.show')->with('succes', 'Profile updated successfully.');
+        $admin->permissions()->sync($request->permissions ?? []);
+        return redirect()->route('admin.showOtherAdmin',$admin)->with('succes', 'Les informations de cet administrateur ont été mises à jour avec succès.');
     }
 
     public function destroyCurrentAdmin(Request $request,User $admin){

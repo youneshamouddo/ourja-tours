@@ -14,7 +14,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
-                <form method="POST" action="{{ route('admin.destroyCurrentAdmin', Auth::user()->id) }}" style="display:inline;">
+                <form method="POST" action="{{ route('admin.deleteAdmin', $admin) }}" style="display:inline;">
                     @method('delete')
                     @csrf
                     <input type="submit" class="btn btn-danger" value="Supprimer">
@@ -51,16 +51,18 @@
             <h5 class="text-secondary d-inline">Mis à jour le :</h5>
             <span class="font-weight-bold ml-2">{{ $admin->updated_at->format('d/m/Y') }}</span>
         </div>
+
         
         <div class="mt-4 d-flex">
-            <a href="{{ route('admin.edit') }}" class="btn btn-primary mr-3" >Modifier votre profil</a>
-            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" >Supprimer votre profil</button>
+            <a href="{{ route('admin.edit', $admin) }}" class="btn btn-primary mr-3">Modifier cet administrateur</a>
+            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal">Supprimer cet administrateur</button>
         </div>
+        
     </div>
 </div>
 
 @endsection
 
 @section('title')
-Profil : {{ $admin->prenom }} {{ $admin->nom }}
+Les informations de l'administrateur : {{ "$admin->prenom $admin->nom" }}
 @endsection

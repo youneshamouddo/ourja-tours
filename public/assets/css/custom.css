@@ -1,0 +1,53 @@
+.card {
+    border: 1px solid #ced4da; /* Border style */
+    border-radius: 0.25rem; /* Rounded corners */
+    transition: box-shadow 0.2s; /* Smooth hover effect */
+}
+
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Shadow on hover */
+}
+
+.form-check-input {
+    margin-right: 10px; /* Space between checkbox and label */
+}
+
+
+.voiture-info-table td ,.voiture-info-table th{
+    white-space: nowrap; /* Prevent text from wrapping */
+}
+       
+th.hidden-tr.sorting::before, th.hidden-tr.sorting::after, th.hidden-tr.sorting.sorting_desc::after,th.hidden-tr.sorting.sorting_asc::before{
+    display: none !important;
+   
+}
+
+.navbar-nav{
+   background: black;
+}
+
+.navbar {
+   background: black;
+} 
+
+.footer-icon{
+   display: flex;
+  justify-content: center;
+   
+}
+
+.footer-icon a{
+   text-decoration: none;
+   padding: 10px;
+   color: black;
+   font-size: 20px;
+}
+
+.title-hd{
+color: #007bff;
+}
+
+.custom-img-voiture{
+height: 90%;
+width: 100%;
+}

@@ -7,9 +7,7 @@
     <form method="POST" action="{{ route('voitures.store',$marque) }}" class="w-75 mx-auto" enctype="multipart/form-data">
         @csrf
         
-        <div class="form-group">
-            <input  type="text" class="d-none form-control"  name="marque_id" value="{{$marque->id}}">
-        </div>
+        
 
         <div class="form-group">
             <label for="model">Le modele:</label>

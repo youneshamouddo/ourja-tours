@@ -101,5 +101,5 @@
 @endsection
 
 @section('title')
-    Espace Admin
+    Créer un compte administrateur
 @endsection

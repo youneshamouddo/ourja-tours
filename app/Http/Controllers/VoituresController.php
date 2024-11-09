@@ -30,6 +30,7 @@ class VoituresController extends Controller
     public function store(VoitureRequest $request,Marque $marque){
         
         $formfields = $request->validated();
+        $formfields['marque_id'] = $marque->id;
         if ($request->hasFile('img')) {
             $formfields['img'] = $request->file('img')->store('images', 'public');
         }
@@ -43,6 +44,7 @@ class VoituresController extends Controller
 
     public function update(Marque $marque,Voiture $voiture,VoitureRequest $request){
         $formfields = $request->validated();
+        $formfields['marque_id'] = $marque->id;
         if ($request->hasFile('img')) {
             $formfields['img'] = $request->file('img')->store('images', 'public');
         }

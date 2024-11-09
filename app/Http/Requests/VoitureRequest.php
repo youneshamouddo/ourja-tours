@@ -40,7 +40,6 @@ class VoitureRequest extends FormRequest
                 'reparation'=>'required|numeric|min:0',
                 'penalite'=>'required|numeric|min:0',
                 'gamme'=>'required|max:50',
-                'marque_id'=> 'required',
                 
             ];
     

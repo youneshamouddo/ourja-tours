@@ -10,7 +10,7 @@
         
         <div class="form-group">
             <label for="nom">Nom de la marque:</label>
-            <input placeholder="Entrer le nom de la marque" type="text" class="form-control" id="nom" name="nom" value="{{$marque->nom}}">
+            <input placeholder="Entrer le nom de la marque" type="text" class="form-control" id="nom" name="nom" value="{{old("nom",$marque->nom)}}">
         </div>
         <div class="form-group">
             <label for="image">L'image de la marque:</label>
