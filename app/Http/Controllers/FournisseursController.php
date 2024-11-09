@@ -12,7 +12,7 @@ class FournisseursController extends Controller
 {
     public function __construct()
     {
-        
+        $this->middleware(['auth', 'admin','can:access-fournisseur']);
     }
    public function create(){
        return view('fournisseurs.create');

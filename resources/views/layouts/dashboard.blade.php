@@ -180,20 +180,23 @@
                 autres
             </div>
 
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFournisseurs" aria-expanded="true" aria-controls="collapsePages">
-                    <i class="fa-solid fa-box"></i>
-                    <span>fourniseures</span>
-                </a>
-                <div id="collapseFournisseurs" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        
-                        <a class="collapse-item" href="{{route('transactions.index')}}">Toutes les transactions</a>
-                        <a class="collapse-item" href="{{route('transactions.create')}}">Ajouter des transactions</a>
-                        
+            @can('access-fournisseur')
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFournisseurs" aria-expanded="true" aria-controls="collapsePages">
+                        <i class="fa-solid fa-box"></i>
+                        <span>fourniseures</span>
+                    </a>
+                    <div id="collapseFournisseurs" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                        <div class="bg-white py-2 collapse-inner rounded">
+                            
+                            <a class="collapse-item" href="{{route('transactions.index')}}">Toutes les transactions</a>
+                            <a class="collapse-item" href="{{route('transactions.create')}}">Ajouter des transactions</a>
+                            
+                        </div>
                     </div>
-                </div>
-            </li>
+                </li>
+            @endcan
+            
 
 
 

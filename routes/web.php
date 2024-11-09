@@ -28,7 +28,7 @@ Route::prefix('fournisseurs')->name('fournisseurs.')->group(function() {
 
 
 Route::prefix('fournisseurs/transactions')->name('transactions.')->group(function() {
-    Route::get('/', [TransactionsController::class, 'index'])->name('index');
+    Route::get('/', [TransactionsController::class, 'index'])->name('index')->can('access-fournisseur');;
     Route::get('create/{id?}', [TransactionsController::class, 'create'])->name('create');
     Route::post('store', [TransactionsController::class, 'store'])->name('store');
     Route::get('{transaction}/edit', [TransactionsController::class, 'edit'])->name('edit');

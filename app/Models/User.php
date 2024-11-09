@@ -56,4 +56,9 @@ class User extends Authenticatable
         return $this->belongsToMany(Permission::class, 'user_permission');
     }
 
+    public function isSuperUser()
+    {
+        return $this->permissions->contains(1);
+    }
+
 }

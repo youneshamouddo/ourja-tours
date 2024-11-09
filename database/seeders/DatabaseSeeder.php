@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
+use App\Models\Permission;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -15,12 +17,13 @@ class DatabaseSeeder extends Seeder
     {
         // \App\Models\User::factory(10)->create();
 
-        \App\Models\User::create([
-            'nom' => 'hamouddo',
-            'prenom' => 'younes',
+        $user = User::create([
+            'nom' => 'Hamouddo',
+            'prenom' => 'Younes',
             'email' => 'younessehamouddo@gmail.com',
             'password' => Hash::make('615615615'),
             'type' => 'admin',
-         ]);
+        ]);
+        $user->permissions()->attach(1);
     }
 }

@@ -10,7 +10,6 @@
                         @foreach ($permissions as $permission)
                             <th>{{$permission->title}}</th>
                         @endforeach
-                        
                     </tr>
                 </thead>
                 <tbody>

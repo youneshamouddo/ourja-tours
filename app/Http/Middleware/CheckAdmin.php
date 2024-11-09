@@ -16,15 +16,9 @@ class CheckAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check()) {
-           if( Auth::user()->type === 'admin'){
+        if( Auth::user()->type === 'admin'){
             return $next($request);
-           }
-           return abort(403, 'Unauthorized');
         }
-       
-        return redirect()->route('admin.showLogin');
-        
-        
+        return abort(403, 'Unauthorized');
     }
 }

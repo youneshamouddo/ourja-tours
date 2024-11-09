@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\CheckAdmin;
 use App\Http\Middleware\Guest;
 
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
@@ -69,7 +70,6 @@ class Kernel extends HttpKernel
     ];
 
     protected $routeMiddleware = [
-        
-        
+        'admin'=>CheckAdmin::class,
     ];
 }

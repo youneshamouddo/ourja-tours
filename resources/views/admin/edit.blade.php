@@ -74,7 +74,7 @@
         <small class="form-text text-muted">Choisissez les autorisations pour ce compte administrateur.</small>
     </div>
 
-    <button type="submit" class="btn btn-primary">Mettre à jour le profil</button>
+    <button type="submit" class="btn btn-primary">Mettre à jour les informations</button>
 </form>
 @endsection
 

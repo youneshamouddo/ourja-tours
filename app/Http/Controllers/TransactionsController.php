@@ -12,7 +12,7 @@ class TransactionsController extends Controller
 {
     public function __construct()
     {
-        
+        $this->middleware(['auth', 'admin']);
     }
     public function index(Request $request){
         $transactions = Fournisseur::select('fournisseurs.*', DB::raw('COUNT(f2.id) AS count'), DB::raw('SUM(f2.price) AS total'))
