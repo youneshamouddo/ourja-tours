@@ -25,5 +25,13 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('access-fournisseur', function (User $admin) {
             return $admin->isSuperUser() || $admin->permissions->contains(3);
         });
+
+        Gate::define('access-vehicules', function (User $admin) {
+            return $admin->isSuperUser() || $admin->permissions->contains(2);
+        });
+
+        Gate::define('access-admins', function (User $admin) {
+            return $admin->isSuperUser() || $admin->permissions->contains(4);
+        });
     }
 }

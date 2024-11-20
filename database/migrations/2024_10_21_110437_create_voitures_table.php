@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('voitures', function (Blueprint $table) {
             $table->id();
             $table->string('modele');
+            $table->string('immatriculation');
             $table->string('coleur');
             $table->string('prix');
             $table->string('klm');
@@ -32,6 +33,7 @@ return new class extends Migration
             $table->string('assurance_period');
             $table->string('taxe_period');
             $table->foreignId('marque_id')->constrained('marques')->onDelete('cascade');
+            $table->foreignId('fournisseur_id')->nullable()->constrained('fournisseurs')->onDelete('cascade');
             $table->timestamps();
         });
     }

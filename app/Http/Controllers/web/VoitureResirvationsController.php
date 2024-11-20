@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\web;
 
-use App\Http\Requests\StatutRequest;
 use App\Models\Client;
 use App\Models\Voiture;
-use App\Models\VoitureResirvation;
 use Illuminate\Http\Request;
+use App\Models\VoitureResirvation;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StatutRequest;
 
 class VoitureResirvationsController extends Controller
 {

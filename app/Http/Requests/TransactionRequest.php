@@ -23,7 +23,7 @@ class TransactionRequest extends FormRequest
     {
         return [
             'price'=>'required|numeric|min:0',
-            'fournisseur_id'=>'required'
+            'voiture_id'=>'required'
         ];
     }
 

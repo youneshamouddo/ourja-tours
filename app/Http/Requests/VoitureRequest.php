@@ -31,6 +31,7 @@ class VoitureRequest extends FormRequest
                 'bagages'=>'required|numeric|min:0',
                 'boite_vitesse'=>'required|numeric|min:0',
                 'carburant'=>'required|max:50',
+                'immatriculation'=>'required|max:50',
                 'taxe' => 'required|date|before:tomorrow',
                 'taxe_period'=>'required|in:semestrielle,annuelle',
                 'visite_technique'=>'required|date|before:tomorrow',
@@ -40,6 +41,11 @@ class VoitureRequest extends FormRequest
                 'reparation'=>'required|numeric|min:0',
                 'penalite'=>'required|numeric|min:0',
                 'gamme'=>'required|max:50',
+                'fournisseur_id' => [
+                    'nullable',
+                    'numeric',
+                    'exists:fournisseurs,id'
+                ],
                 
             ];
     
@@ -68,5 +74,26 @@ class VoitureRequest extends FormRequest
             'klm' => 'kilométrage',
             'img' => 'image',
         ];
+    }
+
+    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
+    {
+        // Check if the request is an API request
+        if ($this->isApiRequest()) {
+            throw new \Illuminate\Validation\ValidationException($validator, response()->json([
+                'success' => false,
+                'message' => 'Validation failed.',
+                'errors' => $validator->errors()
+            ], 422));
+        }
+    
+        // If it's not an API request, use the default behavior (which might redirect, etc.)
+        parent::failedValidation($validator);
+    }
+    
+    protected function isApiRequest()
+    {
+        // Check if the request is intended for the API (you can customize this based on your app's configuration)
+        return $this->is('api/*');
     }
 }

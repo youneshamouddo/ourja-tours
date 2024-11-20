@@ -1,14 +1,20 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\web;
 
-use App\Http\Requests\MarqueRequest;
 use App\Models\Marque;
-
 use Illuminate\Http\Request;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\MarqueRequest;
 
 class MarquesController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'admin','can:access-vehicules']);
+    }
+
     public function index(){
         $marques = Marque::all();
         return view('voitures.index',compact('marques'));
@@ -46,4 +52,4 @@ class MarquesController extends Controller
     }
 
     
-}   
+}

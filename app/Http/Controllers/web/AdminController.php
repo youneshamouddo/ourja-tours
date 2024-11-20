@@ -1,21 +1,23 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\web;
 
-use App\Http\Requests\AdminLoginRequest;
 use App\Models\User;
+use App\Models\Permission;
 use Illuminate\Http\Request;
+use App\Http\Requests\AdminRequest;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Http\Requests\AdminRequest;
+use App\Http\Requests\AdminLoginRequest;
 use App\Http\Requests\AdminUpdateRequest;
-use App\Models\Permission;
 
 class AdminController extends Controller
 {
     public function __construct()
     {
-        
+        $this->middleware(['auth', 'admin'])->except(['showLogin','login']);
+        $this->middleware(['can:access-admins'])->except(['showLogin','login','logout']);
         $this->middleware('guest')->only(['showLogin','login']);
     }
 
@@ -80,9 +82,13 @@ class AdminController extends Controller
     }
 
     public function showAdmins(){
-        $admins = User::where('type', 'admin') 
-            ->where('id', '!=', Auth::id())
-            ->get();
+        $admins = User::where('type', 'admin')
+        ->where('id', '!=', Auth::id())
+        ->whereDoesntHave('permissions', function ($query) {
+            $query->where('permission_id', 1); // Exclude users with super user permission (ID 1)
+        })
+        ->get();
+
         $permissions = Permission::where('id', '!=', '1')->get();
         return view('admin.index',compact('admins','permissions'));
     }

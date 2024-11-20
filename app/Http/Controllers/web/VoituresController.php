@@ -1,18 +1,19 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\web;
 
+use App\Models\Marque;
 use App\Models\Voiture;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\VoitureRequest;
 use App\Http\Requests\VoitureUpdateRequest;
-use App\Models\Marque;
 
 class VoituresController extends Controller
 {
     public function __construct()
     {
-        
+        $this->middleware(['auth', 'admin','can:access-vehicules']);
     }
     
     public function index(Marque $marque){

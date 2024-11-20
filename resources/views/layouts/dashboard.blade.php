@@ -63,6 +63,7 @@
           
 
             <!-- Nav Item - Pages vehicule Menu -->
+            @can('access-vehicules')
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
 
@@ -80,8 +81,8 @@
                     </div>
                 </div>
             </li>
-
-
+            @endcan
+            
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOption" aria-expanded="true" aria-controls="collapsePages">
                     <i class="fas fa-fw fa-list"></i>
@@ -137,6 +138,7 @@
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
+            @can('access-admins')
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
                     <i class="fa-solid fa-user-shield"></i>
@@ -153,6 +155,7 @@
                     </div>
                 </div>
             </li>
+            @endcan
 
             <!-- Nav Item - Clients Collapse Menu -->
 
@@ -174,13 +177,14 @@
 
             
             <!-- Divider -->
+            @can('access-fournisseur')
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">
                 autres
             </div>
 
-            @can('access-fournisseur')
+            
                 <li class="nav-item">
                     <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFournisseurs" aria-expanded="true" aria-controls="collapsePages">
                         <i class="fa-solid fa-box"></i>
@@ -195,14 +199,14 @@
                         </div>
                     </div>
                 </li>
-            @endcan
+            
             
 
 
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
-
+            @endcan
             
 
             <!-- Sidebar Toggler (Sidebar) -->

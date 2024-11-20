@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\web;
 
-use App\Http\Requests\OptionsRequest;
-use App\Http\Requests\OptionsUpdateRequest;
-use App\Models\Option_supplementaire;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\OptionsRequest;
+use App\Models\Option_supplementaire;
+use App\Http\Requests\OptionsUpdateRequest;
 
 class OptionsController extends Controller
 {

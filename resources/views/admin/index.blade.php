@@ -38,7 +38,6 @@
         <div class="col-md-6 text-center align-self-center">
             <h1 class="display-5">Aucun administrateur</h1>
             <p class="lead">
-                Vous êtes le seul administrateur de Ourja Tours. 
                 <a href="{{ route('admin.create') }}">Ajouter un administrateur</a>
             </p>
         </div>

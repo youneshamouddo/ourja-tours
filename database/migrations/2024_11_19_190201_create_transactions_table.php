@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('fournisseur_id')->constrained('fournisseurs')->onDelete('cascade');
+            $table->foreignId('voiture_id')->constrained('voitures')->onDelete('cascade');
             $table->unsignedDecimal("price",places:2);
             $table->timestamps();
         });

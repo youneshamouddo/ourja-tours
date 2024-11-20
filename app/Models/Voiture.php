@@ -10,6 +10,7 @@ class Voiture extends Model
     use HasFactory;
     protected $fillable = [
         'modele',
+        'immatriculation',
         'marque_id',
         'coleur',
         'prix',
@@ -27,7 +28,8 @@ class Voiture extends Model
         'img',
         'taxe_period',
         'assurance_period',
-        'visite_technique_period'
+        'visite_technique_period',
+        'fournisseur_id',
     ];
 
     public function clients()
@@ -48,4 +50,6 @@ class Voiture extends Model
             $query->where('gamme', 'like', "%{$search}%");
         });
     }
+
+
 }

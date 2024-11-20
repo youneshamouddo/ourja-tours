@@ -1,18 +1,19 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\web;
 
 use App\Models\Fournisseur;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\TransactionRequest;
 
 class TransactionsController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['auth', 'admin']);
+        $this->middleware(['auth', 'admin','can:access-fournisseur']);
     }
     public function index(Request $request){
         $transactions = Fournisseur::select('fournisseurs.*', DB::raw('COUNT(f2.id) AS count'), DB::raw('SUM(f2.price) AS total'))

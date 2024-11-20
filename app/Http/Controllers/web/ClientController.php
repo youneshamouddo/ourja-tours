@@ -1,20 +1,21 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\web;
 
 use App\Models\User;
+use App\Models\Client;
 use App\Models\Voiture;
 use Illuminate\Http\Request;
+use App\Models\VoitureResirvation;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\AdminLoginRequest;
 use App\Http\Requests\AdminRegisterRequest;
 use App\Http\Requests\ClientRegisterRequest;
+use App\Http\Requests\VoitureResirvationRequest;
 use App\Http\Requests\UpdateProfileClientCompanyRequest;
 use App\Http\Requests\UpdateProfileClientParticularRequest;
-use App\Http\Requests\VoitureResirvationRequest;
-use App\Models\Client;
-use App\Models\VoitureResirvation;
 
 class ClientController extends Controller
 {
