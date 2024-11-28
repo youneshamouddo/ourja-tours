@@ -13,7 +13,7 @@ class MarqueController extends Controller
         $marques = Marque::all();
         return response()->json([
             'success' => true,
-            'message' => 'Marques fetched successfully',
+            'message' => 'Marques récupérées avec succès.',
             'data' => $marques
         ]);
     }

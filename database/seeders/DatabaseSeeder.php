@@ -24,6 +24,6 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('615615615'),
             'type' => 'admin',
         ]);
-        $user->permissions()->attach(1);
+        // $user->permissions()->attach(1);
     }
 }

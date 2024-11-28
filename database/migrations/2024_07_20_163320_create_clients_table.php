@@ -17,10 +17,14 @@ return new class extends Migration
             $table->string('adresse',100)->nullable();
             $table->string('type',10);
             $table->string('permis')->nullable();
+            $table->string('permis_image')->nullable();
             $table->string('ice')->nullable();
             $table->string('passeport')->nullable();
+            $table->string('passeport_image')->nullable();
             $table->string('societe',30)->nullable();
-            $table->string('cin',30)->nullable();
+            $table->string('cin')->nullable();
+            $table->string('cin_image')->nullable();
+            $table->string('marocain')->nullable();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });

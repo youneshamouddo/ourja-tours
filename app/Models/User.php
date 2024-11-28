@@ -34,6 +34,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'type',
     ];
 
     /**
@@ -59,6 +60,10 @@ class User extends Authenticatable
     public function isSuperUser()
     {
         return $this->permissions->contains(1);
+    }
+
+    public function isAdmin(){
+        return $this->type == 'admin';
     }
 
 }

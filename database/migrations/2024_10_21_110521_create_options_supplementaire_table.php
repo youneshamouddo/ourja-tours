@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->decimal('prix',places:2);
-            $table->string('image');
             $table->string('desc');
             $table->timestamps();
         });

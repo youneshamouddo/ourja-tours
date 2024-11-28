@@ -28,8 +28,8 @@ class Client extends Model
 
     public function voitures()
     {
-        return $this->belongsToMany(Voiture::class, 'voiture_resirvations')
-        ->withPivot('id','date_debut', 'date_fin', 'lieu_prise', 'lieu_retour', 'statut')
+        return $this->belongsToMany(Voiture::class, 'reservations')
+        ->withPivot('id','date_debut', 'date_fin', 'lieu_prise', 'lieu_retour', 'statut','prix')
         ->withTimestamps();
     }
 }

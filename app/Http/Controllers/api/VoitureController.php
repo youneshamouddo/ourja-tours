@@ -2,43 +2,45 @@
 
 namespace App\Http\Controllers\api;
 
+use Carbon\Carbon;
 use App\Models\Marque;
 use App\Models\Voiture;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\VoitureRequest;
+use App\Http\Requests\VoitureSearchRequest;
 
 class VoitureController extends Controller
 {
-    public function index(Marque $marque = null)
+    public function index(VoitureSearchRequest $request,Marque $marque = null,)
     {
         if ($marque) {
-            $voitures =$marque->voitures;
-            $message = "Voitures retrieved successfully for marque: $marque->nom";
+            $voitures = $marque->voitures()->with('marque')->get();
         } else {
-            $voitures = Voiture::all();
-            $message = "All voitures retrieved successfully.";
+            $date_debut = Carbon::createFromFormat('Y-m-d H:i', $request->date_debut . ' ' . $request->heure_debut)->toDateTimeString();
+            $date_fin = Carbon::createFromFormat('Y-m-d H:i', $request->date_fin . ' ' . $request->heure_fin)->toDateTimeString();
+            $voitures = Voiture::with('marque')
+            ->whereDoesntHave('reservations', function ($query) use ($date_debut, $date_fin) {
+                $query->whereBetween('date_debut', [$date_debut, $date_fin])
+                    ->orWhereBetween('date_fin', [$date_debut, $date_fin]);
+            })
+            ->get();
         }
-
-        $voitures = $voitures->map(function ($voiture) {
-            return array_merge(
-                $voiture->toArray(),
-                ['marque_nom' => $voiture->marque->nom]
-            );
-        });
 
         return response()->json([
             'success' => true,
-            'message' => $message,
+            'message' => 'Voitures récupérées avec succès.',
             'voitures' => $voitures,
         ], 200);
     }
+
 
     public function show(Marque $marque,Voiture $voiture)
     {
         return response()->json([
             'success' => true,
-            'message' => 'Voiture retrieved successfully',
+            'message' => 'Voiture récupérées avec succès.',
             'voiture' => array_merge(
                 $voiture->toArray(),
                 ['marque_nom' => $marque->nom]

@@ -34,14 +34,18 @@ class Voiture extends Model
 
     public function clients()
     {
-        return $this->belongsToMany(Client::class, 'voiture_resirvations')
-        ->withPivot('id','date_debut', 'date_fin', 'lieu_prise', 'lieu_retour', 'statut')
+        return $this->belongsToMany(Client::class, 'reservations')
+        ->withPivot('id','date_debut', 'date_fin', 'lieu_prise', 'lieu_retour', 'statut','prix')
         ->withTimestamps();
     }
 
     public function marque()
     {
         return $this->belongsTo(Marque::class);
+    }
+
+    public function reservations() {
+        return $this->hasMany(Resirvation::class);
     }
 
     public function scopeFilter($query, $search)

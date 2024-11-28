@@ -1,0 +1,23 @@
+/* Custom styles for a modern title */
+.modern-title {
+    font-family: 'Arial', sans-serif;
+    font-weight: 700;
+    color: #000000;
+}
+
+.capitalize-first-letter {
+    text-transform: lowercase;
+  }
+  
+.capitalize-first-letter::first-letter {
+    text-transform: uppercase;
+}
+
+.nav-link{
+    cursor: pointer;
+}
+  
+
+
+
+  
