@@ -1,14 +1,17 @@
 <?php
 
-use App\Http\Controllers\api\ClientController;
-use App\Http\Controllers\api\LoginController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\api\AdminController;
+use App\Http\Controllers\api\LoginController;
+use App\Http\Controllers\api\PlaceController;
+use App\Http\Controllers\api\ClientController;
 use App\Http\Controllers\api\MarqueController;
-use App\Http\Controllers\api\OptionSupplementaireController;
+use App\Http\Controllers\api\VoitureController;
 use App\Http\Controllers\api\RegisterController;
 use App\Http\Controllers\api\ResirvationController;
-use App\Http\Controllers\api\VoitureController;
+use App\Http\Controllers\api\OptionSupplementaireController;
 
 
 /*
@@ -28,17 +31,19 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 
 Route::prefix('voitures/marques')->name('marques.')->group(function() {
-    Route::get('/', [MarqueController::class, 'index'])->name('index');
-    Route::post('/', [MarqueController::class, 'store'])->name('store');
+    Route::get('/', [MarqueController::class, 'index'])->name('index')->middleware('auth:sanctum');
+    Route::get('/{marque}', [MarqueController::class, 'show'])->name('show')->middleware('auth:sanctum');
+    Route::post('/', [MarqueController::class, 'store'])->name('store')->middleware('auth:sanctum');
     Route::put('/{marque}', [MarqueController::class, 'update'])->name('update');
-    Route::delete('/{marque}', [MarqueController::class, 'destroy'])->name('delete');
+    Route::delete('/{marque}', [MarqueController::class, 'destroy'])->name('delete')->middleware('auth:sanctum');
 });
 
 
 Route::prefix('voitures')->name('voitures.')->group(function() {
-    Route::get('/all/{marque?}', [VoitureController::class, 'index'])->name('index');
+    Route::get('/all', [VoitureController::class, 'index'])->name('index');
+    Route::get('/all/{marque}', [VoitureController::class, 'getVoituresByMarque'])->name('getVoituresByMarque')->middleware('auth:sanctum');
     Route::get('/{voiture}',[VoitureController::class, 'show'])->name('show');
-    Route::post('/{marque}', [VoitureController::class, 'store'])->name('store');
+    Route::post('/', [VoitureController::class, 'store'])->name('store');
     Route::put('/{voiture}',[VoitureController::class, 'update'])->name('update');
     Route::delete('{voiture}',[VoitureController::class, 'destroy'])->name('destroy');
 });
@@ -53,6 +58,7 @@ Route::prefix('options_supplementaire')->name('options_supplementaire.')->group(
 
 Route::post('/login/admin',[LoginController::class,'loginAdmin'])->name('loginAdmin');
 Route::post('/logout/admin',[LoginController::class,'logoutAdmin'])->name('logoutAdmin');
+Route::put('/admin/update',[AdminController::class,'update'])->name('admin.update');
 
 Route::post('/register',[RegisterController::class,'registerClient'])->name('registerClient');
 
@@ -66,4 +72,11 @@ Route::prefix('resirvations')->name('resirvations')->group(function(){
 Route::prefix('clients')->name('clients')->group(function(){
     Route::get('/',[ClientController::class,'index'])->name('index');
     Route::get('/{client}',[ClientController::class,'show'])->name('show');
+    Route::delete('/by_admin/{client}',[ClientController::class,'deleteByAdmin'])->name('deleteByAdmin');
 });
+
+
+Route::prefix('places')->name('places')->group(function(){
+    Route::get('/',[PlaceController::class,'index'])->name('index');
+});
+

@@ -14,7 +14,16 @@ class MarqueController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Marques récupérées avec succès.',
-            'data' => $marques
+            'marques' => $marques
+        ]);
+    }
+
+
+    public function show(Marque $marque){
+        return response()->json([
+            'success' => true,
+            'message' => 'Marque récupérée avec succès.',
+            'marque' => $marque
         ]);
     }
 
@@ -34,7 +43,7 @@ class MarqueController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'La marque a été créée avec succès.',
-                'data' => $marque
+                'marque' => $marque
             ], 201);
     }
 
@@ -56,7 +65,7 @@ class MarqueController extends Controller
         return response()->json([
             'success' => true,
             'message' => "La marque {$marque->nom} a été modifiée avec succès.",
-            'data' => $marque
+            'marque' => $marque
         ], 200);
     }
 

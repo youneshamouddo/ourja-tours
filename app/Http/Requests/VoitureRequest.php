@@ -32,11 +32,11 @@ class VoitureRequest extends FormRequest
                 'boite_vitesse'=>'required|numeric|min:0',
                 'carburant'=>'required|max:50',
                 'immatriculation'=>'required|max:50',
-                'taxe' => 'required|date|before:tomorrow',
+                'taxe' => 'required|date',
                 'taxe_period'=>'required|in:semestrielle,annuelle',
-                'visite_technique'=>'required|date|before:tomorrow',
+                'visite_technique'=>'required|date',
                 'visite_technique_period'=>'required|in:semestrielle,annuelle',
-                'assurance'=>'required|date|before:tomorrow',
+                'assurance'=>'required|date',
                 'assurance_period'=>'required|in:semestrielle,annuelle',
                 'reparation'=>'required|numeric|min:0',
                 'penalite'=>'required|numeric|min:0',
@@ -50,6 +50,7 @@ class VoitureRequest extends FormRequest
             ];
     
             if ($this->isMethod('post')) {
+                $rules['marque_id'] = 'required|exists:marques,id';
                 $rules['img'] = 'required|image|mimes:jpg,jpeg,png|max:5000';
             }else{
                 $rules['img'] = 'image|mimes:jpg,jpeg,png|max:5000';
@@ -87,13 +88,11 @@ class VoitureRequest extends FormRequest
             ], 422));
         }
     
-        // If it's not an API request, use the default behavior (which might redirect, etc.)
         parent::failedValidation($validator);
     }
     
     protected function isApiRequest()
     {
-        // Check if the request is intended for the API (you can customize this based on your app's configuration)
         return $this->is('api/*');
     }
 }

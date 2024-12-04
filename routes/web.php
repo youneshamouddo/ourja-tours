@@ -1,6 +1,7 @@
 <?php
 
-// use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\api\RegisterController;
+use Illuminate\Support\Facades\Route;
 // use App\Http\Controllers\web\AdminController;
 // use App\Http\Controllers\web\ClientController;
 // use App\Http\Controllers\web\OptionsController;
@@ -114,3 +115,4 @@
 // });
 
 
+Route::get('verify-email/{user}',[RegisterController::class,'verify'])->name('client.verify');

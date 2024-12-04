@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('modele');
             $table->string('immatriculation');
             $table->string('coleur');
-            $table->string('prix');
+            $table-> decimal('prix',places:2);
             $table->string('klm');
             $table->unsignedInteger('passagers');
             $table->unsignedInteger('bagages');

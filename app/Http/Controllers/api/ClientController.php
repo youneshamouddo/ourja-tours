@@ -18,7 +18,7 @@ class ClientController extends Controller
         return response()->json([
             "success" => true,
             "message" => "Les clients ont été récupérés avec succès.",
-            "data" => $clients,
+            "clients" => $clients,
         ]);
     }
 
@@ -26,7 +26,6 @@ class ClientController extends Controller
     {
         $client->load('user');
 
-        // Generate temporary URLs for images if they exist
         
         
 
@@ -77,6 +76,10 @@ class ClientController extends Controller
     }
 
     public function deleteByAdmin(Client $client){
-        $client->delete();
+        $client->user->delete();
+        return response()->json([
+            'success' => true,
+            'message' => 'Compte supprimé avec succès.',
+        ]);
     }
 }

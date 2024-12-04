@@ -16,7 +16,9 @@ class Resirvation extends Model
         'voiture_id',
         'client_id',
         'lieu_retour',
-        'lieu_debut'
+        'lieu_debut',
+        'lieu_prise',
+        'lieu_retour',
     ];
 
     protected $table = 'reservations';
@@ -35,4 +37,15 @@ class Resirvation extends Model
     {
         return $this->hasMany(OptionResirvation::class, 'reservation_id');
     }
+
+    public function lieuPrise()
+    {
+        return $this->belongsTo(Place::class, 'lieu_prise');
+    }
+
+    public function lieuRetour()
+    {
+        return $this->belongsTo(Place::class, 'lieu_retour');
+    }
+
 }

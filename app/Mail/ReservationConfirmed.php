@@ -39,7 +39,7 @@ class ReservationConfirmed extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.resirvation_confirmed', // Update to the correct view path
+            view: 'emails.resirvation_confirmed', 
             with: [
                 'clientName' => $this->resirvation->client->user->prenom.' '.$this->resirvation->client->user->nom,
                 'reservationDetails' => $this->resirvation,

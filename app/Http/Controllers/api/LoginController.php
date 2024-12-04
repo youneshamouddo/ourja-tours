@@ -20,7 +20,7 @@ class LoginController extends Controller
         $user = User::where('email', $request->email)->first();
 
         if ($user && Hash::check($request->password, $user->password)) {
-            if ($user->isAdmin) {
+            if ($user->isAdmin()) {
                 Auth::login($user);
                 return response()->json([
                     'success' => true,
@@ -63,7 +63,7 @@ class LoginController extends Controller
         $user = User::where('email', $request->email)->first();
 
         if ($user && Hash::check($request->password, $user->password)) {
-            if (!$user->isAdmin) { // Or another condition to identify clients
+            if (!$user->isAdmin) { 
                 Auth::login($user);
                 return response()->json([
                     'success' => true,

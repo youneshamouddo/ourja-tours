@@ -19,6 +19,8 @@ return new class extends Migration
             $table->timestamp('date_fin');
             $table->foreignId('voiture_id')->constrained('voitures')->onDelete('cascade');
             $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
+            $table->integer('lieu_prise');
+            $table->integer('lieu_retour');
             $table->timestamps();
         });
     }

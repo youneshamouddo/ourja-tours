@@ -22,7 +22,7 @@ class AdminRequest extends FormRequest
      */
     public function rules(): array
     {
-        $userId = $this->route('admin');
+        $userId = auth()->user()->id;
         $rules = [
             'nom'=>'required|string|max:20',
             'prenom'=>'required|string|max:20',

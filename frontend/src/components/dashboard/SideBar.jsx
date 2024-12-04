@@ -1,16 +1,16 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MARQUES } from '../../routers'
+import { CLIENTS, MARQUES, OPTION_SUPPLEMENTAIRE, RESIRVATIONS } from '../../routers'
 
 export default function SideBar() {
-  // State to manage which section is open
+  
   const [collapsed, setCollapsed] = useState({
     collapseVehicules: false,
     collapseReservations: false,
     collapseclients: false
   });
 
-  // Toggle collapse for the given section, closing others
+
   const toggleCollapse = (section) => {
     setCollapsed((prevState) => {
       return {
@@ -71,7 +71,7 @@ export default function SideBar() {
           aria-controls="collapseReservations"
         >
           <i className="fa-regular fa-calendar"></i>
-          <span>Reservations</span>
+          <span>Resirvations</span>
         </button>
         <div
           id="collapseReservations"
@@ -80,9 +80,7 @@ export default function SideBar() {
           data-parent="#accordionSidebar"
         >
           <div className="bg-white py-2 collapse-inner rounded">
-            <a className="collapse-item" href="Reservations/Liste reservations.html">Liste reservations</a>
-            <a className="collapse-item" href="Reservations/Planing.html">Planing</a>
-            <a className="collapse-item" href="Reservations/check disponibilite.html">Check disponibilite</a>
+            <Link className="collapse-item" to={RESIRVATIONS}>Liste resirvations</Link> 
           </div>
         </div>
       </li>
@@ -108,8 +106,7 @@ export default function SideBar() {
           data-parent="#accordionSidebar"
         >
           <div className="bg-white py-2 collapse-inner rounded">
-            <a className="collapse-item" href="Clients/Liste des clients.html">Liste des clients</a>
-            <a className="collapse-item" href="Clients/nouveaux clients.html">Nouveaux clients</a>
+            <Link className="collapse-item" to={CLIENTS}>Liste des clients</Link>
           </div>
         </div>
       </li>
@@ -119,10 +116,10 @@ export default function SideBar() {
       {/* Les dépenses */}
       <div className="sidebar-heading">Les dépenses</div>
       <li className="nav-item">
-        <a className="nav-link" href="option supplementaire.html">
+        <Link className="nav-link" to={OPTION_SUPPLEMENTAIRE}>
           <i className="fas fa-fw fa-table"></i>
           <span>Option supplementaire</span>
-        </a>
+        </Link>
       </li>
 
       <hr className="sidebar-divider" />

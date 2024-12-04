@@ -28,7 +28,6 @@ class StatutRequest extends FormRequest
 
     protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
     {
-        // Check if the request is an API request
         if ($this->isApiRequest()) {
             throw new \Illuminate\Validation\ValidationException($validator, response()->json([
                 'success' => false,
@@ -37,13 +36,11 @@ class StatutRequest extends FormRequest
             ], 422));
         }
     
-        // If it's not an API request, use the default behavior (which might redirect, etc.)
         parent::failedValidation($validator);
     }
     
     protected function isApiRequest()
     {
-        // Check if the request is intended for the API (you can customize this based on your app's configuration)
         return $this->is('api/*');
     }
 }

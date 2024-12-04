@@ -13,20 +13,17 @@ use App\Http\Requests\VoitureSearchRequest;
 
 class VoitureController extends Controller
 {
-    public function index(VoitureSearchRequest $request,Marque $marque = null,)
+    public function index(VoitureSearchRequest $request)
     {
-        if ($marque) {
-            $voitures = $marque->voitures()->with('marque')->get();
-        } else {
-            $date_debut = Carbon::createFromFormat('Y-m-d H:i', $request->date_debut . ' ' . $request->heure_debut)->toDateTimeString();
-            $date_fin = Carbon::createFromFormat('Y-m-d H:i', $request->date_fin . ' ' . $request->heure_fin)->toDateTimeString();
-            $voitures = Voiture::with('marque')
-            ->whereDoesntHave('reservations', function ($query) use ($date_debut, $date_fin) {
-                $query->whereBetween('date_debut', [$date_debut, $date_fin])
-                    ->orWhereBetween('date_fin', [$date_debut, $date_fin]);
-            })
-            ->get();
-        }
+        $date_debut = Carbon::createFromFormat('Y-m-d H:i', $request->date_debut . ' ' . $request->heure_debut)->toDateTimeString();
+        $date_fin = Carbon::createFromFormat('Y-m-d H:i', $request->date_fin . ' ' . $request->heure_fin)->toDateTimeString();
+        $voitures = Voiture::with('marque')
+        ->whereDoesntHave('reservations', function ($query) use ($date_debut, $date_fin) {
+            $query->whereBetween('date_debut', [$date_debut, $date_fin])
+                ->orWhereBetween('date_fin', [$date_debut, $date_fin]);
+        })
+        ->get();
+        
 
         return response()->json([
             'success' => true,
@@ -35,36 +32,40 @@ class VoitureController extends Controller
         ], 200);
     }
 
-
-    public function show(Marque $marque,Voiture $voiture)
-    {
+    public function getVoituresByMarque(Marque $marque){
+        $voitures = $marque->voitures()->with('marque')->get();
         return response()->json([
             'success' => true,
-            'message' => 'Voiture récupérées avec succès.',
-            'voiture' => array_merge(
-                $voiture->toArray(),
-                ['marque_nom' => $marque->nom]
-            ),
+            'message' => 'Voitures récupérées avec succès.',
+            'voitures' => $voitures,
         ], 200);
     }
 
-    public function store(VoitureRequest $request, Marque $marque)
+
+    public function show(Voiture $voiture)
+    {   $voiture->load("marque");
+        return response()->json([
+            'success' => true,
+            'message' => 'Voiture récupérées avec succès.',
+            'voiture' => $voiture,
+        ], 200);
+    }
+
+    public function store(VoitureRequest $request)
     {
         
         $formfields = $request->validated();
-        $formfields['marque_id'] = $marque->id;
 
         
         if ($request->hasFile('img')) {
             $formfields['img'] = $request->file('img')->store('images', 'public');
         }
 
-        
         $voiture = Voiture::create($formfields);
 
         return response()->json([
             'success' => true,
-            'message' => "Voiture '{$voiture->modele}' créée avec succès pour la marque '{$marque->nom}'.",
+            'message' => "Voiture créée avec succès.",
             'voiture' => $voiture,
         ], 201);
     }

@@ -1,8 +1,30 @@
 import { createBrowserRouter } from "react-router-dom";
-import Marques from "../pages/Marques";
+import Marques from "../pages/dashboard/Marques";
 import Layout from "../layouts/Layout"
+import Voitures from "../pages/dashboard/Voitures";
+import Login from "../pages/dashboard/Login";
+import VoitureInfo from "../pages/dashboard/VoitureInfo";
+import OptionSupplementaire from "../pages/dashboard/OptionSupplementaire";
+import Clients from "../pages/dashboard/Clients";
+import Resirvations from "../pages/dashboard/Resirvations";
+import Informations from "../pages/dashboard/Informations";
+import ClientLayout from "../layouts/ClientLayout";
+import Home from "../pages/clients/Home";
+import LoginClient from "../pages/clients/LoginClient";
+import Register from "../pages/clients/Register";
 
 export const MARQUES = '/marques';
+export const VOITURES = '/voitures';
+export const ADMIN_LOGIN = '/admin/login';
+export const VOITURE_INFO ='/voiture';
+export const OPTION_SUPPLEMENTAIRE = "/option_supplementaire";
+export const CLIENTS = '/clients';
+export const RESIRVATIONS = '/resirvations';
+export const INFORMATIONS = '/informations';
+export const HOME = '/';
+export const LOGIN_CLIENT = '/login'
+export const REGISTER_CLIENT = '/register'
+
 
 export const router = createBrowserRouter([
     {
@@ -11,7 +33,53 @@ export const router = createBrowserRouter([
            {
             path: MARQUES,
             element : <Marques/>
+           },
+           {
+            path :"/:id" +VOITURES,
+            element : <Voitures/>
+           },
+           {
+            path : VOITURE_INFO+"/:id",
+            element : <VoitureInfo/>
+           },
+           {
+            path : OPTION_SUPPLEMENTAIRE,
+            element : <OptionSupplementaire/>
+           },
+           {
+            path : CLIENTS,
+            element : <Clients/>
+           },
+           {
+            path : RESIRVATIONS,
+            element :<Resirvations/>
+           },
+           {
+            path : INFORMATIONS,
+            element : <Informations/>
            }
+        
+                       
         ]
+    },{
+        path : ADMIN_LOGIN,
+        element : <Login/>
+    },
+    {
+        element : <ClientLayout/>,
+        children:[
+            {
+                path : HOME,
+                element : <Home/>
+            }
+        ]
+    },
+    {
+        path : LOGIN_CLIENT,
+        element : <LoginClient/>
+    },
+    {
+        path : REGISTER_CLIENT,
+        element : <Register/>
     }
 ])

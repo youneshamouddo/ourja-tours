@@ -15,7 +15,7 @@ class OptionSupplementaireController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Options supplémentaires récupérées avec succès.',
-            'data' => $options_supplementaire
+            'options' => $options_supplementaire
         ]);
     }
 
@@ -23,7 +23,7 @@ class OptionSupplementaireController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'option supplementaire fetched successfully',
-            'data' => $options_supplementaire
+            'option' => $options_supplementaire
         ]);
     }
 
@@ -33,7 +33,7 @@ class OptionSupplementaireController extends Controller
         return response()->json([
             'success' => true,
             'message' => "L'option supplementaire a été créée avec succès.",
-            'data' => $options_supplementaire
+            'option' => $options_supplementaire
         ]);
     }
 
@@ -43,7 +43,7 @@ class OptionSupplementaireController extends Controller
         return response()->json([
             'success' => true,
             'message' => "L'option supplementaire a été modifiée avec succès.",
-            'data' => $options_supplementaire
+            'option' => $options_supplementaire
         ], 200);
     }
 
