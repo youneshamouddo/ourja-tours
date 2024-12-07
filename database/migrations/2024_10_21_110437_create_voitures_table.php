@@ -27,12 +27,12 @@ return new class extends Migration
             $table->date('assurance');
             $table->string('reparation');
             $table->string('penalite');
-            $table->string('gamme');
             $table->string('img');
             $table->string('visite_technique_period');
             $table->string('assurance_period');
             $table->string('taxe_period');
             $table->foreignId('marque_id')->constrained('marques')->onDelete('cascade');
+            $table->foreignId('gamme_id')->constrained('gammes')->onDelete('cascade');
             $table->foreignId('fournisseur_id')->nullable()->constrained('fournisseurs')->onDelete('cascade');
             $table->timestamps();
         });

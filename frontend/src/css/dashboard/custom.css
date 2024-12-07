@@ -407,7 +407,7 @@ color: white;
 
 }
 .navbar-nav-client {
-    background: white; 
+    background: white !important; 
 }
 
 

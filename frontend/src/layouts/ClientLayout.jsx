@@ -9,7 +9,9 @@ export default function ClientLayout() {
   return (
     <>
       <NavBar/>
-      <Outlet/>
+      <div className="mt-5">
+        <Outlet/>
+      </div>
       <Footer/>
     </>
   )

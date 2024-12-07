@@ -12,6 +12,9 @@ import ClientLayout from "../layouts/ClientLayout";
 import Home from "../pages/clients/Home";
 import LoginClient from "../pages/clients/LoginClient";
 import Register from "../pages/clients/Register";
+import VoituresResirvation from "../pages/clients/VoituresResirvation";
+import Resirvation from "../pages/clients/Resirvation";
+import FirstStep from "../components/clients/FirstStep";
 
 export const MARQUES = '/marques';
 export const VOITURES = '/voitures';
@@ -24,6 +27,8 @@ export const INFORMATIONS = '/informations';
 export const HOME = '/';
 export const LOGIN_CLIENT = '/login'
 export const REGISTER_CLIENT = '/register'
+export const VOITURES_CLIENT = '/voitures'
+export const RESIRVATION_ClIENT = '/voitures/resirvation'
 
 
 export const router = createBrowserRouter([
@@ -58,6 +63,7 @@ export const router = createBrowserRouter([
             path : INFORMATIONS,
             element : <Informations/>
            }
+
         
                        
         ]
@@ -71,6 +77,19 @@ export const router = createBrowserRouter([
             {
                 path : HOME,
                 element : <Home/>
+            },
+            {
+                path : VOITURES_CLIENT,
+                element : <VoituresResirvation/>
+            },
+            {
+                element: <Resirvation />,
+                children:[
+                    {
+                        path : RESIRVATION_ClIENT+'/1',
+                        element : <FirstStep/>
+                    }
+                ]
             }
         ]
     },

@@ -16,8 +16,9 @@ const Login = () => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
+        await axiosInstance.get('http://localhost:8000/sanctum/csrf-cookie');
         const response = await axiosInstance.get('http://localhost:8000/api/user');
-        
+  
         if (response.data) {
           navigate(MARQUES);
         }

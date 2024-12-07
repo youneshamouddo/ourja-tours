@@ -7,7 +7,7 @@ import Service from '../../components/clients/Service';
 export default function Home() {
   return (
     <>
-     <Carousel/>
+      <Carousel/>
       <About/>
       <Fact/>
       <Service/>

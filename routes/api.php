@@ -7,6 +7,7 @@ use App\Http\Controllers\api\AdminController;
 use App\Http\Controllers\api\LoginController;
 use App\Http\Controllers\api\PlaceController;
 use App\Http\Controllers\api\ClientController;
+use App\Http\Controllers\api\GammeController;
 use App\Http\Controllers\api\MarqueController;
 use App\Http\Controllers\api\VoitureController;
 use App\Http\Controllers\api\RegisterController;
@@ -78,5 +79,10 @@ Route::prefix('clients')->name('clients')->group(function(){
 
 Route::prefix('places')->name('places')->group(function(){
     Route::get('/',[PlaceController::class,'index'])->name('index');
+    Route::get('/{place}',[PlaceController::class,'show'])->name('show');
+});
+
+Route::prefix('gammes')->name('gammes')->group(function(){
+    Route::get('/',[GammeController::class,'index'])->name('index');
 });
 

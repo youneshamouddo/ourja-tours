@@ -30,6 +30,7 @@ class Voiture extends Model
         'assurance_period',
         'visite_technique_period',
         'fournisseur_id',
+        'gamme_id',
     ];
 
     public function clients()
@@ -55,5 +56,9 @@ class Voiture extends Model
         });
     }
 
+    public function gamme()
+    {
+        return $this->belongsTo(Gamme::class);
+    }
 
 }

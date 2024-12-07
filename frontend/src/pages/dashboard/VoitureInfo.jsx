@@ -29,6 +29,7 @@ const VoitureInfo = () => {
         setLoading(false);
       });
   }, [id]);
+
   
   if (loading) {
    
@@ -59,7 +60,7 @@ const VoitureInfo = () => {
             <p className="mb-1"><strong>Assurance  ({voiture.assurance_period}):</strong> {new Date(voiture.assurance).toLocaleDateString()}</p>
             <p className="mb-1"><strong>Réparation:</strong> {voiture.reparation}</p>
             <p className="mb-1"><strong>Pénalité:</strong> {voiture.penalite}</p>
-            <p className="mb-1"><strong>Gamme:</strong> {voiture.gamme}</p>
+            <p className="mb-1"><strong>Gamme:</strong> {voiture.gamme.nom}</p>
           </div>
         </div>
       </div>

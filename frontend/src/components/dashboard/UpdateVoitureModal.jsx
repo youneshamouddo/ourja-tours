@@ -1,29 +1,48 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import axiosInstance from "../../axiosConfig";
 import Cookies from "js-cookie";
 
+
 const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
-    const [formData, setFormData] = useState({
-        modele: voiture.modele ,
-        immatriculation: voiture.immatriculation ,
-        coleur: voiture.coleur ,
-        prix: voiture.prix ,
-        klm: voiture.klm ,
-        passagers: voiture.passagers ,
-        bagages: voiture.bagages ,
-        boite_vitesse: voiture.boite_vitesse ,
-        carburant: voiture.carburant ,
-        taxe: voiture.taxe ,
-        taxe_period: voiture.taxe_period ,
-        visite_technique: voiture.visite_technique ,
-        visite_technique_period: voiture.visite_technique_period ,
-        assurance: voiture.assurance,
-        assurance_period: voiture.assurance_period ,
-        reparation: voiture.reparation ,
-        penalite: voiture.penalite ,
-        gamme: voiture.gamme ,
-        img: null,
-      });
+  const [formData, setFormData] = useState({
+    modele: voiture.modele,
+    immatriculation: voiture.immatriculation,
+    coleur: voiture.coleur,
+    prix: voiture.prix,
+    klm: voiture.klm,
+    passagers: voiture.passagers,
+    bagages: voiture.bagages,
+    boite_vitesse: voiture.boite_vitesse,
+    carburant: voiture.carburant,
+    taxe: voiture.taxe,
+    taxe_period: voiture.taxe_period,
+    visite_technique: voiture.visite_technique,
+    visite_technique_period: voiture.visite_technique_period,
+    assurance: voiture.assurance,
+    assurance_period: voiture.assurance_period,
+    reparation: voiture.reparation,
+    penalite: voiture.penalite,
+    gamme_id: voiture.gamme.id,
+    img: null,
+  });
+
+  const [gammes, setGammes] = useState([]);
+
+  useEffect(() => {
+    // Fetch gammes when the modal is shown
+    const fetchGammes = async () => {
+      try {
+        const response = await axiosInstance.get("/gammes"); // Replace with your actual endpoint
+        setGammes(response.data.gammes); // Assuming response.data is an array of gammes
+      } catch (error) {
+        console.error("Error fetching gammes:", error);
+      }
+    };
+
+    if (show) {
+      fetchGammes();
+    }
+  }, [show]);
 
   const [loading, setLoading] = useState(false);
 
@@ -41,26 +60,25 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
 
     const voitureData = new FormData();
     Object.keys(formData).forEach((key) => {
-        if(formData[key]!==null){
-            voitureData.append(key, formData[key]);
-        }
-      
+      if (formData[key] !== null) {
+        voitureData.append(key, formData[key]);
+      }
     });
-    voitureData.append('_method','PUT');
+    voitureData.append("_method", "PUT");
     try {
       const csrfToken = Cookies.get("XSRF-TOKEN");
       const response = await axiosInstance.post(`/voitures/${voiture.id}`, voitureData, {
         headers: { "X-XSRF-TOKEN": csrfToken },
       });
 
-      onUpdate(voiture.id,{
-        modele:response.data.voiture.modele,
-        immatriculation:response.data.voiture.immatriculation,
-        img:response.data.voiture.img,
+      onUpdate(voiture.id, {
+        modele: response.data.voiture.modele,
+        immatriculation: response.data.voiture.immatriculation,
+        img: response.data.voiture.img,
       });
       onClose();
     } catch (error) {
-      console.error("Error adding voiture:", error);
+      console.error("Error updating voiture:", error);
     } finally {
       setLoading(false);
     }
@@ -165,14 +183,17 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
 
               <div className="mb-3">
                 <label>Boîte de Vitesse</label>
-                <input
-                  type="number"
-                  className="form-control"
+                <select
+                 
+                  className="form-select"
                   name="boite_vitesse"
                   value={formData.boite_vitesse}
                   onChange={handleChange}
                   required
-                />
+                >
+                  <option value="manuelle">Manuelle</option>
+                  <option value="automatique">Automatique</option>
+                </select>
               </div>
 
               <div className="mb-3">
@@ -252,7 +273,7 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                     onChange={handleChange}
                   >
                     <option value="semestrielle">Semestrielle</option>
-                    <option  value="annuelle">Annuelle</option>
+                    <option value="annuelle">Annuelle</option>
                   </select>
                 </div>
               </div>
@@ -281,16 +302,22 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                 />
               </div>
 
-              <div className="mb-3">
+             <div className="mb-3">
                 <label>Gamme</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="gamme"
-                  value={formData.gamme}
+                <select
+                  className="form-select"
+                  name="gamme_id"
+                  value={formData.gamme_id}
                   onChange={handleChange}
                   required
-                />
+                >
+                  <option value="">Sélectionner une gamme</option>
+                  {gammes.map((gamme) => (
+                    <option key={gamme.id} value={gamme.id}>
+                      {gamme.nom}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="mb-3">
@@ -301,7 +328,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   name="img"
                   onChange={handleChange}
                   accept="image/*"
-                  
                 />
               </div>
             </div>

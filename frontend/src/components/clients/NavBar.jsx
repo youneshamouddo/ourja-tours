@@ -1,8 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { HOME } from '../../routers';
 
 export default function NavBar() {
   return (
-    <nav className="navbar  navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <nav className="navbar navbar-expand-lg  bg-white navbar-light shadow fixed-top">
       <a href="index.html" className="navbar-brand d-flex align-items-center px-4 px-lg-5">
         <img style={{ width: '100px' }} src="../../../public/assets/images/logow PNG.png" alt="car" />
       </a>
@@ -18,12 +20,9 @@ export default function NavBar() {
 
       <div className="collapse  navbar-collapse" id="navbarCollapse">
         <div className="navbar-nav navbar-nav-client ms-auto p-4 p-lg-0">
-          <a href="index.html" className="nav-item nav-link active">
+          <Link to={HOME} className="nav-item nav-link active">
             Accueil
-          </a>
-          <a href="Réservation.html" className="nav-item nav-link">
-            Réservation
-          </a>
+          </Link>
           <a href="login.html" className="nav-item nav-link">
             Login
           </a>

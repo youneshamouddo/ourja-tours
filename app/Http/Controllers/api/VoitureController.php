@@ -17,7 +17,7 @@ class VoitureController extends Controller
     {
         $date_debut = Carbon::createFromFormat('Y-m-d H:i', $request->date_debut . ' ' . $request->heure_debut)->toDateTimeString();
         $date_fin = Carbon::createFromFormat('Y-m-d H:i', $request->date_fin . ' ' . $request->heure_fin)->toDateTimeString();
-        $voitures = Voiture::with('marque')
+        $voitures = Voiture::with(['marque','gamme'])
         ->whereDoesntHave('reservations', function ($query) use ($date_debut, $date_fin) {
             $query->whereBetween('date_debut', [$date_debut, $date_fin])
                 ->orWhereBetween('date_fin', [$date_debut, $date_fin]);
@@ -33,7 +33,7 @@ class VoitureController extends Controller
     }
 
     public function getVoituresByMarque(Marque $marque){
-        $voitures = $marque->voitures()->with('marque')->get();
+        $voitures = $marque->voitures()->with(['marque','gamme'])->get();
         return response()->json([
             'success' => true,
             'message' => 'Voitures récupérées avec succès.',
@@ -43,7 +43,7 @@ class VoitureController extends Controller
 
 
     public function show(Voiture $voiture)
-    {   $voiture->load("marque");
+    {   $voiture->load(['marque','gamme']);
         return response()->json([
             'success' => true,
             'message' => 'Voiture récupérées avec succès.',

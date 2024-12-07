@@ -17,6 +17,15 @@ class PlaceController extends Controller
         ]);
     }
 
+
+    public function show(Place $place){
+        return response()->json([
+            'success' => true,
+            'message' => 'place récupérée avec succès.',
+            'place' => $place
+        ]);
+    }
+
     
 }
 

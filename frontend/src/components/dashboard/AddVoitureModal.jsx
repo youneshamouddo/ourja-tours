@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axiosInstance from "../../axiosConfig";
 import Cookies from "js-cookie";
 
@@ -11,7 +11,7 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
     klm: "",
     passagers: "",
     bagages: "",
-    boite_vitesse: "",
+    boite_vitesse: "manuelle",
     carburant: "",
     taxe: "",
     taxe_period: "semestrielle",
@@ -21,11 +21,28 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
     assurance_period: "semestrielle",
     reparation: "",
     penalite: "",
-    gamme: "",
+    gamme_id: "", // This is now a select dropdown
     img: null,
   });
 
   const [loading, setLoading] = useState(false);
+  const [gammes, setGammes] = useState([]); // To store fetched gamme options
+
+  useEffect(() => {
+    // Fetch gammes when the modal is shown
+    const fetchGammes = async () => {
+      try {
+        const response = await axiosInstance.get("/gammes"); // Replace with your actual endpoint
+        setGammes(response.data.gammes); // Assuming response.data is an array of gammes
+      } catch (error) {
+        console.error("Error fetching gammes:", error);
+      }
+    };
+
+    if (show) {
+      fetchGammes();
+    }
+  }, [show]);
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
@@ -52,6 +69,25 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
       });
 
       onAdd(response.data.voiture);
+      setFormData({ modele: "",
+        immatriculation: "",
+        coleur: "",
+        prix: "",
+        klm: "",
+        passagers: "",
+        bagages: "",
+        boite_vitesse: "",
+        carburant: "",
+        taxe: "",
+        taxe_period: "semestrielle",
+        visite_technique: "",
+        visite_technique_period: "semestrielle",
+        assurance: "",
+        assurance_period: "semestrielle",
+        reparation: "",
+        penalite: "",
+        gamme_id: "", 
+        img: null,});
       onClose();
     } catch (error) {
       console.error("Error adding voiture:", error);
@@ -159,14 +195,17 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
 
               <div className="mb-3">
                 <label>Boîte de Vitesse</label>
-                <input
-                  type="number"
-                  className="form-control"
+                <select
+                 
+                  className="form-select"
                   name="boite_vitesse"
                   value={formData.boite_vitesse}
                   onChange={handleChange}
                   required
-                />
+                >
+                  <option value="manuelle">Manuelle</option>
+                  <option value="automatique">Automatique</option>
+                </select>
               </div>
 
               <div className="mb-3">
@@ -181,7 +220,7 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
                 />
               </div>
 
-              {/* Date and Period */}
+              {/* Taxe, Visite Technique, Assurance */}
               <div className="mb-3">
                 <label>Taxe</label>
                 <div className="d-flex">
@@ -275,16 +314,23 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
                 />
               </div>
 
+              {/* Gamme Select */}
               <div className="mb-3">
                 <label>Gamme</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="gamme"
-                  value={formData.gamme}
+                <select
+                  className="form-select"
+                  name="gamme_id"
+                  value={formData.gamme_id}
                   onChange={handleChange}
                   required
-                />
+                >
+                  <option value="">Sélectionner une gamme</option>
+                  {gammes.map((gamme) => (
+                    <option key={gamme.id} value={gamme.id}>
+                      {gamme.nom}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="mb-3">
@@ -293,19 +339,27 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
                   type="file"
                   className="form-control"
                   name="img"
-                  onChange={handleChange}
                   accept="image/*"
-                  required
+                  onChange={handleChange}
                 />
               </div>
             </div>
 
             <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onClose}
+                disabled={loading}
+              >
                 Fermer
               </button>
-              <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? "Ajout..." : "Ajouter"}
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={loading}
+              >
+                {loading ? "Ajout en cours..." : "Ajouter"}
               </button>
             </div>
           </form>

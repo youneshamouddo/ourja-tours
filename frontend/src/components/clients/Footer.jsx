@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Footer() {
   return (
-    <div className="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+    <div className="container-fluid bg-dark text-light footer pt-5  wow fadeIn" data-wow-delay="0.1s">
       <div className="container py-5">
         <div className="row g-5">
           {/* Address Section */}
@@ -61,7 +61,7 @@ export default function Footer() {
               <a href="login.html">
                 <button
                   type="button"
-                  className="btn btn-danger py-2 position-absolute top-0 end-0 mt-2 me-7"
+                  className="btn btn-danger  position-absolute top-0 end-0 mt-2 me-7"
                 >
                   SignUp
                 </button>

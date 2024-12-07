@@ -29,7 +29,7 @@ class VoitureRequest extends FormRequest
                 'klm'=>'required|numeric|min:0',
                 'passagers'=>'required|numeric|min:0',
                 'bagages'=>'required|numeric|min:0',
-                'boite_vitesse'=>'required|numeric|min:0',
+                'boite_vitesse' => 'required|string|in:manuelle,automatique',
                 'carburant'=>'required|max:50',
                 'immatriculation'=>'required|max:50',
                 'taxe' => 'required|date',
@@ -40,7 +40,7 @@ class VoitureRequest extends FormRequest
                 'assurance_period'=>'required|in:semestrielle,annuelle',
                 'reparation'=>'required|numeric|min:0',
                 'penalite'=>'required|numeric|min:0',
-                'gamme'=>'required|max:50',
+                'gamme_id'=>'required|numeric|exists:gammes,id',
                 'fournisseur_id' => [
                     'nullable',
                     'numeric',
