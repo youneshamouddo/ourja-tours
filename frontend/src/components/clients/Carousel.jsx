@@ -51,6 +51,8 @@ export default function Carousel() {
     const newErrors = [];
 
     // Validation
+    const currentDate = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+
     if (!formData.lieu_prise) newErrors.push("Veuillez sélectionner un lieu de prise en charge.");
     if (!formData.lieu_retour) newErrors.push("Veuillez sélectionner un lieu de restitution.");
     if (!formData.date_debut) newErrors.push("Veuillez sélectionner une date de début.");
@@ -63,6 +65,12 @@ export default function Carousel() {
     ) {
       newErrors.push("La date et l'heure de début ne doivent pas être identiques à la date et l'heure de fin.");
     }
+
+    // Check if `date_debut` is today or after today's date
+    if (formData.date_debut < currentDate) {
+      newErrors.push("La date de début doit être aujourd'hui ou une date ultérieure.");
+    }
+
 
     if (newErrors.length > 0) {
       setErrors(newErrors);
@@ -87,6 +95,10 @@ export default function Carousel() {
     navigate(VOITURES_CLIENT);
   };
 
+  if(loading){
+    return  <LoadingSpinner />
+  }
+
   return (
     <header className="bg-dark text-light d-flex align-items-center py-5 vh-100"
             style={{
@@ -97,7 +109,6 @@ export default function Carousel() {
             }}
     
     >
-      {loading && <LoadingSpinner />} {/* Show spinner while loading */}
       <SwipeableAlert
         messages={errors}
         onClose={() => setErrors([])}

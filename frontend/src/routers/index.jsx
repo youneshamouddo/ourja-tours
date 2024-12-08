@@ -15,6 +15,7 @@ import Register from "../pages/clients/Register";
 import VoituresResirvation from "../pages/clients/VoituresResirvation";
 import Resirvation from "../pages/clients/Resirvation";
 import FirstStep from "../components/clients/FirstStep";
+import SecondStep from "../components/clients/SecondStep";
 
 export const MARQUES = '/marques';
 export const VOITURES = '/voitures';
@@ -88,6 +89,10 @@ export const router = createBrowserRouter([
                     {
                         path : RESIRVATION_ClIENT+'/1',
                         element : <FirstStep/>
+                    },
+                    {
+                        path : RESIRVATION_ClIENT + '/2',
+                        element : <SecondStep/>
                     }
                 ]
             }

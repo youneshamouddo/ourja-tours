@@ -1,23 +1,98 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import axiosInstance from "../../axiosConfig";
+import Cookies from "js-cookie";
+import { useNavigate } from "react-router-dom";
+import { HOME } from "../../routers";
 
 export default function LoginClient() {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    remember: false, // Track the "Remember Me" checkbox
+  });
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [alert, setAlert] = useState({ message: "", type: "" });
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const getCsrf = async () => {
+      try {
+        await axiosInstance.get("http://localhost:8000/sanctum/csrf-cookie");
+      } catch (error) {
+        console.error("Error fetching CSRF token:", error);
+      }
+    };
+    getCsrf();
+  }, []);
+
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: type === "checkbox" ? checked : value, // Handle checkbox for "Remember Me"
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setErrors({});
+    setAlert({ message: "", type: "" });
+
+    try {
+      const csrfToken = Cookies.get("XSRF-TOKEN");
+      const response = await axiosInstance.post(
+        "/login", 
+        formData, 
+        {
+          headers: {
+            "X-XSRF-TOKEN": csrfToken,
+          },
+        }
+      );
+
+      if (response.data.success) {
+        // Handle successful login
+        navigate(HOME);
+      } else {
+        setAlert({ message: response.data.error, type: "danger" });
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+
+      if (error.response) {
+        const status = error.response.status;
+
+        if (status === 401 || status === 403) {
+          setAlert({ message: error.response.data.error, type: "danger" });
+        } else {
+          setAlert({
+            message: "Une erreur inattendue est survenue. Veuillez réessayer.",
+            type: "danger",
+          });
+        }
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(to bottom, #1e01fa, #dc3545)", 
+        background: "linear-gradient(to bottom, #1e01fa, #dc3545)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       <div className="container">
-        {/* Outer Row */}
         <div className="row justify-content-center">
           <div className="col-xl-10 col-lg-12 col-md-9">
             <div className="card o-hidden border-0 shadow-lg my-5">
               <div className="card-body p-0">
-                {/* Nested Row within Card Body */}
                 <div className="row">
                   <div className="col-lg-6 d-none d-lg-block bg-login-image">
                     <img
@@ -31,23 +106,49 @@ export default function LoginClient() {
                       <div className="text-center">
                         <h1 className="h4 text-gray-900 mb-4">Bienvenue</h1>
                       </div>
-                      <form className="user">
+
+                      {/* Alert Section */}
+                      {alert.message && (
+                        <div className={`alert alert-${alert.type}`}>
+                          {alert.message}
+                        </div>
+                      )}
+
+                      <form onSubmit={handleSubmit} className="user">
                         <div className="form-group">
                           <input
                             type="email"
-                            className="form-control form-control-user"
+                            className={`form-control form-control-user ${
+                              errors.email ? "is-invalid" : ""
+                            }`}
                             id="exampleInputEmail"
+                            name="email"
                             aria-describedby="emailHelp"
-                            placeholder="Email Address"
+                            placeholder="Adresse Email"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                            required
                           />
+                          {errors.email && (
+                            <div className="invalid-feedback">{errors.email}</div>
+                          )}
                         </div>
                         <div className="form-group">
                           <input
                             type="password"
-                            className="form-control form-control-user"
+                            className={`form-control form-control-user ${
+                              errors.password ? "is-invalid" : ""
+                            }`}
                             id="exampleInputPassword"
-                            placeholder="Password"
+                            name="password"
+                            placeholder="Mot de passe"
+                            value={formData.password}
+                            onChange={handleInputChange}
+                            required
                           />
+                          {errors.password && (
+                            <div className="invalid-feedback">{errors.password}</div>
+                          )}
                         </div>
                         <div className="form-group">
                           <div className="custom-control custom-checkbox small">
@@ -55,6 +156,9 @@ export default function LoginClient() {
                               type="checkbox"
                               className="custom-control-input"
                               id="customCheck"
+                              name="remember"
+                              checked={formData.remember}
+                              onChange={handleInputChange}
                             />
                             <label
                               className="custom-control-label"
@@ -64,12 +168,13 @@ export default function LoginClient() {
                             </label>
                           </div>
                         </div>
-                        <a
-                          href="index.html"
+                        <button
+                          type="submit"
                           className="btn btn-danger btn-user btn-block"
+                          disabled={loading}
                         >
-                          Se connecter
-                        </a>
+                          {loading ? "Connexion..." : "Se connecter"}
+                        </button>
                       </form>
                       <hr />
                       <div className="text-center">
@@ -79,7 +184,7 @@ export default function LoginClient() {
                       </div>
                       <div className="text-center">
                         <a className="small" href="enregistrer.html">
-                          Créer nouveau compte !
+                          Créer un nouveau compte !
                         </a>
                       </div>
                     </div>

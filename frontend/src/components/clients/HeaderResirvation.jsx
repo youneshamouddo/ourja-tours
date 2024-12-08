@@ -34,7 +34,7 @@ export default function HeaderReservation() {
                 className={` text-${activeStep >= 1 ? 'danger' : 'muted'}`}
                 style={stepLabelStyle}
               >
-                Step 1: Choose Car
+                Étape 1
               </span>
             </div>
 
@@ -43,7 +43,7 @@ export default function HeaderReservation() {
                 className={`text-${activeStep >= 2 ? 'danger' : 'muted'}`}
                 style={stepLabelStyle}
               >
-                Step 2: Pick Up & Drop Off
+               Étape  2
               </span>
             </div>
 
@@ -52,7 +52,7 @@ export default function HeaderReservation() {
                 className={`text-${activeStep >= 3 ? 'danger' : 'muted'}`}
                 style={stepLabelStyle}
               >
-                Step 3: Confirm Reservation
+                Étape 3
               </span>
             </div>
           </div>

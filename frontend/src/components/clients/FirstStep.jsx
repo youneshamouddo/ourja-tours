@@ -4,6 +4,8 @@ import { setResirvationOptions, setStep } from "../../redux/slices/resirvationSl
 import axiosInstance from "../../axiosConfig";
 import LoadingSpinner from "./LoadingSpinner"; // Import the LoadingSpinner component
 import { API_BASE_URL } from "../../../config";
+import { useNavigate } from "react-router-dom";
+import { RESIRVATION_ClIENT } from "../../routers";
 export default function FirstStep() {
   const [prix,setPrix]  = useState(0);
   const [voiture, setVoiture] = useState(null);
@@ -15,6 +17,7 @@ export default function FirstStep() {
   const { voiture_id,lieu_prise,lieu_retour,date_debut,date_fin,heure_debut,heure_fin } = useSelector((state) => state.resirvation);
   const combinedDebutDateTime = `${date_debut}T${heure_debut}`;
   const dateDebut = new Date(combinedDebutDateTime);
+  const navigate = useNavigate();
 
   const formattedDebutDate = dateDebut.toLocaleString("fr-FR", {
     weekday: "short",  
@@ -110,6 +113,7 @@ export default function FirstStep() {
       if(optionsReservation.length>0){
         dispatch(setResirvationOptions(optionsReservation));
       }
+      navigate(RESIRVATION_ClIENT + '/2');
   };
   
 

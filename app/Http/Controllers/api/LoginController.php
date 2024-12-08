@@ -58,13 +58,18 @@ class LoginController extends Controller
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
+            'remember' => 'nullable|boolean', // Optional "remember me" field
         ]);
 
         $user = User::where('email', $request->email)->first();
 
         if ($user && Hash::check($request->password, $user->password)) {
-            if (!$user->isAdmin) { 
-                Auth::login($user);
+            if (!$user->isAdmin()) { 
+                // Check if "remember me" is selected
+                $remember = $request->has('remember') && $request->remember;
+
+                Auth::login($user, $remember);
+
                 return response()->json([
                     'success' => true,
                     'message' => 'Connexion réussie.',

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axiosInstance from "../../axiosConfig";
-import Cookies from 'js-cookie'; 
+import Cookies from "js-cookie";
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -13,21 +13,21 @@ export default function Register() {
   });
 
   const [errors, setErrors] = useState({});
-  const [loading, setLoading] = useState(false); 
-  const [successMessage, setSuccessMessage] = useState(""); 
+  const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
-      [name]: value, 
+      [name]: value,
     }));
   };
 
   useEffect(() => {
     const getCsrf = async () => {
       try {
-        await axiosInstance.get('http://localhost:8000/sanctum/csrf-cookie');
+        await axiosInstance.get("http://localhost:8000/sanctum/csrf-cookie");
       } catch (error) {
         console.log(error);
       }
@@ -37,26 +37,47 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); 
+    setLoading(true);
+    setErrors({}); // Clear previous errors
+
+    // Password validation
+    if (formData.password.length < 6) {
+      setErrors({ password: "Le mot de passe doit contenir au moins 6 caractères." });
+      setLoading(false);
+      return;
+    }
+
+    if (formData.password !== formData.password_confirmation) {
+      setErrors({ password_confirmation: "Les mots de passe ne correspondent pas." });
+      setLoading(false);
+      return;
+    }
 
     try {
-      const csrfToken = Cookies.get('XSRF-TOKEN');
+      const csrfToken = Cookies.get("XSRF-TOKEN");
       const response = await axiosInstance.post("/register", formData, {
         headers: {
-          'X-XSRF-TOKEN': csrfToken,
+          "X-XSRF-TOKEN": csrfToken,
         },
       });
 
       setSuccessMessage("Un message a été envoyé à votre adresse e-mail pour la vérification.");
-
-      console.log(response.data); 
+      setFormData({
+        nom: "",
+        prenom: "",
+        email: "",
+        password: "",
+        password_confirmation: "",
+        type: "",
+      }); // Reset form data
+      console.log(response.data);
     } catch (error) {
       console.log(error);
       if (error.response && error.response.data) {
         setErrors(error.response.data.errors);
       }
     } finally {
-      setLoading(false); 
+      setLoading(false);
     }
   };
 
@@ -89,9 +110,7 @@ export default function Register() {
 
                   {/* Success Message */}
                   {successMessage && (
-                    <div className="alert alert-success">
-                      {successMessage}
-                    </div>
+                    <div className="alert alert-success">{successMessage}</div>
                   )}
 
                   <form onSubmit={handleSubmit} className="user">
@@ -99,7 +118,9 @@ export default function Register() {
                       <div className="col-sm-6 mb-3 mb-sm-0">
                         <input
                           type="text"
-                          className={`form-control form-control-user ${errors.nom ? "is-invalid" : ""}`}
+                          className={`form-control form-control-user ${
+                            errors.nom ? "is-invalid" : ""
+                          }`}
                           id="nom"
                           name="nom"
                           placeholder="Nom"
@@ -107,12 +128,16 @@ export default function Register() {
                           onChange={handleInputChange}
                           required
                         />
-                        {errors.nom && <div className="invalid-feedback">{errors.nom}</div>}
+                        {errors.nom && (
+                          <div className="invalid-feedback">{errors.nom}</div>
+                        )}
                       </div>
                       <div className="col-sm-6">
                         <input
                           type="text"
-                          className={`form-control form-control-user ${errors.prenom ? "is-invalid" : ""}`}
+                          className={`form-control form-control-user ${
+                            errors.prenom ? "is-invalid" : ""
+                          }`}
                           id="prenom"
                           name="prenom"
                           placeholder="Prenom"
@@ -120,14 +145,18 @@ export default function Register() {
                           onChange={handleInputChange}
                           required
                         />
-                        {errors.prenom && <div className="invalid-feedback">{errors.prenom}</div>}
+                        {errors.prenom && (
+                          <div className="invalid-feedback">{errors.prenom}</div>
+                        )}
                       </div>
                     </div>
 
                     <div className="form-group">
                       <input
                         type="email"
-                        className={`form-control form-control-user ${errors.email ? "is-invalid" : ""}`}
+                        className={`form-control form-control-user ${
+                          errors.email ? "is-invalid" : ""
+                        }`}
                         id="email"
                         name="email"
                         placeholder="Adresse Email"
@@ -135,14 +164,18 @@ export default function Register() {
                         onChange={handleInputChange}
                         required
                       />
-                      {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+                      {errors.email && (
+                        <div className="invalid-feedback">{errors.email}</div>
+                      )}
                     </div>
 
                     <div className="form-group row">
                       <div className="col-sm-6 mb-3 mb-sm-0">
                         <input
                           type="password"
-                          className={`form-control form-control-user ${errors.password ? "is-invalid" : ""}`}
+                          className={`form-control form-control-user ${
+                            errors.password ? "is-invalid" : ""
+                          }`}
                           id="password"
                           name="password"
                           placeholder="Mot de passe"
@@ -150,12 +183,16 @@ export default function Register() {
                           onChange={handleInputChange}
                           required
                         />
-                        {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+                        {errors.password && (
+                          <div className="invalid-feedback">{errors.password}</div>
+                        )}
                       </div>
                       <div className="col-sm-6">
                         <input
                           type="password"
-                          className={`form-control form-control-user ${errors.password_confirmation ? "is-invalid" : ""}`}
+                          className={`form-control form-control-user ${
+                            errors.password_confirmation ? "is-invalid" : ""
+                          }`}
                           id="password_confirmation"
                           name="password_confirmation"
                           placeholder="Confirmez le mot de passe"
@@ -163,13 +200,19 @@ export default function Register() {
                           onChange={handleInputChange}
                           required
                         />
-                        {errors.password_confirmation && <div className="invalid-feedback">{errors.password_confirmation}</div>}
+                        {errors.password_confirmation && (
+                          <div className="invalid-feedback">
+                            {errors.password_confirmation}
+                          </div>
+                        )}
                       </div>
                     </div>
 
                     <div className="form-group">
                       <select
-                        className={`form-control w-100 rounded ${errors.type ? "is-invalid" : ""}`}
+                        className={`form-control w-100 rounded ${
+                          errors.type ? "is-invalid" : ""
+                        }`}
                         id="type"
                         name="type"
                         value={formData.type}
@@ -182,12 +225,14 @@ export default function Register() {
                         <option value="parti">Particulier</option>
                         <option value="société">Société</option>
                       </select>
-                      {errors.type && <div className="invalid-feedback">{errors.type}</div>}
+                      {errors.type && (
+                        <div className="invalid-feedback">{errors.type}</div>
+                      )}
                     </div>
 
-                    <button 
-                      type="submit" 
-                      className="btn btn-danger btn-user btn-block" 
+                    <button
+                      type="submit"
+                      className="btn btn-danger btn-user btn-block"
                       disabled={loading}
                     >
                       {loading ? "Enregistrement..." : "Enregistrer"}

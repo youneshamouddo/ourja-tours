@@ -28,6 +28,12 @@ class VoitureSearchRequest extends FormRequest
             'heure_debut' => 'required|date_format:H:i',
             'date_fin' => 'required|date|after:today',
             'heure_fin' => 'required|date_format:H:i',
+            'marque' => 'nullable|string',
+            'gamme'=> 'nullable|string',
+            'carburant' =>'nullable|string',
+            'priceMin'=>'nullable',
+            'priceMax'=>'nullable',
+            'boite_vitesse'=>'nullable|string'
 
         ];
     }

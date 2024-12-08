@@ -41,6 +41,7 @@ Route::prefix('voitures/marques')->name('marques.')->group(function() {
 
 
 Route::prefix('voitures')->name('voitures.')->group(function() {
+    Route::get('/filters',[VoitureController::class,'getFilters'])->name('getFilters');
     Route::get('/all', [VoitureController::class, 'index'])->name('index');
     Route::get('/all/{marque}', [VoitureController::class, 'getVoituresByMarque'])->name('getVoituresByMarque')->middleware('auth:sanctum');
     Route::get('/{voiture}',[VoitureController::class, 'show'])->name('show');
@@ -59,6 +60,7 @@ Route::prefix('options_supplementaire')->name('options_supplementaire.')->group(
 
 Route::post('/login/admin',[LoginController::class,'loginAdmin'])->name('loginAdmin');
 Route::post('/logout/admin',[LoginController::class,'logoutAdmin'])->name('logoutAdmin');
+Route::post('/login',[LoginController::class,'loginClient'])->name('loginClient');
 Route::put('/admin/update',[AdminController::class,'update'])->name('admin.update');
 
 Route::post('/register',[RegisterController::class,'registerClient'])->name('registerClient');

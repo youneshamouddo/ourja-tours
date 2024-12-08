@@ -2,27 +2,26 @@ import React, { useEffect, useState } from "react";
 import axiosInstance from "../../axiosConfig";
 import Cookies from "js-cookie";
 
-
 const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
   const [formData, setFormData] = useState({
-    modele: voiture.modele,
-    immatriculation: voiture.immatriculation,
-    coleur: voiture.coleur,
-    prix: voiture.prix,
-    klm: voiture.klm,
-    passagers: voiture.passagers,
-    bagages: voiture.bagages,
-    boite_vitesse: voiture.boite_vitesse,
-    carburant: voiture.carburant,
-    taxe: voiture.taxe,
-    taxe_period: voiture.taxe_period,
-    visite_technique: voiture.visite_technique,
-    visite_technique_period: voiture.visite_technique_period,
-    assurance: voiture.assurance,
-    assurance_period: voiture.assurance_period,
-    reparation: voiture.reparation,
-    penalite: voiture.penalite,
-    gamme_id: voiture.gamme.id,
+    modele: '',
+    immatriculation: '',
+    coleur: '',
+    prix: '',
+    klm: '',
+    passagers: '',
+    bagages: '',
+    boite_vitesse: '',
+    carburant: '',
+    taxe: '',
+    taxe_period: '',
+    visite_technique: '',
+    visite_technique_period: '',
+    assurance: '',
+    assurance_period: '',
+    reparation: '',
+    penalite: '',
+    gamme_id: '',
     img: null,
   });
 
@@ -42,7 +41,32 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
     if (show) {
       fetchGammes();
     }
-  }, [show]);
+
+    // If voiture is updated, update the form data
+    if (voiture) {
+      setFormData({
+        modele: voiture.modele || '',
+        immatriculation: voiture.immatriculation || '',
+        coleur: voiture.coleur || '',
+        prix: voiture.prix || '',
+        klm: voiture.klm || '',
+        passagers: voiture.passagers || '',
+        bagages: voiture.bagages || '',
+        boite_vitesse: voiture.boite_vitesse || '',
+        carburant: voiture.carburant || '',
+        taxe: voiture.taxe || '',
+        taxe_period: voiture.taxe_period || '',
+        visite_technique: voiture.visite_technique || '',
+        visite_technique_period: voiture.visite_technique_period || '',
+        assurance: voiture.assurance || '',
+        assurance_period: voiture.assurance_period || '',
+        reparation: voiture.reparation || '',
+        penalite: voiture.penalite || '',
+        gamme_id: voiture.gamme ? voiture.gamme.id : '', 
+        img: null,
+      });
+    }
+  }, [show, voiture,gammes]); // Re-run if voiture or show changes
 
   const [loading, setLoading] = useState(false);
 
@@ -184,7 +208,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
               <div className="mb-3">
                 <label>Boîte de Vitesse</label>
                 <select
-                 
                   className="form-select"
                   name="boite_vitesse"
                   value={formData.boite_vitesse}
@@ -208,101 +231,7 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                 />
               </div>
 
-              {/* Date and Period */}
               <div className="mb-3">
-                <label>Taxe</label>
-                <div className="d-flex">
-                  <input
-                    type="date"
-                    className="form-control me-2"
-                    name="taxe"
-                    value={formData.taxe}
-                    onChange={handleChange}
-                    required
-                  />
-                  <select
-                    name="taxe_period"
-                    className="form-select"
-                    value={formData.taxe_period}
-                    onChange={handleChange}
-                  >
-                    <option value="semestrielle">Semestrielle</option>
-                    <option value="annuelle">Annuelle</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="mb-3">
-                <label>Visite Technique</label>
-                <div className="d-flex">
-                  <input
-                    type="date"
-                    className="form-control me-2"
-                    name="visite_technique"
-                    value={formData.visite_technique}
-                    onChange={handleChange}
-                    required
-                  />
-                  <select
-                    name="visite_technique_period"
-                    className="form-select"
-                    value={formData.visite_technique_period}
-                    onChange={handleChange}
-                  >
-                    <option value="semestrielle">Semestrielle</option>
-                    <option value="annuelle">Annuelle</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="mb-3">
-                <label>Assurance</label>
-                <div className="d-flex">
-                  <input
-                    type="date"
-                    className="form-control me-2"
-                    name="assurance"
-                    value={formData.assurance}
-                    onChange={handleChange}
-                    required
-                  />
-                  <select
-                    name="assurance_period"
-                    className="form-select"
-                    value={formData.assurance_period}
-                    onChange={handleChange}
-                  >
-                    <option value="semestrielle">Semestrielle</option>
-                    <option value="annuelle">Annuelle</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="mb-3">
-                <label>Réparation</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  name="reparation"
-                  value={formData.reparation}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="mb-3">
-                <label>Pénalité</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  name="penalite"
-                  value={formData.penalite}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-             <div className="mb-3">
                 <label>Gamme</label>
                 <select
                   className="form-select"

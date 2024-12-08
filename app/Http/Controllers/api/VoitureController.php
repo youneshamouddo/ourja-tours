@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\api;
 
 use Carbon\Carbon;
+use App\Models\Gamme;
 use App\Models\Marque;
 use App\Models\Voiture;
 use Illuminate\Http\Request;
@@ -17,13 +18,48 @@ class VoitureController extends Controller
     {
         $date_debut = Carbon::createFromFormat('Y-m-d H:i', $request->date_debut . ' ' . $request->heure_debut)->toDateTimeString();
         $date_fin = Carbon::createFromFormat('Y-m-d H:i', $request->date_fin . ' ' . $request->heure_fin)->toDateTimeString();
-        $voitures = Voiture::with(['marque','gamme'])
-        ->whereDoesntHave('reservations', function ($query) use ($date_debut, $date_fin) {
-            $query->whereBetween('date_debut', [$date_debut, $date_fin])
-                ->orWhereBetween('date_fin', [$date_debut, $date_fin]);
-        })
-        ->get();
-        
+
+        $query = Voiture::with(['marque', 'gamme'])
+            ->whereDoesntHave('reservations', function ($query) use ($date_debut, $date_fin) {
+                $query->whereBetween('date_debut', [$date_debut, $date_fin])
+                    ->orWhereBetween('date_fin', [$date_debut, $date_fin]);
+            });
+
+        // Marque filter
+        if ($request->filled('marque')) {
+            $query->whereHas('marque', function ($q) use ($request) {
+                $q->where('nom', $request->marque);
+            });
+        }
+
+        // Gamme filter
+        if ($request->filled('gamme')) {
+            $query->whereHas('gamme', function ($q) use ($request) {
+                $q->where('nom', $request->gamme);
+            });
+        }
+
+        // Carburant filter
+        if ($request->filled('carburant')) {
+            $query->where('carburant', $request->carburant);
+        }
+
+        // Boîte de Vitesse filter
+        if ($request->filled('boite_vitesse')) {
+            $query->where('boite_vitesse', $request->boite_vitesse);
+        }
+
+        // Price Min filter
+        if ($request->filled('priceMin')) {
+            $query->where('prix', '>=', $request->priceMin);
+        }
+
+        // Price Max filter
+        if ($request->filled('priceMax')) {
+            $query->where('prix', '<=', $request->priceMax);
+        }
+
+        $voitures = $query->paginate(20);
 
         return response()->json([
             'success' => true,
@@ -31,6 +67,8 @@ class VoitureController extends Controller
             'voitures' => $voitures,
         ], 200);
     }
+
+    
 
     public function getVoituresByMarque(Marque $marque){
         $voitures = $marque->voitures()->with(['marque','gamme'])->get();
@@ -41,6 +79,19 @@ class VoitureController extends Controller
         ], 200);
     }
 
+    public function getFilters(){
+        $marques = Marque::select('id', 'nom')->get();
+        $gammes = Gamme::select('id', 'nom')->get();
+        $carburants =  Voiture::distinct('carburant')->pluck('carburant');
+        return response()->json([
+            'success' => true,
+            'marques' =>$marques,
+            'gammes' => $gammes,
+            'carburants' => $carburants
+        ]);
+
+        
+    }
 
     public function show(Voiture $voiture)
     {   $voiture->load(['marque','gamme']);
