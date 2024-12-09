@@ -12,7 +12,7 @@ class ClientRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,10 +23,10 @@ class ClientRequest extends FormRequest
     public function rules()
     {
         return [
-            'nom' => 'required|string',
-            'prenom' => 'required|string',
+            'nom' => 'nullable|string',
+            'prenom' => 'nullable|string',
             'email' => [
-                'required',
+                'nullable',
                 'email',
                 Rule::unique('users', 'email')->ignore(auth()->id()),
             ],
@@ -41,7 +41,7 @@ class ClientRequest extends FormRequest
             'societe' => 'nullable|string|max:30',
             'cin' => 'nullable|string|max:255',
             'cin_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5000',
-            'marocain'=>'nullable|in:true'
+            'marocain'=>'nullable|in:true,false'
         ];
     }
 

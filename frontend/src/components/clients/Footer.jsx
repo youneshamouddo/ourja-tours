@@ -1,8 +1,9 @@
 import React from 'react';
-
+import { LOGIN_CLIENT, REGISTER_CLIENT } from '../../routers';
+import { Link } from 'react-router-dom';
 export default function Footer() {
   return (
-    <div className="container-fluid bg-dark text-light footer pt-5  wow fadeIn" data-wow-delay="0.1s">
+    <div className="container-fluid bg-dark text-light  footer pt-5  wow fadeIn" data-wow-delay="0.1s">
       <div className="container py-5">
         <div className="row g-5">
           {/* Address Section */}
@@ -56,16 +57,15 @@ export default function Footer() {
           </div>
           {/* Sign Up Section */}
           <div className="col-lg-3 col-md-6">
-            <h4 className="text-light mb-4">Se connecter</h4>
+            <Link to={LOGIN_CLIENT} > <h5 className="text-light mb-4">Se connecter</h5></Link>
             <div className="position-relative mx-auto" style={{ maxWidth: '400px' }}>
-              <a href="login.html">
-                <button
+                <Link
                   type="button"
+                  to={REGISTER_CLIENT}
                   className="btn btn-danger  position-absolute top-0 end-0 mt-2 me-7"
                 >
-                  SignUp
-                </button>
-              </a>
+                  Register
+                </Link>
             </div>
           </div>
         </div>

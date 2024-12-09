@@ -194,7 +194,7 @@ export default function FirstStep() {
                 {options.map((option)=>(option.quantity>0 ? <div key={option.id}><strong>{option.nom} : </strong>{option.prix * option.quantity}/MAD<br /></div> : null))}
                 <strong>Prix pour {diffInDays} jours :</strong> {voiture.prix * diffInDays}/MAD<br />
                 <strong>Total : </strong>
-                {options.map((option)=>(option.quantity>0 ? option.prix * option.quantity +prix : prix))}/MAD<br />
+                {options.length>0?options.map((option)=>  (option.prix * option.quantity +prix )):prix}/MAD<br />
               </p>
             </div>
           </div>

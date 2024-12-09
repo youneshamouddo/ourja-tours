@@ -27,6 +27,8 @@ class RegisterClientRequest extends FormRequest
             'type' => 'required|string|in:parti,société',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
+            'genre' => 'required|string|in:homme,femme,personnalise',
+            'date_naissance'=>'required|date',
         ];
     }
 

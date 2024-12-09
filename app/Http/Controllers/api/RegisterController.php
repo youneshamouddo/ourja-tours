@@ -27,6 +27,8 @@ class RegisterController extends Controller
         Client::create([
             'user_id'=>$user->id,
             'type'=>$formfields['type'],
+            'genre'=>$formfields['genre'],
+            'date_naissance'=>$formfields['date_naissance'],
         ]);
     
         

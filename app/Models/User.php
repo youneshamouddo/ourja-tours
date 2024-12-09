@@ -22,7 +22,7 @@ class User extends Authenticatable
         'prenom',
         'email',
         'password',
-        'type',
+        'type'
         
     ];
 
@@ -34,7 +34,6 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
-        'type',
     ];
 
     /**

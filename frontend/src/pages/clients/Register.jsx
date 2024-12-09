@@ -10,6 +10,8 @@ export default function Register() {
     password: "",
     password_confirmation: "",
     type: "",
+    genre: "",
+    date_naissance: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -53,6 +55,17 @@ export default function Register() {
       return;
     }
 
+    // Age verification - Check if the user is older than 18
+    const birthDate = new Date(formData.date_naissance);
+    const age = new Date().getFullYear() - birthDate.getFullYear();
+    const month = new Date().getMonth() - birthDate.getMonth();
+
+    if (age < 18 || (age === 18 && month < 0)) {
+      setErrors({ date_naissance: "Date non valide." });
+      setLoading(false);
+      return;
+    }
+
     try {
       const csrfToken = Cookies.get("XSRF-TOKEN");
       const response = await axiosInstance.post("/register", formData, {
@@ -69,12 +82,14 @@ export default function Register() {
         password: "",
         password_confirmation: "",
         type: "",
+        genre: "",
+        date_naissance: "",
       }); // Reset form data
       console.log(response.data);
     } catch (error) {
       console.log(error);
       if (error.response && error.response.data) {
-        setErrors(error.response.data.errors);
+        setErrors(error.response.data.errors || {});
       }
     } finally {
       setLoading(false);
@@ -227,6 +242,47 @@ export default function Register() {
                       </select>
                       {errors.type && (
                         <div className="invalid-feedback">{errors.type}</div>
+                      )}
+                    </div>
+
+                    <div className="form-group">
+                      <select
+                        className={`form-control w-100 rounded ${
+                          errors.genre ? "is-invalid" : ""
+                        }`}
+                        id="genre"
+                        name="genre"
+                        value={formData.genre}
+                        onChange={handleInputChange}
+                        required
+                      >
+                        <option value="" disabled>
+                          Sélectionnez un genre
+                        </option>
+                        <option value="homme">Homme</option>
+                        <option value="femme">Femme</option>
+                        <option value="personnalise">Personnalisé</option>
+                      </select>
+                      {errors.genre && (
+                        <div className="invalid-feedback">{errors.genre}</div>
+                      )}
+                    </div>
+
+                    <div className="form-group">
+                      <input
+                        type="date"
+                        className={`form-control form-control-user ${
+                          errors.date_naissance ? "is-invalid" : ""
+                        }`}
+                        id="date_naissance"
+                        name="date_naissance"
+                        placeholder="Date de naissance"
+                        value={formData.date_naissance}
+                        onChange={handleInputChange}
+                        required
+                      />
+                      {errors.date_naissance && (
+                        <div className="invalid-feedback">{errors.date_naissance}</div>
                       )}
                     </div>
 

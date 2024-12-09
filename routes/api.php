@@ -14,7 +14,6 @@ use App\Http\Controllers\api\RegisterController;
 use App\Http\Controllers\api\ResirvationController;
 use App\Http\Controllers\api\OptionSupplementaireController;
 
-
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -73,9 +72,13 @@ Route::prefix('resirvations')->name('resirvations')->group(function(){
 });
 
 Route::prefix('clients')->name('clients')->group(function(){
-    Route::get('/',[ClientController::class,'index'])->name('index');
+    Route::get('/auth',[ClientController::class,'userClient'])->name('userClient');
+    Route::get('/',[ClientController::class,'index'])->name('index')->middleware('auth:sanctum');
     Route::get('/{client}',[ClientController::class,'show'])->name('show');
+    Route::put('/',[ClientController::class,'update'])->name('update');
     Route::delete('/by_admin/{client}',[ClientController::class,'deleteByAdmin'])->name('deleteByAdmin');
+    Route::post('/contact',[ClientController::class,'sendMessage'])->name('sendMessage');
+   
 });
 
 
@@ -86,5 +89,7 @@ Route::prefix('places')->name('places')->group(function(){
 
 Route::prefix('gammes')->name('gammes')->group(function(){
     Route::get('/',[GammeController::class,'index'])->name('index');
+    Route::post('/',[GammeController::class,'store'])->name('store');
+    Route::delete('/{gamme}',[GammeController::class,'destroy'])->name('destroy');
 });
 

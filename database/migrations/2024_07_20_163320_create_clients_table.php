@@ -25,6 +25,8 @@ return new class extends Migration
             $table->string('cin')->nullable();
             $table->string('cin_image')->nullable();
             $table->string('marocain')->nullable();
+            $table->string('genre');
+            $table->date('date_naissance');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });

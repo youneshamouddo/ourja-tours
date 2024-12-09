@@ -16,6 +16,9 @@ import VoituresResirvation from "../pages/clients/VoituresResirvation";
 import Resirvation from "../pages/clients/Resirvation";
 import FirstStep from "../components/clients/FirstStep";
 import SecondStep from "../components/clients/SecondStep";
+import Gammes from "../pages/dashboard/Gammes";
+import Contact from "../pages/clients/Contact";
+import ThirdStep from "../components/clients/ThirdStep";
 
 export const MARQUES = '/marques';
 export const VOITURES = '/voitures';
@@ -30,6 +33,8 @@ export const LOGIN_CLIENT = '/login'
 export const REGISTER_CLIENT = '/register'
 export const VOITURES_CLIENT = '/voitures'
 export const RESIRVATION_ClIENT = '/voitures/resirvation'
+export const GAMMES = '/gammes'
+export const CONTACT = '/contact'
 
 
 export const router = createBrowserRouter([
@@ -63,6 +68,10 @@ export const router = createBrowserRouter([
            {
             path : INFORMATIONS,
             element : <Informations/>
+           },
+           {
+            path : GAMMES,
+            element : <Gammes/>
            }
 
         
@@ -93,8 +102,16 @@ export const router = createBrowserRouter([
                     {
                         path : RESIRVATION_ClIENT + '/2',
                         element : <SecondStep/>
+                    },
+                    {
+                        path : RESIRVATION_ClIENT + '/3',
+                        element : <ThirdStep/>
                     }
                 ]
+            },
+            {
+                path : CONTACT,
+                element : <Contact/>
             }
         ]
     },

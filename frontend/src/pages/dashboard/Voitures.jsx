@@ -79,7 +79,7 @@ export default function Voitures() {
         </>
       )}
 
-      {/* Add Voiture Modal */}
+      
       <AddVoitureModal
         show={showModal}
         onClose={() => setShowModal(false)}

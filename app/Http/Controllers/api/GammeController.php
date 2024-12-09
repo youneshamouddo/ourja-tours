@@ -17,4 +17,29 @@ class GammeController extends Controller
             'gammes' => $gammes,
         ]);
     }
+
+    public function store(Request $request)
+    {
+        $validatedData = $request->validate([
+            "nom" => "required|string"
+        ]);
+
+        $gamme = Gamme::create($validatedData);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'La gamme a été créée avec succès.',
+            'gamme' => $gamme ,
+        ]);
+    }
+
+    public function destroy(Gamme $gamme){
+        $gamme->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'La gamme a été supprimée avec succès.',
+        ]);
+
+    }
 }

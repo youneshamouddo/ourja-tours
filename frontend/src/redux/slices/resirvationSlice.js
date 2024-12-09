@@ -32,7 +32,6 @@ const resirvationSlice = createSlice({
     },
     setResirvationOptions : (state,action) =>{
       state.options = action.payload
-      console.log(state.options)
     }
   },
 })

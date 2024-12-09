@@ -18,7 +18,13 @@ class Client extends Model
         'permis',
         'ice',
         'passeport',
-        'user_id'
+        'user_id',
+        'genre',
+        'date_naissance',
+        'permis_image',
+        'cin_image',
+        'passeport_image',
+        'marocain'
     ];
 
     public function user()

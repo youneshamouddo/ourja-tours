@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-export default function SwipeableAlert({ messages, onClose, duration = 3000 }) {
+export default function SwipeableAlert({ messages, onClose, duration = 3000, type = 'error' }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -17,6 +17,12 @@ export default function SwipeableAlert({ messages, onClose, duration = 3000 }) {
 
   if (!visible || !messages || messages.length === 0) return null;
 
+  // Define colors based on the message type
+  const alertColors = {
+    error: '#ff6b6b', // Red for errors
+    success: '#4CAF50', // Green for success
+  };
+
   return (
     <div
       style={{
@@ -26,7 +32,7 @@ export default function SwipeableAlert({ messages, onClose, duration = 3000 }) {
         transform: 'translateX(-50%)',
         zIndex: 1050,
         padding: '15px 20px',
-        backgroundColor: '#ff6b6b',
+        backgroundColor: alertColors[type] || '#ff6b6b', // Default to red if no type is provided
         color: 'white',
         borderRadius: '5px',
         boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',

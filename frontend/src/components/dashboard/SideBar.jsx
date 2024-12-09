@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CLIENTS, MARQUES, OPTION_SUPPLEMENTAIRE, RESIRVATIONS } from '../../routers'
+import { CLIENTS, GAMMES, MARQUES, OPTION_SUPPLEMENTAIRE, RESIRVATIONS } from '../../routers'
 
 export default function SideBar() {
   
@@ -56,6 +56,7 @@ export default function SideBar() {
         >
           <div className="bg-white py-2 collapse-inner rounded">
             <Link className="collapse-item" to={MARQUES}>Parc de voitures</Link>
+            <Link className="collapse-item" to={GAMMES}>Gammes de voiture</Link>
           </div>
         </div>
       </li>

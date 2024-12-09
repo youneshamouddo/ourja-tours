@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { HOME } from '../../routers';
+import { CONTACT, HOME, LOGIN_CLIENT, REGISTER_CLIENT } from '../../routers';
 
 export default function NavBar() {
   return (
@@ -23,12 +23,15 @@ export default function NavBar() {
           <Link to={HOME} className="nav-item nav-link active">
             Accueil
           </Link>
-          <a href="login.html" className="nav-item nav-link">
+          <Link to={LOGIN_CLIENT} className="nav-item nav-link">
             Login
-          </a>
-          <a href="contact.html" className="nav-item nav-link">
+          </Link>
+          <Link to={REGISTER_CLIENT} className="nav-item nav-link">
+            Register
+          </Link>
+          <Link to={CONTACT} className="nav-item nav-link">
             Contact
-          </a>
+          </Link>
         </div>
       </div>
     </nav>
