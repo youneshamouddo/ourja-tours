@@ -30,6 +30,10 @@ export default function SecondStep() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if(user.client.societe || user.client.marocain || user.passeport){
+      navigate(RESIRVATION_ClIENT + '/3');
+    }
+
     dispatch(setStep(2));
   }, [dispatch]);
 
@@ -161,7 +165,7 @@ export default function SecondStep() {
           />
         </div>
 
-        {user.client.type === 'parti' && (
+        {user?.client.type === 'parti' && (
           <>
             <div className="col-md-6">
               <label className="form-label">Passeport</label>
@@ -199,7 +203,7 @@ export default function SecondStep() {
           </>
         )}
 
-        {user.client.type === 'société' && (
+        {user?.client.type === 'société' && (
           <>
           <div className="col-md-6">
             <label className="form-label">ICE</label>

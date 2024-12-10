@@ -69,7 +69,15 @@ class LoginController extends Controller
 
         if ($user && Hash::check($request->password, $user->password)) {
             if (!$user->isAdmin()) { 
-                
+                if($user->email_verified_at === null){
+
+                    return response()->json([
+                        'success' => false,
+                        'error' => "Votre e-mail n'est pas encore vérifié.",
+                        
+                    ]);
+
+                }
                 $remember = $request->has('remember') && $request->remember;
 
                 Auth::login($user, $remember);
@@ -95,9 +103,10 @@ class LoginController extends Controller
 
     public function logoutClient(Request $request)
     {
-        Auth::logout();
+       
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        Auth::logout();
 
         return response()->json([
             'success' => true,

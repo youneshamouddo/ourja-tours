@@ -14,6 +14,16 @@ use App\Http\Requests\VoitureSearchRequest;
 
 class VoitureController extends Controller
 {
+
+
+
+    public function __construct()
+    {
+        $this->middleware('admin')->except(['index','getFilters','show']);
+
+        
+    }
+
     public function index(VoitureSearchRequest $request)
     {
         $date_debut = Carbon::createFromFormat('Y-m-d H:i', $request->date_debut . ' ' . $request->heure_debut)->toDateTimeString();

@@ -5,8 +5,11 @@ import axiosInstance from '../../axiosConfig';
 import CarCard from '../../components/clients/carCard';
 import LoadingSpinner from '../../components/clients/LoadingSpinner';
 import ChangeResirvationDateLieu from '../../components/dashboard/ChangeResirvationDateLieu';
+import { useNavigate } from 'react-router-dom';
+import { HOME } from '../../routers';
 
 export default function VoituresResirvation() {
+    const navigate = useNavigate();
     const { lieu_prise, lieu_retour, date_debut, heure_debut, date_fin, heure_fin } = useSelector(
         (state) => state.resirvation
     );
@@ -36,6 +39,9 @@ export default function VoituresResirvation() {
 
     
     useEffect(() => {
+        if(lieu_prise == null){
+            navigate(HOME)
+        }
         setFilterLoading(true); 
         axiosInstance.get('/voitures/filters')
             .then((response) => {

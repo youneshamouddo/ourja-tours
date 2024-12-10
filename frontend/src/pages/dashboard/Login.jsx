@@ -3,6 +3,8 @@ import axiosInstance from '../../axiosConfig';
 import Cookies from 'js-cookie'; 
 import { useNavigate } from 'react-router-dom'; 
 import { MARQUES } from '../../routers';
+import { useDispatch } from 'react-redux';
+import { clearUser } from '../../redux/slices/userSlice';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -11,9 +13,11 @@ const Login = () => {
   const [errors, setErrors] = useState([]);
   const [loadingAuth, setLoadingAuth] = useState(true); 
   const navigate = useNavigate();
+  const dispacth = useDispatch();
 
  
   useEffect(() => {
+    dispacth(clearUser());
     const checkAuth = async () => {
       try {
         await axiosInstance.get('http://localhost:8000/sanctum/csrf-cookie');

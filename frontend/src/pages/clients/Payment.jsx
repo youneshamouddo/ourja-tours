@@ -1,10 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useSelector } from 'react-redux';
 import Cookies from 'js-cookie'; // Ensure this library is installed
 import axiosInstance from '../../axiosConfig';
 import SwipeableAlert from '../../components/clients/SwipeableAlert';
+import { useNavigate } from 'react-router-dom';
+import { HOME } from '../../routers';
 export default function Payment() {
+  const navigate = useNavigate()
+  useEffect(()=>{
+    if(lieu_prise == null){
+      navigate(HOME)
+    }
+  },[])
   const {
     voiture_id,
     lieu_prise,

@@ -1,12 +1,14 @@
 import React from 'react';
 import { API_BASE_URL } from '../../../config';
-import { Link } from 'react-router-dom';
-import { RESIRVATION_ClIENT } from '../../routers';
-import { useDispatch } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+import { LOGIN_CLIENT, RESIRVATION_ClIENT } from '../../routers';
+import { useDispatch, useSelector } from 'react-redux';
 import { setVoiture } from '../../redux/slices/resirvationSlice';
 
 const CarCard = ({ voiture }) => {
+  const {user} = useSelector((state)=>state.user);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   return (
     <div className="card mt-5" style={{ 
         width: '18rem', 
@@ -50,8 +52,13 @@ const CarCard = ({ voiture }) => {
           <div><i className="fas fa-road me-2"></i> <strong>Kilométrage:</strong> {voiture.klm} KM</div> {/* Add Kilométrage */}
           <div><i className="fas fa-palette me-2"></i> <strong>Couleur:</strong> {voiture.coleur}</div> {/* Add Couleur */}
         </div>
-        <Link to={RESIRVATION_ClIENT+'/1'}
+        <button 
           onClick={()=>{
+            if(user == null){
+              navigate(LOGIN_CLIENT);
+            }else{
+              navigate(RESIRVATION_ClIENT+'/1');
+            }
             dispatch(setVoiture(voiture.id))
           }}
           className="btn btn-danger w-100"
@@ -62,7 +69,7 @@ const CarCard = ({ voiture }) => {
           }}
         >
           Réserver
-        </Link>
+        </button>
       </div>
     </div>
   );

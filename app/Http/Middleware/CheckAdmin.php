@@ -19,6 +19,8 @@ class CheckAdmin
         if( Auth::user()->type === 'admin'){
             return $next($request);
         }
-        return abort(403, 'Unauthorized');
+        return response()->json([
+            "message"=>"Unauthorized",
+        ]);
     }
 }

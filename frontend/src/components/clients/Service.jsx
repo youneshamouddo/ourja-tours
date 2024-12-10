@@ -1,6 +1,7 @@
 import React from 'react';
 import imgKeys from '../../../public/assets/images/keys-2265003_1280.jpg';
-
+import { Link } from 'react-router-dom';
+import { CONTACT } from '../../routers';
 export default function Service() {
   return (
     <div className="container-xxl service py-5">
@@ -79,9 +80,9 @@ export default function Service() {
                     <p>
                       <i className="fa fa-check text-danger me-3"></i>Accès à une flotte variée
                     </p>
-                    <a href="contact.html" className="btn btn-danger py-3 px-5 mt-3">
+                    <Link to={CONTACT} className="btn btn-danger py-3 px-5 mt-3">
                       Contacter nous<i className="fa fa-arrow-right ms-3"></i>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -113,9 +114,9 @@ export default function Service() {
                     <p>
                       <i className="fa fa-check text-danger me-3"></i>Modern Equipment
                     </p>
-                    <a href="contact.html" className="btn btn-danger py-3 px-5 mt-3">
+                    <Link to={CONTACT} className="btn btn-danger py-3 px-5 mt-3">
                       Contacter nous<i className="fa fa-arrow-right ms-3"></i>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -147,9 +148,9 @@ export default function Service() {
                     <p>
                       <i className="fa fa-check text-danger me-3"></i>Modern Equipment
                     </p>
-                    <a href="contact.html" className="btn btn-danger py-3 px-5 mt-3">
+                    <Link to={CONTACT} className="btn btn-danger py-3 px-5 mt-3">
                       Contacter nous<i className="fa fa-arrow-right ms-3"></i>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -181,9 +182,9 @@ export default function Service() {
                     <p>
                       <i className="fa fa-check text-danger me-3"></i>Modern Equipment
                     </p>
-                    <a href="contact.html" className="btn btn-danger py-3 px-5 mt-3">
+                    <Link to={CONTACT} className="btn btn-danger py-3 px-5 mt-3">
                       Contacter nous<i className="fa fa-arrow-right ms-3"></i>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

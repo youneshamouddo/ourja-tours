@@ -18,6 +18,15 @@ use App\Models\Place;
 
 class ResirvationController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('admin')->except(['store','getResirvationsClients']);
+
+        
+    }
+
+
     public function index()
     {
         $resirvations = Resirvation::with([

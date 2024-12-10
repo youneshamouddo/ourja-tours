@@ -1,8 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import Home from '../../pages/clients/Home';
+import { HOME } from '../../routers';
 
 export default function HeaderReservation() {
   const activeStep  = useSelector((state)=> state.resirvation.step); 
+  const {user} =  useSelector((state)=> state.user); 
+
+  
+
+  
   
   const stepLineStyle = {
     height: '4px',

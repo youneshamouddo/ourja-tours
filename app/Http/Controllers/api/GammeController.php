@@ -8,6 +8,15 @@ use Illuminate\Http\Request;
 
 class GammeController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('admin');
+
+        
+    }
+
+
     public function index(){
         $gammes = Gamme::all();
 

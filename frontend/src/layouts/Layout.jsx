@@ -11,12 +11,14 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import "../css/dashboard/sb-admin-2.min.css";
 import "../css/dashboard/custom.css";
 import { useSelector ,useDispatch } from 'react-redux';
-import { ADMIN_LOGIN } from '../routers';
+import { ADMIN_LOGIN, HOME } from '../routers';
 import { fetchUser } from '../redux/slices/userSlice';
 
 export default function Layout() {
     const navigate = useNavigate();
     const title = useSelector((state) => state.title.value);
+    const {user}  = useSelector((state)=> state.user)
+   
 
     const [loading, setLoading] = useState(true); 
     const dispatch = useDispatch();
@@ -30,11 +32,22 @@ export default function Layout() {
                 }else {
                     setLoading(false);
                 }
-            
+
+               
+                
+               
         };
 
         checkAuth(); 
     }, [navigate]);
+
+
+    useEffect(()=> {
+        
+        if(user?.type === "client"){
+            navigate(HOME);
+        }
+    },[user])
 
     if (loading) {
         return 
@@ -48,7 +61,7 @@ export default function Layout() {
                     <NavBar />
                     <div className='m-4'>
                         <h3 className="capitalize-first-letter text-center modern-title">
-                            {title}
+                            {title} 
                         </h3>
                         <Outlet />
                     </div>

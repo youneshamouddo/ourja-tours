@@ -10,6 +10,14 @@ use App\Http\Requests\OptionSupplementaireRequest;
 
 class OptionSupplementaireController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('admin');
+
+        
+    }
+
     public function index(){
         $options_supplementaire = OptionSupplementaire::all();
         return response()->json([

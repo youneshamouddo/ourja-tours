@@ -14,6 +14,14 @@ use Illuminate\Support\Facades\Storage;
 
 class ClientController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('admin')->only(['deleteByAdmin']);
+
+        
+    }
+
     public function index()
     {
         $clients = Client::with('user')->get();
@@ -80,8 +88,8 @@ class ClientController extends Controller
     }
 
     public function destroy(){
-        $client =   Client::find(auth()->user()->id);
-        $client->delete();
+        $user =   auth()->user();
+        $user->delete();
         return response()->json([
             'success' => true,
             'message' => 'Compte supprimé avec succès.',

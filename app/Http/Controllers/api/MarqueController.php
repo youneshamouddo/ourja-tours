@@ -9,6 +9,16 @@ use App\Http\Requests\MarqueRequest;
 
 class MarqueController extends Controller
 {
+
+
+    public function __construct()
+    {
+        $this->middleware('admin');
+
+        
+    }
+
+
     public function index(){
         $marques = Marque::all();
         return response()->json([

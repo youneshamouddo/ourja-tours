@@ -1,7 +1,10 @@
 import React from 'react';
 import { LOGIN_CLIENT, REGISTER_CLIENT } from '../../routers';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 export default function Footer() {
+  const { user } = useSelector((state) => state.user);
+
   return (
     <div className="container-fluid bg-dark text-light  footer pt-5  wow fadeIn" data-wow-delay="0.1s">
       <div className="container py-5">
@@ -57,7 +60,8 @@ export default function Footer() {
           </div>
          
           <div className="col-lg-3 col-md-6">
-            <Link to={LOGIN_CLIENT} > <h5 className="text-light mb-4">Se connecter</h5></Link>
+            {!user&&<>
+              <Link to={LOGIN_CLIENT} > <h5 className="text-light mb-4">Se connecter</h5></Link>
             <div className="position-relative mx-auto" style={{ maxWidth: '400px' }}>
                 <Link
                   type="button"
@@ -67,6 +71,9 @@ export default function Footer() {
                   Register
                 </Link>
             </div>
+            
+            </>}
+            
           </div>
         </div>
       </div>
