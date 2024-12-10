@@ -30,7 +30,7 @@ class ClientRequest extends FormRequest
                 'email',
                 Rule::unique('users', 'email')->ignore(auth()->id()),
             ],
-            'password' => 'string|min:6|confirmed',
+            'password' => 'nullable|string|min:6|confirmed',
             'telephone' => 'nullable|string|max:30',
             'adresse' => 'nullable|string|max:100',
             'permis' => 'nullable|string|max:255',

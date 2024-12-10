@@ -38,12 +38,12 @@ const AddOptionModal = ({ onAddOption }) => {
 
   return (
     <>
-      {/* Button to trigger modal */}
+     
       <button className="btn btn-primary" onClick={() => setShowModal(true)}>
         <i className="bi bi-plus-lg"></i> Ajouter une Option supplémentaire
       </button>
 
-      {/* Modal */}
+    
       {showModal && (
         <div className={`modal fade show d-block`} tabIndex="-1" aria-hidden={!showModal}>
           <div className="modal-dialog">

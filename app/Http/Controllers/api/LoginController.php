@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\api;
 
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Mail\PasswordResetMail;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class LoginController extends Controller
 {
@@ -58,14 +62,14 @@ class LoginController extends Controller
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
-            'remember' => 'nullable|boolean', // Optional "remember me" field
+            'remember' => 'nullable|boolean', 
         ]);
 
         $user = User::where('email', $request->email)->first();
 
         if ($user && Hash::check($request->password, $user->password)) {
             if (!$user->isAdmin()) { 
-                // Check if "remember me" is selected
+                
                 $remember = $request->has('remember') && $request->remember;
 
                 Auth::login($user, $remember);
@@ -100,6 +104,106 @@ class LoginController extends Controller
             'message' => 'Déconnexion réussie.',
         ]);
     }
+
+    public function resetPassword(Request $request)
+    {
+       
+        $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        
+        $user = User::where('email', $request->email)->first();
+
+       
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => "Aucun utilisateur trouvé avec cet e-mail."
+            ], 404);
+        }
+
+        
+        $token = Str::random(60); 
+
+        $email  = DB::table('password_reset_tokens')->where('email', $request->email)->first();
+
+        if($email){
+            return response()->json([
+                'success' => false,
+                'message' => "Un lien de réinitialisation de mot de passe a déjà été envoyé à cette adresse e-mail récemment."
+            ], 400);
+        }
+
+        DB::table('password_reset_tokens')->insert([
+            'email' => $request->email,
+            'token' => $token,
+            'created_at' => now(),
+        ]);
+
+        
+        Mail::to($user->email)->send(new PasswordResetMail($token));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Un lien de réinitialisation de mot de passe a été envoyé à votre adresse e-mail.'
+        ]);
+    }
+
+
+    public function editPassword($token)
+    {
+       
+        $passwordReset = DB::table('password_reset_tokens')->where('token', $token)->first();
+
+        
+        if (!$passwordReset) {
+            return view('passwords.index', ['error' => 'Le lien de réinitialisation est invalide ou a expiré.']);
+        }
+
+        
+        return view('passwords.index', compact('token'));
+    }
+
+
+
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'token' => 'required|string',
+            'password' => 'required|confirmed|min:6', 
+        ]);
+
+      
+        $passwordReset = DB::table('password_reset_tokens')->where('token', $request->token)->first();
+
+       
+        if (!$passwordReset) {
+            return view('passwords.index', ['error' => 'Le lien de réinitialisation est invalide ou a expiré.']);
+        }
+
+        $user = User::where('email', $passwordReset->email)->first();
+
+       
+        if (!$user) {
+            return view('passwords.index', ['error' => "Aucun utilisateur trouvé avec cet e-mail."]);
+        }
+
+      
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+       
+        DB::table('password_reset_tokens')->where('token', $request->token)->delete();
+
+        
+        return redirect('http://localhost:3000/login');
+    }
+
+    
+
+
+    
 
 
 

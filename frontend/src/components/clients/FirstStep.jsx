@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setResirvationOptions, setStep } from "../../redux/slices/resirvationSlice";
+import { setPrixLieu, setResirvationOptions, setStep, setVoitureObject } from "../../redux/slices/resirvationSlice";
 import axiosInstance from "../../axiosConfig";
-import LoadingSpinner from "./LoadingSpinner"; // Import the LoadingSpinner component
+import LoadingSpinner from "./LoadingSpinner"; 
 import { API_BASE_URL } from "../../../config";
 import { useNavigate } from "react-router-dom";
 import { RESIRVATION_ClIENT } from "../../routers";
@@ -12,7 +12,7 @@ export default function FirstStep() {
   const [place,setPlace] = useState({});
   const [options, setOptions] = useState([]);
   const [visibleContent, setVisibleContent] = useState(1);
-  const [loading, setLoading] = useState(true); // Track loading state
+  const [loading, setLoading] = useState(true); 
   const dispatch = useDispatch();
   const { voiture_id,lieu_prise,lieu_retour,date_debut,date_fin,heure_debut,heure_fin } = useSelector((state) => state.resirvation);
   const combinedDebutDateTime = `${date_debut}T${heure_debut}`;
@@ -51,6 +51,7 @@ export default function FirstStep() {
       try {
         const response = await axiosInstance.get(`/voitures/${voiture_id}`);
         setVoiture(response.data.voiture);
+        dispatch(setVoitureObject(response.data.voiture));
       } catch (error) {
         console.log(error);
       }
@@ -73,6 +74,7 @@ export default function FirstStep() {
       try {
         const response = await axiosInstance.get(`/places/${lieu_prise}`);
         setPlace(response.data.place);
+        dispatch(setPrixLieu(response.data.place.prix));
       } catch (error) {
         console.log(error);
       }
@@ -82,7 +84,7 @@ export default function FirstStep() {
       await getPlace();
       await getVoiture();
       await getOptions();
-      setLoading(false); // Set loading to false after data is fetched
+      setLoading(false); 
     };
 
     fetchData();
@@ -107,7 +109,9 @@ export default function FirstStep() {
     const optionsReservation = options
       .filter((option) => option.quantity > 0) 
       .map((option) => ({
+        option_prix: option.prix,
         option_id: option.id,
+        option_nom : option.nom,
         quantity: option.quantity,
       }));
       if(optionsReservation.length>0){
@@ -125,15 +129,15 @@ export default function FirstStep() {
   
 
   if (loading) {
-    return <LoadingSpinner />; // Show spinner while loading
+    return <LoadingSpinner />; 
   }
 
   
   return (
     <div className="container my-4">
-      {/* Step 1: Two Cards in the Same Row */}
+      
       <div className="row mb-4">
-        {/* Car Details Card */}
+        
         <div className="col-md-6">
           <div className="card h-100 shadow-sm border-0">
             <div className="row g-0">
@@ -167,7 +171,7 @@ export default function FirstStep() {
           </div>
         </div>
 
-        {/* Reservation Place Card */}
+    
         <div className="col-md-6">
           <div className="card h-100 shadow-sm border-0">
             <div className="card-body">
@@ -183,7 +187,7 @@ export default function FirstStep() {
         </div>
       </div>
 
-      {/* Pricing Information */}
+     
       <div className="row mb-4">
         <div className="col-12">
           <div className="card shadow-sm border-0">
@@ -201,7 +205,7 @@ export default function FirstStep() {
         </div>
       </div>
 
-      {/* Additional Options */}
+      
       <div className="row mb-4">
         <div className="col-12">
           <h5 className="card-title text-dark fw-bold mb-3">Additional Options</h5>
@@ -238,7 +242,7 @@ export default function FirstStep() {
         </div>
       </div>
 
-      {/* Step 3: Final Information */}
+  
       <div
         className="border rounded-lg"
         style={{ boxShadow: "0 .5rem 1rem rgba(0,0,0,.15)" }}
@@ -310,7 +314,7 @@ export default function FirstStep() {
           </button>
         </div>
 
-        {/* Content for each step */}
+        
         {visibleContent === 1 && (
           <div className="p-3">
             <h6>Arrivez à l’heure:</h6>

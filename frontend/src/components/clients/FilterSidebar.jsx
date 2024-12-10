@@ -7,7 +7,7 @@ const FilterSidebar = () => {
       
       
     >
-      {/* Sidebar content (filters) */}
+    
       <div className="mb-4">
         <label className="form-label">Marque</label>
         <select className="form-select">

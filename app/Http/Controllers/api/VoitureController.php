@@ -25,36 +25,36 @@ class VoitureController extends Controller
                     ->orWhereBetween('date_fin', [$date_debut, $date_fin]);
             });
 
-        // Marque filter
+       
         if ($request->filled('marque')) {
             $query->whereHas('marque', function ($q) use ($request) {
                 $q->where('nom', $request->marque);
             });
         }
 
-        // Gamme filter
+       
         if ($request->filled('gamme')) {
             $query->whereHas('gamme', function ($q) use ($request) {
                 $q->where('nom', $request->gamme);
             });
         }
 
-        // Carburant filter
+        
         if ($request->filled('carburant')) {
             $query->where('carburant', $request->carburant);
         }
 
-        // Boîte de Vitesse filter
+        
         if ($request->filled('boite_vitesse')) {
             $query->where('boite_vitesse', $request->boite_vitesse);
         }
 
-        // Price Min filter
+        
         if ($request->filled('priceMin')) {
             $query->where('prix', '>=', $request->priceMin);
         }
 
-        // Price Max filter
+       
         if ($request->filled('priceMax')) {
             $query->where('prix', '<=', $request->priceMax);
         }

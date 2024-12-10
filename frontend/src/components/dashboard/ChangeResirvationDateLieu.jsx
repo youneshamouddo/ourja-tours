@@ -7,12 +7,12 @@ import axiosInstance from "../../axiosConfig";
 export default function ChangeResirvationDateLieu() {
   const dispatch = useDispatch();
 
-  // Redux state
+  
   const { lieu_prise, lieu_retour, date_debut, heure_debut, date_fin, heure_fin } = useSelector(
     (state) => state.resirvation
   );
 
-  // Local states
+  
   const [formData, setFormData] = useState({
     lieu_prise: lieu_prise || "",
     lieu_retour: lieu_retour || "",
@@ -25,12 +25,12 @@ export default function ChangeResirvationDateLieu() {
   const [places, setPlaces] = useState([]);
   const [errors, setErrors] = useState([]);
   const [showModal, setShowModal] = useState(false);
-  const [loading, setLoading] = useState(false); // Track loading state
+  const [loading, setLoading] = useState(false);
 
   // Fetch places
   useEffect(() => {
     const fetchPlaces = async () => {
-      setLoading(true); // Set loading to true when fetching
+      setLoading(true); 
       try {
         const response = await axiosInstance.get("/places");
         setPlaces(response.data.places);
@@ -40,27 +40,27 @@ export default function ChangeResirvationDateLieu() {
           "Erreur lors du chargement des lieux. Veuillez réessayer.",
         ]);
       } finally {
-        setLoading(false); // Set loading to false after the fetch
+        setLoading(false); 
       }
     };
 
     fetchPlaces();
   }, []);
 
-  // Handle input changes
+  
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  // Handle form submission
+ 
   const handleSearch = async (e) => {
     e.preventDefault();
     const validationErrors = [];
 
     const currentDate = new Date().toISOString().split("T")[0];
 
-    // Validate form inputs
+   
     if (!formData.lieu_prise) validationErrors.push("Veuillez sélectionner un lieu de prise en charge.");
     if (!formData.lieu_retour) validationErrors.push("Veuillez sélectionner un lieu de restitution.");
     if (!formData.date_debut) validationErrors.push("Veuillez sélectionner une date de début.");
@@ -82,29 +82,29 @@ export default function ChangeResirvationDateLieu() {
 
     try {
       dispatch(setDateAndPlace(formData));
-      setErrors([]);  // Clear errors after success
-      setShowModal(false);  // Close modal on success
+      setErrors([]); 
+      setShowModal(false);  
     } catch (error) {
       setErrors(["Erreur lors de la modification de la réservation. Veuillez réessayer."]);
     }
   };
 
-  // Handle closing swipeable alert
+  
   const handleCloseAlert = () => setErrors([]);
 
   return (
     <div className="container mt-5 pt-5">
-      {/* SwipeableAlert component on top */}
+      
       <div style={{ position: 'absolute', top: 10, left: 0, right: 0, zIndex: 1051 }}>
         <SwipeableAlert messages={errors} onClose={handleCloseAlert} duration={3000} />
       </div>
 
-      {/* Blur effect on the container while loading */}
+     
       <div
         className="row"
         style={{
-          filter: loading ? "blur(5px)" : "none", // Apply blur if loading
-          pointerEvents: loading ? "none" : "auto", // Disable interactions while loading
+          filter: loading ? "blur(5px)" : "none", 
+          pointerEvents: loading ? "none" : "auto",
         }}
       >
         <div className="col-md-12">
@@ -158,7 +158,7 @@ export default function ChangeResirvationDateLieu() {
         </div>
       </div>
 
-      {/* Custom Modal */}
+      
       {showModal && (
         <div
           style={{
@@ -235,7 +235,7 @@ export default function ChangeResirvationDateLieu() {
                     </select>
                   </div>
                 </div>
-                {/* Date and Time Fields */}
+               
                 <div className="row g-3 mt-3">
                   <div className="col-md-6">
                     <label htmlFor="date_debut">Date début</label>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CLIENTS, GAMMES, MARQUES, OPTION_SUPPLEMENTAIRE, RESIRVATIONS } from '../../routers'
+import { CLIENTS, GAMMES, MARQUES, OPTION_SUPPLEMENTAIRE, PLACES, RESIRVATIONS } from '../../routers'
 
 export default function SideBar() {
   
@@ -27,7 +27,7 @@ export default function SideBar() {
     <ul className="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
       <hr className="sidebar-divider my-0" />
 
-      {/* Dashboard */}
+      
       <li className="nav-item active">
         <a className="nav-link" href="index.html">
           <i className="fas fa-fw fa-tachometer-alt"></i>
@@ -35,7 +35,7 @@ export default function SideBar() {
         </a>
       </li>
 
-      {/* Vehicules */}
+      
       <li className="nav-item">
         <button
           className={`nav-link ${collapsed.collapseVehicules ? '' : 'collapsed'}`}
@@ -61,7 +61,7 @@ export default function SideBar() {
         </div>
       </li>
 
-      {/* Reservations */}
+      
       <li className="nav-item">
         <button
           className={`nav-link ${collapsed.collapseReservations ? '' : 'collapsed'}`}
@@ -82,11 +82,12 @@ export default function SideBar() {
         >
           <div className="bg-white py-2 collapse-inner rounded">
             <Link className="collapse-item" to={RESIRVATIONS}>Liste resirvations</Link> 
+            <Link className="collapse-item" to={PLACES}>Liste des lieux</Link> 
           </div>
         </div>
       </li>
 
-      {/* Clients */}
+     
       <li className="nav-item">
         <button
           className={`nav-link ${collapsed.collapseclients ? '' : 'collapsed'}`}
@@ -114,7 +115,7 @@ export default function SideBar() {
 
       <hr className="sidebar-divider" />
 
-      {/* Les dépenses */}
+   
       <div className="sidebar-heading">Les dépenses</div>
       <li className="nav-item">
         <Link className="nav-link" to={OPTION_SUPPLEMENTAIRE}>

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import axiosInstance from "../../axiosConfig";
 import Cookies from "js-cookie";
+import { Link } from "react-router-dom";
+import { HOME } from "../../routers";
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -294,6 +296,12 @@ export default function Register() {
                       {loading ? "Enregistrement..." : "Enregistrer"}
                     </button>
                   </form>
+                  <hr />
+                  <div className="text-center">
+                        <Link to={HOME} className="small" href="oublie mot de passe.html">
+                          Retour à la page d'accuiel
+                        </Link>
+                  </div>
                 </div>
               </div>
             </div>

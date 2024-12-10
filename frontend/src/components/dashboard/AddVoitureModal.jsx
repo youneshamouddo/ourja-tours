@@ -21,19 +21,19 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
     assurance_period: "semestrielle",
     reparation: "",
     penalite: "",
-    gamme_id: "", // This is now a select dropdown
+    gamme_id: "",
     img: null,
   });
 
   const [loading, setLoading] = useState(false);
-  const [gammes, setGammes] = useState([]); // To store fetched gamme options
+  const [gammes, setGammes] = useState([]); 
 
   useEffect(() => {
-    // Fetch gammes when the modal is shown
+   
     const fetchGammes = async () => {
       try {
-        const response = await axiosInstance.get("/gammes"); // Replace with your actual endpoint
-        setGammes(response.data.gammes); // Assuming response.data is an array of gammes
+        const response = await axiosInstance.get("/gammes"); 
+        setGammes(response.data.gammes);
       } catch (error) {
         console.error("Error fetching gammes:", error);
       }
@@ -108,7 +108,7 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
           </div>
           <form onSubmit={handleSubmit}>
             <div className="modal-body" style={{ maxHeight: "400px", overflowY: "auto" }}>
-              {/* Fields */}
+            
               <div className="mb-3">
                 <label>Modèle</label>
                 <input
@@ -220,7 +220,7 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
                 />
               </div>
 
-              {/* Taxe, Visite Technique, Assurance */}
+              
               <div className="mb-3">
                 <label>Taxe</label>
                 <div className="d-flex">
@@ -314,7 +314,7 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
                 />
               </div>
 
-              {/* Gamme Select */}
+              
               <div className="mb-3">
                 <label>Gamme</label>
                 <select

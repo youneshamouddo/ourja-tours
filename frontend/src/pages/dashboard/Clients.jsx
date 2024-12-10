@@ -4,15 +4,17 @@ import { useDispatch } from 'react-redux';
 import { setTitle } from '../../redux/slices/titleSlice';
 import LoadingSpinner from '../../components/dashboard/LoadingSpinner';
 import Cookies from 'js-cookie';
+import { API_BASE_URL } from '../../../config';
+
 
 export default function Clients() {
   const [clients, setClients] = useState([]);
-  const [filteredClients, setFilteredClients] = useState([]); 
+  const [filteredClients, setFilteredClients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleteClientId, setDeleteClientId] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [selectedClient, setSelectedClient] = useState(null); 
-  const [searchTerm, setSearchTerm] = useState(''); 
+  const [selectedClient, setSelectedClient] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
   const dispatch = useDispatch();
 
   const handleDelete = async () => {
@@ -37,8 +39,8 @@ export default function Clients() {
   const handleSearch = (e) => {
     const value = e.target.value;
     setSearchTerm(value);
-    if (value === '' ) {
-      setFilteredClients(clients); 
+    if (value === '') {
+      setFilteredClients(clients);
     } else {
       const filtered = clients.filter(
         (client) =>
@@ -46,7 +48,7 @@ export default function Clients() {
           client.user?.prenom.toLowerCase().includes(value.toLowerCase()) ||
           client.user?.email.toLowerCase().includes(value.toLowerCase())
       );
-      setFilteredClients(filtered); 
+      setFilteredClients(filtered);
     }
   };
 
@@ -54,18 +56,19 @@ export default function Clients() {
     return filteredClients.map((client) => (
       <tr
         key={client.id}
-        onClick={() => setSelectedClient(client)} 
+        onClick={() => setSelectedClient(client)}
         style={{ cursor: 'pointer' }}
       >
         <td>{client.user?.nom || '-'}</td>
         <td>{client.user?.prenom || '-'}</td>
         <td>{client.user?.email || '-'}</td>
-        <td>{client.type || '-'}</td>
+        <td>{client.telephone || '-'}</td>
+        <td>{client.type === 'parti' ? 'Particulier' : client.type || '-'}</td>
         <td>
           <button
             className="btn btn-sm btn-danger"
             onClick={(e) => {
-              e.stopPropagation(); 
+              e.stopPropagation();
               setDeleteClientId(client.id);
             }}
           >
@@ -99,7 +102,6 @@ export default function Clients() {
         <LoadingSpinner />
       ) : (
         <div className="container my-5">
-          {/* Search Input */}
           <div className="mb-3">
             <input
               type="text"
@@ -115,8 +117,9 @@ export default function Clients() {
               <thead className="table-dark">
                 <tr>
                   <th scope="col">Nom</th>
-                  <th scope="col">Prenom</th>
+                  <th scope="col">Prénom</th>
                   <th scope="col">Email</th>
+                  <th scope="col">Téléphone</th>
                   <th scope="col">Type</th>
                   <th scope="col">Action</th>
                 </tr>
@@ -127,7 +130,6 @@ export default function Clients() {
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
       {deleteClientId && (
         <div
           className="modal fade show d-block"
@@ -173,7 +175,6 @@ export default function Clients() {
         </div>
       )}
 
-      {/* Client Details Modal */}
       {selectedClient && (
         <div
           className="modal fade show d-block"
@@ -194,11 +195,57 @@ export default function Clients() {
                   onClick={() => setSelectedClient(null)}
                 ></button>
               </div>
-              <div className="modal-body">
+              <div className="modal-body" style={{ maxHeight: '500px', overflowY: 'auto' }}>
                 <p><strong>Nom:</strong> {selectedClient.user?.nom || '-'}</p>
                 <p><strong>Prénom:</strong> {selectedClient.user?.prenom || '-'}</p>
                 <p><strong>Email:</strong> {selectedClient.user?.email || '-'}</p>
-                <p><strong>Type:</strong> {selectedClient.type || '-'}</p>
+                <p><strong>Adresse:</strong> {selectedClient.adresse || '-'}</p>
+                <p><strong>Téléphone:</strong> {selectedClient.telephone || '-'}</p>
+                <p><strong>CIN:</strong> {selectedClient.cin || '-'}</p>
+                <p>
+                  <strong>CIN Image:</strong>{' '}
+                  {selectedClient.cin_image ? (
+                    <a href={API_BASE_URL +"/storage/" +selectedClient.cin_image} target="_blank" rel="noopener noreferrer">
+                      Voir l'image
+                    </a>
+                  ) : (
+                    '-'
+                  )}
+                </p>
+                <p><strong>Permis:</strong> {selectedClient.permis || '-'}</p>
+                <p>
+                  <strong>Permis Image:</strong>{' '}
+                  {selectedClient.permis_image ? (
+                    <a href={API_BASE_URL +"/storage/" +selectedClient.permis_image} target="_blank" rel="noopener noreferrer">
+                      Voir l'image
+                    </a>
+                  ) : (
+                    '-'
+                  )}
+                </p>
+                <p><strong>Genre:</strong> {selectedClient.genre || '-'}</p>
+                <p><strong>Date de naissance:</strong> {selectedClient.date_naissance || '-'}</p>
+                {selectedClient.type === 'parti' ? (
+                  <>
+                    <p><strong>Passeport:</strong> {selectedClient.passeport || '-'}</p>
+                    <p>
+                      <strong>Image du passeport:</strong>{' '}
+                      {selectedClient.passeport_image ? (
+                        <a href={API_BASE_URL +"/storage/" +  selectedClient.passeport_image} target="_blank" rel="noopener noreferrer">
+                          Voir l'image
+                        </a>
+                      ) : (
+                        '-'
+                      )}
+                    </p>
+                    <p><strong>Marocain:</strong> {selectedClient.marocain ? 'Oui' : 'Non'}</p>
+                  </>
+                ) : (
+                  <>
+                    <p><strong>Société:</strong> {selectedClient.societe || '-'}</p>
+                    <p><strong>ICE:</strong> {selectedClient.ice || '-'}</p>
+                  </>
+                )}
               </div>
               <div className="modal-footer">
                 <button

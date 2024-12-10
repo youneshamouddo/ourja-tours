@@ -72,7 +72,7 @@ const Marques = () => {
         </div>
       )}
 
-      {/* Modal for adding a new marque */}
+    
       <AddMarqueModal
         show={showModal}
         onClose={() => setShowModal(false)}

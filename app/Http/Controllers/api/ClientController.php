@@ -98,7 +98,7 @@ class ClientController extends Controller
 
     public function sendMessage(Request $request)
     {
-        // Validate the data
+        
         $validated = $request->validate([
             'phone' => 'required|string',
             'email' => 'required|email',
@@ -107,7 +107,7 @@ class ClientController extends Controller
             'message' => 'required|string'
         ]);
 
-        // Prepare the message content
+       
         $messageContent = [
             'phone' => $validated['phone'],
             'email' => $validated['email'],
@@ -117,11 +117,10 @@ class ClientController extends Controller
 
         ];
 
-        // Send the message (use Mail or any other service you prefer)
-        // For example, sending email:
+       
         Mail::to('younessehamouddo@gmail.com')->send(new ContactMessage($messageContent));
 
-        // Return response to React frontend
+      
         return response()->json(['success' => 'Message sent successfully'], 200);
     }
 }

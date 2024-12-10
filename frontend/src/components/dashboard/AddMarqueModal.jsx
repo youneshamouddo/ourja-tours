@@ -28,7 +28,7 @@ const AddMarqueModal = ({ show, onClose, onAdd }) => {
       );
 
       onAdd(response.data.marque);
-      onClose(); // Close the modal
+      onClose(); 
       
       setNom(""); 
       setImage(null); 

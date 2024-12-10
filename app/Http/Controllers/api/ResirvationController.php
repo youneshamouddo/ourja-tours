@@ -86,9 +86,9 @@ class ResirvationController extends Controller
             $diff_days = $date_debut->diffInDays($date_fin);
 
             $prix += $diff_days * $voiture->prix ;
-
+            $user = auth()->user();
             $formfields = [
-                'client_id' => $request->client_id,//$user->client->id,
+                'client_id' => $user->client->id,
                 'voiture_id' => $request->voiture_id,
                 'date_debut' => $date_debut->toDateTimeString(),
                 'date_fin' => $date_fin->toDateTimeString(),
@@ -121,8 +121,6 @@ class ResirvationController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Reservation created successfully.',
-                'reservation' => $resirvation,
-                'options' => $optionsData,
             ], 201);
         
        
@@ -148,6 +146,20 @@ class ResirvationController extends Controller
             'resirvation' => $resirvation
         ]);
     }
+
+    public function getResirvationsClients()
+    {
+        $client = auth()->user()->client;
+
+        $reservations = Resirvation::where('client_id', $client->id)->with('voiture')->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'les réservations a été récupérées avec succès.',
+            'resirvations' => $reservations
+        ]);
+    }
+
 
 }
    

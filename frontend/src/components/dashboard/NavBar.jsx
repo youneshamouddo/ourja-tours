@@ -33,7 +33,7 @@ export default function NavBar() {
       });
   };
 
-  // Focus management for the modal
+  
   useEffect(() => {
     if (showLogoutModal && modalRef.current) {
       modalRef.current.focus();
@@ -50,7 +50,7 @@ export default function NavBar() {
         <img src="../../public/assets/images/logow PNG.png" alt="logo location" width="100px" />
 
         <ul className="navbar-nav ml-auto">
-          {/* Alerts Dropdown */}
+         
           <li className="nav-item dropdown no-arrow mx-1">
             <button
               className="nav-link dropdown-toggle"
@@ -68,7 +68,7 @@ export default function NavBar() {
               aria-labelledby="alertsDropdown"
             >
               <h6 className="dropdown-header">Alerts Center</h6>
-              {/* Example Alerts */}
+             
               <button className="dropdown-item d-flex align-items-center">
                 <div className="mr-3">
                   <div className="icon-circle bg-primary">
@@ -85,7 +85,7 @@ export default function NavBar() {
 
           <div className="topbar-divider d-none d-sm-block"></div>
 
-          {/* User Dropdown */}
+         
           <li className="nav-item dropdown no-arrow">
             <button
               className="nav-link dropdown-toggle"
@@ -119,7 +119,7 @@ export default function NavBar() {
         </ul>
       </nav>
 
-      {/* Logout Modal */}
+      
       {showLogoutModal && (
         <div
           className="modal show d-block"

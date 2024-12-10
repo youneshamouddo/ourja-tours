@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import axiosInstance from "../../axiosConfig";
 import SwipeableAlert from "./SwipeableAlert";
-import LoadingSpinner from "./LoadingSpinner"; // Your spinner component
+import LoadingSpinner from "./LoadingSpinner"; 
 import { setDateAndPlace } from "../../redux/slices/resirvationSlice";
 import { useNavigate } from "react-router-dom";
 import { VOITURES_CLIENT } from "../../routers";
@@ -33,7 +33,7 @@ export default function Carousel() {
       .get("/places")
       .then((response) => {
         setPlaces(response.data.places);
-        setLoading(false); // Stop spinner once data is fetched
+        setLoading(false); 
       })
       .catch((error) => {
         console.error("Error fetching places:", error);
@@ -50,8 +50,8 @@ export default function Carousel() {
     e.preventDefault();
     const newErrors = [];
 
-    // Validation
-    const currentDate = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+   
+    const currentDate = new Date().toISOString().split('T')[0];
 
     if (!formData.lieu_prise) newErrors.push("Veuillez sélectionner un lieu de prise en charge.");
     if (!formData.lieu_retour) newErrors.push("Veuillez sélectionner un lieu de restitution.");
@@ -66,7 +66,7 @@ export default function Carousel() {
       newErrors.push("La date et l'heure de début ne doivent pas être identiques à la date et l'heure de fin.");
     }
 
-    // Check if `date_debut` is today or after today's date
+   
     if (formData.date_debut < currentDate) {
       newErrors.push("La date de début doit être aujourd'hui ou une date ultérieure.");
     }
@@ -77,7 +77,7 @@ export default function Carousel() {
       return;
     }
 
-    // Dispatch to Redux
+   
     dispatch(
       setDateAndPlace({
         lieu_prise: formData.lieu_prise,
@@ -89,7 +89,7 @@ export default function Carousel() {
       })
     );
 
-    // Reset errors
+   
     setErrors([]);
 
     navigate(VOITURES_CLIENT);
@@ -102,7 +102,7 @@ export default function Carousel() {
   return (
     <header className="bg-dark text-light d-flex align-items-center py-5 vh-100"
             style={{
-              backgroundImage: 'url(/assets/images/stylish-black-woman-car-salon.jpg)', // Replace with the actual path to your image
+              backgroundImage: 'url(/assets/images/stylish-black-woman-car-salon.jpg)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',

@@ -69,7 +69,7 @@ const MarqueCard = ({ image, name, marque_id, onDelete, onUpdate }) => {
 
   return (
     <div className="col-md-3 col-sm-6">
-      {/* Link applied only to the image */}
+      
       <Link to={"/" + marque_id + VOITURES} className="text-decoration-none">
         <div
           className="card border-0 shadow-sm rounded-lg"
@@ -91,7 +91,7 @@ const MarqueCard = ({ image, name, marque_id, onDelete, onUpdate }) => {
               }}
               onLoad={handleImageLoad}
             />
-            {/* Dropdown menu for Delete and Update inside the card */}
+           
             <button
               className="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle"
               data-bs-toggle="dropdown"
@@ -105,7 +105,7 @@ const MarqueCard = ({ image, name, marque_id, onDelete, onUpdate }) => {
                   className="dropdown-item text-danger"
                   onClick={(e) => {
                     e.preventDefault();
-                    setShowDeleteModal(true); // Show delete modal
+                    setShowDeleteModal(true); 
                   }}
                 >
                   <i className="bi bi-trash"></i> Supprimer
@@ -116,7 +116,7 @@ const MarqueCard = ({ image, name, marque_id, onDelete, onUpdate }) => {
                   className="dropdown-item text-primary"
                   onClick={(e) => {
                     e.preventDefault();
-                    setShowUpdateModal(true); // Show update modal
+                    setShowUpdateModal(true); 
                   }}
                 >
                   <i className="bi bi-pencil"></i> Modifier
@@ -124,7 +124,7 @@ const MarqueCard = ({ image, name, marque_id, onDelete, onUpdate }) => {
               </li>
             </ul>
           </div>
-          {/* Updated card body with shorter height */}
+          
           <div className="card-body text-center" style={{ backgroundColor: '#f0f0f0', height: '20px' }}>
             <h5 className="card-title fw-bold capitalize-first-letter" style={{ fontSize: '16px', color: '#101010' }}>
               {name}
@@ -133,7 +133,7 @@ const MarqueCard = ({ image, name, marque_id, onDelete, onUpdate }) => {
         </div>
       </Link>
 
-      {/* Delete Modal */}
+      
       {showDeleteModal && (
         <div
           className={`modal fade show ${showDeleteModal ? 'd-block' : ''}`}
@@ -174,7 +174,7 @@ const MarqueCard = ({ image, name, marque_id, onDelete, onUpdate }) => {
         </div>
       )}
 
-      {/* Update Modal */}
+     
       {showUpdateModal && (
         <div
           className={`modal fade show ${showUpdateModal ? 'd-block' : ''}`}

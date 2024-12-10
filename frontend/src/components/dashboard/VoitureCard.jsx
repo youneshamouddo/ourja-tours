@@ -60,7 +60,6 @@ const VoitureCard = ({ voiture, onDelete ,onUpdate }) => {
               }}
               onLoad={handleImageLoad}
             />
-            {/* Dropdown menu for Delete inside the card */}
             <button
               className="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle"
               data-bs-toggle="dropdown"
@@ -120,7 +119,7 @@ const VoitureCard = ({ voiture, onDelete ,onUpdate }) => {
         </div>
       </Link>
 
-      {/* Delete Modal */}
+      
       {showDeleteModal && (
         <div
           className={`modal fade show ${showDeleteModal ? 'd-block' : ''}`}

@@ -410,6 +410,59 @@ color: white;
     background: white !important; 
 }
 
+/* CSS for Statut column */
+.statut-column {
+    transition: background-color 0.3s ease;
+}
+
+.statut-column:hover {
+    opacity: 0.9; /* Optional: if you want a slight opacity change on hover */
+}
+
+/* CSS for Action Buttons */
+.action-btn {
+    transition: background-color 0.3s ease;
+}
+
+.action-btn:hover:not([disabled]) {
+    opacity: 0.8; /* Slight opacity change when hovering over enabled buttons */
+}
+
+/* Ensure disabled buttons look distinct */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Ensure that the Statut column always has the background color applied */
+.statut-column {
+    padding: 8px;
+    color: white; /* Ensure the text remains white regardless of background */
+    font-weight: bold;
+}
+
+/* Action Buttons */
+.action-btn {
+    transition: background-color 0.3s ease;
+}
+
+/* Ensure the buttons have their colors without waiting for hover */
+.action-btn:hover:not([disabled]) {
+    opacity: 0.8; /* Reduce opacity slightly on hover */
+}
+
+/* Disabled buttons should look distinct */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Hover effect for rows and buttons */
+tr:hover {
+    background-color: #f1f1f1; /* Slightly light gray for row hover */
+}
+
+
 
 
   

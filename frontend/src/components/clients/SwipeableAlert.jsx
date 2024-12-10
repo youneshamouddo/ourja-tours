@@ -17,10 +17,10 @@ export default function SwipeableAlert({ messages, onClose, duration = 3000, typ
 
   if (!visible || !messages || messages.length === 0) return null;
 
-  // Define colors based on the message type
+  
   const alertColors = {
-    error: '#ff6b6b', // Red for errors
-    success: '#4CAF50', // Green for success
+    error: '#ff6b6b', 
+    success: '#4CAF50', 
   };
 
   return (
@@ -32,7 +32,7 @@ export default function SwipeableAlert({ messages, onClose, duration = 3000, typ
         transform: 'translateX(-50%)',
         zIndex: 1050,
         padding: '15px 20px',
-        backgroundColor: alertColors[type] || '#ff6b6b', // Default to red if no type is provided
+        backgroundColor: alertColors[type] || '#ff6b6b', 
         color: 'white',
         borderRadius: '5px',
         boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',

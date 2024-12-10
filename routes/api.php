@@ -65,10 +65,12 @@ Route::put('/admin/update',[AdminController::class,'update'])->name('admin.updat
 Route::post('/register',[RegisterController::class,'registerClient'])->name('registerClient');
 
 Route::prefix('resirvations')->name('resirvations')->group(function(){
+    Route::get('/client',[ResirvationController::class , 'getResirvationsClients'])->name('getResirvationsClients');
     Route::put('/change_statut/{resirvation}',[ResirvationController::class,'changeStatut'])->name('changeStatut');
     Route::get('/',[ResirvationController::class,'index'])->name('index');
     Route::get('/{resirvation}',[ResirvationController::class,'show'])->name('show');
     Route::post('/',[ResirvationController::class,'store'])->name('store');
+
 });
 
 Route::prefix('clients')->name('clients')->group(function(){
@@ -77,6 +79,7 @@ Route::prefix('clients')->name('clients')->group(function(){
     Route::get('/{client}',[ClientController::class,'show'])->name('show');
     Route::put('/',[ClientController::class,'update'])->name('update');
     Route::delete('/by_admin/{client}',[ClientController::class,'deleteByAdmin'])->name('deleteByAdmin');
+    Route::delete('/',[ClientController::class,'destroy'])->name('destroy');
     Route::post('/contact',[ClientController::class,'sendMessage'])->name('sendMessage');
    
 });
@@ -85,6 +88,8 @@ Route::prefix('clients')->name('clients')->group(function(){
 Route::prefix('places')->name('places')->group(function(){
     Route::get('/',[PlaceController::class,'index'])->name('index');
     Route::get('/{place}',[PlaceController::class,'show'])->name('show');
+    Route::post('/',[PlaceController::class,'store'])->name('store');
+    Route::put('/{place}',[PlaceController::class,'update'])->name('update');
 });
 
 Route::prefix('gammes')->name('gammes')->group(function(){
@@ -92,4 +97,7 @@ Route::prefix('gammes')->name('gammes')->group(function(){
     Route::post('/',[GammeController::class,'store'])->name('store');
     Route::delete('/{gamme}',[GammeController::class,'destroy'])->name('destroy');
 });
+
+
+Route::post('/search-email',[LoginController::class,'resetPassword'])->name('resetPassword');
 

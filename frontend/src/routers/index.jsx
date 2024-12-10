@@ -19,6 +19,10 @@ import SecondStep from "../components/clients/SecondStep";
 import Gammes from "../pages/dashboard/Gammes";
 import Contact from "../pages/clients/Contact";
 import ThirdStep from "../components/clients/ThirdStep";
+import Payment from "../pages/clients/Payment";
+import Compte from "../pages/clients/Compte";
+import Lieux from "../pages/dashboard/Lieux";
+import ResetPassword from "../pages/clients/ResetPassword";
 
 export const MARQUES = '/marques';
 export const VOITURES = '/voitures';
@@ -35,6 +39,10 @@ export const VOITURES_CLIENT = '/voitures'
 export const RESIRVATION_ClIENT = '/voitures/resirvation'
 export const GAMMES = '/gammes'
 export const CONTACT = '/contact'
+export const PAYMENT = '/payment'
+export const COMPTE = '/compte'
+export const PLACES = '/lieux'
+export const RESET_PASSWORD = '/réinitialiser'
 
 
 export const router = createBrowserRouter([
@@ -72,6 +80,10 @@ export const router = createBrowserRouter([
            {
             path : GAMMES,
             element : <Gammes/>
+           },
+           {
+            path : PLACES,
+            element : <Lieux/>
            }
 
         
@@ -112,6 +124,14 @@ export const router = createBrowserRouter([
             {
                 path : CONTACT,
                 element : <Contact/>
+            },
+            {
+                path : PAYMENT,
+                element : <Payment/>
+            },
+            {
+                path : COMPTE,
+                element : <Compte/>
             }
         ]
     },
@@ -122,5 +142,9 @@ export const router = createBrowserRouter([
     {
         path : REGISTER_CLIENT,
         element : <Register/>
+    },
+    {
+        path : RESET_PASSWORD,
+        element : <ResetPassword/>
     }
 ])

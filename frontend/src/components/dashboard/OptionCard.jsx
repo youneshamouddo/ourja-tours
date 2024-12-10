@@ -74,7 +74,7 @@ const OptionCard = ({ id, nom, prix, desc, onDelete, onUpdate }) => {
         <div className="card-body text-center p-4">
           <p className="card-text text-muted mb-2">{desc}</p>
           <p className="card-text text-primary fw-bold">{prix} MAD</p>
-          {/* Action buttons */}
+       
           <div className="d-flex justify-content-center gap-2 mt-3">
             <button
               className="btn btn-outline-danger btn-sm rounded-pill px-4"
@@ -92,7 +92,7 @@ const OptionCard = ({ id, nom, prix, desc, onDelete, onUpdate }) => {
         </div>
       </div>
 
-      {/* Delete Modal */}
+     
       {showDeleteModal && (
         <div
           className={`modal fade show ${showDeleteModal ? 'd-block' : ''}`}
@@ -134,7 +134,7 @@ const OptionCard = ({ id, nom, prix, desc, onDelete, onUpdate }) => {
         </div>
       )}
 
-      {/* Update Modal */}
+      
       {showUpdateModal && (
         <div
           className={`modal fade show ${showUpdateModal ? 'd-block' : ''}`}

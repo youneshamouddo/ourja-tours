@@ -6,7 +6,7 @@ export default function Footer() {
     <div className="container-fluid bg-dark text-light  footer pt-5  wow fadeIn" data-wow-delay="0.1s">
       <div className="container py-5">
         <div className="row g-5">
-          {/* Address Section */}
+          
           <div className="col-lg-3 col-md-6">
             <h4 className="text-light mb-4">Address</h4>
             <p className="mb-2">
@@ -36,13 +36,13 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          {/* Opening Hours Section */}
+         
           <div className="col-lg-3 col-md-6">
             <h4 className="text-light mb-4">Horaire d'ouverture</h4>
             <h6 className="text-light">Lundi - Dimanche</h6>
             <p className="mb-4">Ouvert 24h/24h</p>
           </div>
-          {/* Services Section */}
+         
           <div className="col-lg-3 col-md-6">
             <h4 className="text-light mb-4">Services</h4>
             <a className="btn btn-link" href="#">
@@ -55,7 +55,7 @@ export default function Footer() {
               Options supplémentaires
             </a>
           </div>
-          {/* Sign Up Section */}
+         
           <div className="col-lg-3 col-md-6">
             <Link to={LOGIN_CLIENT} > <h5 className="text-light mb-4">Se connecter</h5></Link>
             <div className="position-relative mx-auto" style={{ maxWidth: '400px' }}>

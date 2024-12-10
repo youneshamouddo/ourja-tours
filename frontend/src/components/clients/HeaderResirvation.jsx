@@ -6,8 +6,8 @@ export default function HeaderReservation() {
   
   const stepLineStyle = {
     height: '4px',
-    width: '33.33%', // Each step gets equal width
-    backgroundColor: '#e0e0e0', // Inactive state
+    width: '33.33%', 
+    backgroundColor: '#e0e0e0', 
     borderRadius: '5px',
     transition: 'background-color 0.3s ease',
   };
@@ -18,8 +18,8 @@ export default function HeaderReservation() {
   };
 
   const stepLabelStyle = {
-    fontSize: '18px', // Larger text
-    fontWeight: '600', // Bolder text
+    fontSize: '18px', 
+    fontWeight: '600', 
     transition: 'color 0.3s ease',
   };
 

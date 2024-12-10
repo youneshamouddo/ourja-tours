@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\api\LoginController;
 use App\Http\Controllers\api\RegisterController;
 use Illuminate\Support\Facades\Route;
 // use App\Http\Controllers\web\AdminController;
@@ -116,3 +117,5 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('verify-email/{user}',[RegisterController::class,'verify'])->name('client.verify');
+Route::get('reset-password/{token}',[LoginController::class,'editPassword'])->name('editPassword');
+Route::post('reset-password',[LoginController::class,'updatePassword'])->name('updatePassword');

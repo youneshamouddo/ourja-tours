@@ -28,11 +28,11 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
   const [gammes, setGammes] = useState([]);
 
   useEffect(() => {
-    // Fetch gammes when the modal is shown
+    
     const fetchGammes = async () => {
       try {
-        const response = await axiosInstance.get("/gammes"); // Replace with your actual endpoint
-        setGammes(response.data.gammes); // Assuming response.data is an array of gammes
+        const response = await axiosInstance.get("/gammes"); 
+        setGammes(response.data.gammes); 
       } catch (error) {
         console.error("Error fetching gammes:", error);
       }
@@ -42,7 +42,7 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
       fetchGammes();
     }
 
-    // If voiture is updated, update the form data
+    
     if (voiture) {
       setFormData({
         modele: voiture.modele || '',
@@ -66,7 +66,7 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
         img: null,
       });
     }
-  }, [show, voiture,gammes]); // Re-run if voiture or show changes
+  }, [show, voiture,gammes]); 
 
   const [loading, setLoading] = useState(false);
 
@@ -120,7 +120,7 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
           </div>
           <form onSubmit={handleSubmit}>
             <div className="modal-body" style={{ maxHeight: "400px", overflowY: "auto" }}>
-              {/* Fields */}
+              
               <div className="mb-3">
                 <label>Modèle</label>
                 <input

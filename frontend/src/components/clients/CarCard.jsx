@@ -14,7 +14,7 @@ const CarCard = ({ voiture }) => {
         boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)', 
         overflow: 'hidden' 
       }}>
-      {/* Image (fixed size and square) */}
+    
       <div className="card-img-wrapper" style={{ 
           width: '100%', 
           height: '200px', 
@@ -34,7 +34,7 @@ const CarCard = ({ voiture }) => {
             color: '#333', 
             lineHeight: '1.3' 
           }}>
-          {voiture.marque.nom} {voiture.modele} {/* Display marque and modele */}
+          {voiture.marque.nom} {voiture.modele} 
         </h5>
         <div className="card-text" style={{ 
             color: '#555', 

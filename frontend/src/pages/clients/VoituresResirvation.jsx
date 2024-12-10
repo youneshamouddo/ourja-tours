@@ -32,11 +32,11 @@ export default function VoituresResirvation() {
         current_page: 1,
         last_page: 1,
     });
-    const [filterLoading, setFilterLoading] = useState(true); // Loading state for the filter options
+    const [filterLoading, setFilterLoading] = useState(true); 
 
-    // Fetch filter options (marques, gammes, carburants)
+    
     useEffect(() => {
-        setFilterLoading(true); // Start loading filters
+        setFilterLoading(true); 
         axiosInstance.get('/voitures/filters')
             .then((response) => {
                 setFilterOptions((prev) => ({
@@ -45,17 +45,17 @@ export default function VoituresResirvation() {
                     gammes: response.data.gammes,
                     carburants: response.data.carburants,
                 }));
-                setFilterLoading(false); // Stop loading once filters are fetched
+                setFilterLoading(false); 
             })
             .catch((error) => {
                 console.error('Error fetching filter options:', error);
-                setFilterLoading(false); // Stop loading in case of error
+                setFilterLoading(false); 
             });
     }, []);
 
-    // Fetch voitures based on filters and pagination
+    
     useEffect(() => {
-        dispatch(setVoiture(null)); // Reset voiture state
+        dispatch(setVoiture(null)); 
         const params = {
             lieu_prise,
             lieu_retour,
@@ -98,12 +98,12 @@ export default function VoituresResirvation() {
         dispatch,
     ]);
 
-    // Handle filter change
+   
     const handleFilterChange = (name, value) => {
         setFilters((prevFilters) => ({ ...prevFilters, [name]: value }));
     };
 
-    // Handle page change
+   
     const handlePageChange = (page) => {
         setPagination((prev) => ({
             ...prev,

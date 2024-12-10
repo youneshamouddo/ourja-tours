@@ -1,5 +1,5 @@
 import React from 'react';
-import imgKeys from '../../../public/assets/images/keys-2265003_1280.jpg'; // Adjust the path as needed
+import imgKeys from '../../../public/assets/images/keys-2265003_1280.jpg';
 
 export default function Service() {
   return (

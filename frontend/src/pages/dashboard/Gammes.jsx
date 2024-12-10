@@ -1,19 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-
 import axiosInstance from '../../axiosConfig';
 import LoadingSpinner from '../../components/dashboard/LoadingSpinner';
+import { useDispatch } from 'react-redux';
+import Cookies from 'js-cookie';
+import { setTitle } from '../../redux/slices/titleSlice';
 
 export default function Gammes() {
   const [gammes, setGammes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [newGammeName, setNewGammeName] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const dispatch = useDispatch();
 
- 
   useEffect(() => {
+    dispatch(setTitle('Liste des gammes'));
     const fetchGammes = async () => {
       try {
         const response = await axiosInstance.get('/gammes');
-        setGammes(response.data.gammes);
+        setGammes(response.data.gammes || []);
       } catch (error) {
         console.error('Failed to fetch gammes:', error);
       } finally {
@@ -22,16 +26,37 @@ export default function Gammes() {
     };
 
     fetchGammes();
-  }, []);
+  }, [dispatch]);
 
-  // Delete a gamme
-  const deleteGamme = async (id) => {
+  const handleAddGamme = async (e) => {
+    e.preventDefault();
+    if (!newGammeName.trim()) {
+      return; // Prevent submission if input is empty
+    }
+
+    setIsSubmitting(true);
     try {
-      await axiosInstance.delete(`/gammes/${id}`);
-      // Update the state to remove the deleted gamme
-      setGammes((prevGammes) => prevGammes.filter((gamme) => gamme.id !== id));
+      // Retrieve CSRF token from cookies
+      const csrfToken = Cookies.get('XSRF-TOKEN');
+
+      // Make POST request with CSRF token in headers
+      const response = await axiosInstance.post(
+        '/gammes',
+        { nom: newGammeName },
+        {
+          headers: {
+            'X-XSRF-TOKEN': csrfToken, // Set CSRF token in request headers
+          },
+        }
+      );
+
+      // Update the list of gammes
+      setGammes((prevGammes) => [...prevGammes, response.data.gamme]);
+      setNewGammeName(''); // Clear input field
     } catch (error) {
-      console.error('Failed to delete gamme:', error);
+      console.error('Failed to add gamme:', error);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -41,19 +66,30 @@ export default function Gammes() {
 
   return (
     <div className="container mt-4">
-      <h2 className="mb-4">Gammes</h2>
+      <div className="mb-4">
+        <form onSubmit={handleAddGamme}>
+          <div className="input-group">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Nom de la gamme"
+              value={newGammeName}
+              onChange={(e) => setNewGammeName(e.target.value)}
+              disabled={isSubmitting}
+            />
+            <button className="btn btn-primary" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Ajout en cours...' : 'Ajouter'}
+            </button>
+          </div>
+        </form>
+      </div>
+
       <div className="row">
         {gammes.map((gamme) => (
           <div className="col-md-3 mb-3" key={gamme.id}>
             <div className="card shadow-sm">
-              <div className="card-body d-flex justify-content-between align-items-center">
+              <div className="card-body">
                 <span>{gamme.nom}</span>
-                <button
-                  className="btn btn-danger btn-sm"
-                  onClick={() => deleteGamme(gamme.id)}
-                >
-                  &times;
-                </button>
               </div>
             </div>
           </div>

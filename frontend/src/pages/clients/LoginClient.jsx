@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axiosInstance from "../../axiosConfig";
 import Cookies from "js-cookie";
-import { useNavigate } from "react-router-dom";
-import { HOME } from "../../routers";
+import { Link, useNavigate } from "react-router-dom";
+import { HOME, REGISTER_CLIENT, RESET_PASSWORD } from "../../routers";
 
 export default function LoginClient() {
   const [formData, setFormData] = useState({
@@ -178,14 +178,19 @@ export default function LoginClient() {
                       </form>
                       <hr />
                       <div className="text-center">
-                        <a className="small" href="oublie mot de passe.html">
+                        <Link to={RESET_PASSWORD} className="small" href="oublie mot de passe.html">
                           Mot de passe oublié ?
-                        </a>
+                        </Link>
                       </div>
                       <div className="text-center">
-                        <a className="small" href="enregistrer.html">
+                        <Link className="small" to={REGISTER_CLIENT} href="enregistrer.html">
                           Créer un nouveau compte !
-                        </a>
+                        </Link>
+                      </div>
+                      <div className="text-center">
+                        <Link to={HOME} className="small" href="oublie mot de passe.html">
+                          Retour à la page d'accuiel
+                        </Link>
                       </div>
                     </div>
                   </div>

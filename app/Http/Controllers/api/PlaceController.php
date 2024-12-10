@@ -26,6 +26,40 @@ class PlaceController extends Controller
         ]);
     }
 
+    public function store(Request $request)
+    {
+       
+        $validatedData = $request->validate([
+            'nom' => 'required|string|max:255',
+            'prix' => 'nullable|numeric',     
+        ]);
+
+        
+        $place = Place::create($validatedData);
+
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Place créée avec succès.', 
+            'place' => $place,
+        ], 201); 
+    }
+
+    public function update(Request $request,Place $place){
+        $validatedData = $request->validate([
+            'nom' => 'string|max:255',
+            'prix' => 'nullable|numeric',    
+        ]);
+
+        $place->fill($validatedData)->save();
+        return response()->json([
+            'success' => true,
+            'message' => 'Place modifier avec succès.', 
+            'place' => $place,
+        ]); 
+
+    }
+
     
 }
 

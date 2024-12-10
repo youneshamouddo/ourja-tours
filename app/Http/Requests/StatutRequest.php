@@ -22,7 +22,7 @@ class StatutRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'statut'=>'required|string|in:Confirmer,Rejeté',
+            'statut'=>'required|string|in:Confirmer,Rejeter',
         ];
     }
 

@@ -4,6 +4,8 @@ const resirvationSlice = createSlice({
     name: 'resirvation',
   initialState: {
     voiture_id : null,
+    prix_lieu : null,
+    voitureObject : {},
     lieu_prise : null,
     lieu_retour : null,
     date_debut : null,
@@ -32,10 +34,17 @@ const resirvationSlice = createSlice({
     },
     setResirvationOptions : (state,action) =>{
       state.options = action.payload
-    }
+    },
+    setVoitureObject : (state,action)=>{
+      state.voitureObject = action.payload
+    },
+    setPrixLieu : (state,action)=>{
+      state.prix_lieu = action.payload
+    },
+    
   },
 })
 
 
-export const {setDateAndPlace ,setVoiture , setStep ,setResirvationOptions} = resirvationSlice.actions;  
+export const {setDateAndPlace ,setPrixLieu,setVoiture ,setVoitureObject, setStep ,setResirvationOptions} = resirvationSlice.actions;  
 export default resirvationSlice.reducer; 

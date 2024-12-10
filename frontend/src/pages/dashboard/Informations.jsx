@@ -43,7 +43,7 @@ export default function Informations() {
         </div>
       </div>
 
-      {/* Modal for updating password */}
+     
       <UpdateProfileModal
         user={user}
         showModal={showModal}
