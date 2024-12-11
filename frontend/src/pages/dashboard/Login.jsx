@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axiosInstance from '../../axiosConfig';
 import Cookies from 'js-cookie'; 
 import { useNavigate } from 'react-router-dom'; 
-import { MARQUES } from '../../routers';
-import { useDispatch } from 'react-redux';
+import { HOME, MARQUES } from '../../routers';
+import { useDispatch, useSelector } from 'react-redux';
 import { clearUser } from '../../redux/slices/userSlice';
 
 const Login = () => {
@@ -15,8 +15,10 @@ const Login = () => {
   const navigate = useNavigate();
   const dispacth = useDispatch();
 
- 
+  
   useEffect(() => {
+
+    
     dispacth(clearUser());
     const checkAuth = async () => {
       try {

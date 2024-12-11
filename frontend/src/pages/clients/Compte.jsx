@@ -31,14 +31,22 @@ export default function Compte() {
         const response = await axiosInstance.get('/resirvations/client');
         setReservations(response.data.resirvations);
       } catch (error) {
-        console.error('There was an error fetching the reservations:', error);
+        if (error.response && error.response.status === 401) {
+          // If the error is 401 Unauthorized, navigate to the login page
+          navigate(LOGIN_CLIENT);
+        } else {
+          console.error('There was an error fetching the reservations:', error);
+        }
       } finally {
         setLoading(false);
       }
     };
-
+  
     fetchReservations();
-  }, []);  
+  }, [navigate]);
+
+
+  
 
  
   const handleDeleteAccount = async () => {

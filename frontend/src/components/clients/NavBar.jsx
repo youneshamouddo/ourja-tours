@@ -65,16 +65,16 @@ export default function NavBar() {
                 Votre compte
               </Link>
               <Link onClick={handleClick} className="nav-item nav-link ">
-                Logout
+                Se déconnecter
               </Link>
             </>
           ) : (
             <>
               <Link to={LOGIN_CLIENT} className="nav-item nav-link">
-                Login
+                Se connecter
               </Link>
               <Link to={REGISTER_CLIENT} className="nav-item nav-link">
-                Register
+                S'inscrire
               </Link>
             </>
           )}

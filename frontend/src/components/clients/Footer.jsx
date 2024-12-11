@@ -48,13 +48,13 @@ export default function Footer() {
          
           <div className="col-lg-3 col-md-6">
             <h4 className="text-light mb-4">Services</h4>
-            <a className="btn btn-link" href="#">
+            <a className="btn btn-link" >
               Réservation de véhicule en ligne
             </a>
-            <a className="btn btn-link" href="#">
+            <a className="btn btn-link" >
               Sélection de type de véhicule
             </a>
-            <a className="btn btn-link" href="#">
+            <a className="btn btn-link" >
               Options supplémentaires
             </a>
           </div>
@@ -68,7 +68,7 @@ export default function Footer() {
                   to={REGISTER_CLIENT}
                   className="btn btn-danger  position-absolute top-0 end-0 mt-2 me-7"
                 >
-                  Register
+                  S'inscrire
                 </Link>
             </div>
             

@@ -4,35 +4,35 @@ import Cookies from "js-cookie";
 
 const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
   const [formData, setFormData] = useState({
-    modele: '',
-    immatriculation: '',
-    coleur: '',
-    prix: '',
-    klm: '',
-    passagers: '',
-    bagages: '',
-    boite_vitesse: '',
-    carburant: '',
-    taxe: '',
-    taxe_period: '',
-    visite_technique: '',
-    visite_technique_period: '',
-    assurance: '',
-    assurance_period: '',
-    reparation: '',
-    penalite: '',
-    gamme_id: '',
+    modele: "",
+    immatriculation: "",
+    coleur: "",
+    prix: "",
+    klm: "",
+    passagers: "",
+    bagages: "",
+    boite_vitesse: "",
+    carburant: "",
+    taxe: "",
+    taxe_period: "",
+    visite_technique: "",
+    visite_technique_period: "",
+    assurance: "",
+    assurance_period: "",
+    reparation: "",
+    penalite: "",
+    gamme_id: "",
     img: null,
   });
 
   const [gammes, setGammes] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    
     const fetchGammes = async () => {
       try {
-        const response = await axiosInstance.get("/gammes"); 
-        setGammes(response.data.gammes); 
+        const response = await axiosInstance.get("/gammes");
+        setGammes(response.data.gammes);
       } catch (error) {
         console.error("Error fetching gammes:", error);
       }
@@ -42,33 +42,30 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
       fetchGammes();
     }
 
-    
-    if (voiture) {
+    if (show && voiture) {
       setFormData({
-        modele: voiture.modele || '',
-        immatriculation: voiture.immatriculation || '',
-        coleur: voiture.coleur || '',
-        prix: voiture.prix || '',
-        klm: voiture.klm || '',
-        passagers: voiture.passagers || '',
-        bagages: voiture.bagages || '',
-        boite_vitesse: voiture.boite_vitesse || '',
-        carburant: voiture.carburant || '',
-        taxe: voiture.taxe || '',
-        taxe_period: voiture.taxe_period || '',
-        visite_technique: voiture.visite_technique || '',
-        visite_technique_period: voiture.visite_technique_period || '',
-        assurance: voiture.assurance || '',
-        assurance_period: voiture.assurance_period || '',
-        reparation: voiture.reparation || '',
-        penalite: voiture.penalite || '',
-        gamme_id: voiture.gamme ? voiture.gamme.id : '', 
+        modele: voiture.modele || "",
+        immatriculation: voiture.immatriculation || "",
+        coleur: voiture.coleur || "",
+        prix: voiture.prix || "",
+        klm: voiture.klm || "",
+        passagers: voiture.passagers || "",
+        bagages: voiture.bagages || "",
+        boite_vitesse: voiture.boite_vitesse || "",
+        carburant: voiture.carburant || "",
+        taxe: voiture.taxe || "",
+        taxe_period: voiture.taxe_period || "",
+        visite_technique: voiture.visite_technique || "",
+        visite_technique_period: voiture.visite_technique_period || "",
+        assurance: voiture.assurance || "",
+        assurance_period: voiture.assurance_period || "",
+        reparation: voiture.reparation || "",
+        penalite: voiture.penalite || "",
+        gamme_id: voiture.gamme ? voiture.gamme.id : "",
         img: null,
       });
     }
-  }, [show, voiture,gammes]); 
-
-  const [loading, setLoading] = useState(false);
+  }, [show, voiture]);
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
@@ -89,6 +86,7 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
       }
     });
     voitureData.append("_method", "PUT");
+
     try {
       const csrfToken = Cookies.get("XSRF-TOKEN");
       const response = await axiosInstance.post(`/voitures/${voiture.id}`, voitureData, {
@@ -120,7 +118,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
           </div>
           <form onSubmit={handleSubmit}>
             <div className="modal-body" style={{ maxHeight: "400px", overflowY: "auto" }}>
-              
               <div className="mb-3">
                 <label>Modèle</label>
                 <input
@@ -132,7 +129,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Immatriculation</label>
                 <input
@@ -144,7 +140,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Couleur</label>
                 <input
@@ -156,7 +151,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Prix</label>
                 <input
@@ -168,7 +162,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Kilométrage</label>
                 <input
@@ -180,7 +173,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Passagers</label>
                 <input
@@ -192,7 +184,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Bagages</label>
                 <input
@@ -204,7 +195,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Boîte de Vitesse</label>
                 <select
@@ -214,11 +204,11 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   onChange={handleChange}
                   required
                 >
+                  <option value="">Choisir...</option>
                   <option value="manuelle">Manuelle</option>
                   <option value="automatique">Automatique</option>
                 </select>
               </div>
-
               <div className="mb-3">
                 <label>Carburant</label>
                 <input
@@ -230,7 +220,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   required
                 />
               </div>
-
               <div className="mb-3">
                 <label>Gamme</label>
                 <select
@@ -248,7 +237,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                   ))}
                 </select>
               </div>
-
               <div className="mb-3">
                 <label>Image</label>
                 <input
@@ -260,7 +248,6 @@ const UpdateVoitureModal = ({ show, onClose, voiture, onUpdate }) => {
                 />
               </div>
             </div>
-
             <div className="modal-footer">
               <button type="button" className="btn btn-secondary" onClick={onClose}>
                 Fermer

@@ -4,7 +4,7 @@ import { setVoiture } from '../../redux/slices/resirvationSlice';
 import axiosInstance from '../../axiosConfig';
 import CarCard from '../../components/clients/carCard';
 import LoadingSpinner from '../../components/clients/LoadingSpinner';
-import ChangeResirvationDateLieu from '../../components/dashboard/ChangeResirvationDateLieu';
+import ChangeResirvationDateLieu from '../../components/clients/ChangeResirvationDateLieu';
 import { useNavigate } from 'react-router-dom';
 import { HOME } from '../../routers';
 

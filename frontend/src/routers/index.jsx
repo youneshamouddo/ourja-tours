@@ -23,6 +23,7 @@ import Payment from "../pages/clients/Payment";
 import Compte from "../pages/clients/Compte";
 import Lieux from "../pages/dashboard/Lieux";
 import ResetPassword from "../pages/clients/ResetPassword";
+import NotFound from "../pages/NotFound";
 
 export const MARQUES = '/marques';
 export const VOITURES = '/voitures';
@@ -146,5 +147,8 @@ export const router = createBrowserRouter([
     {
         path : RESET_PASSWORD,
         element : <ResetPassword/>
+    },{
+        path:"*",
+        element:<NotFound/>
     }
 ])

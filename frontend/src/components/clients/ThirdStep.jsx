@@ -46,7 +46,7 @@ export default function ThirdStep() {
           <div className="mb-4">
             <div className="d-flex justify-content-between mb-2">
               <span>Montant de la location</span>
-              <span>{prix_lieu} MAD</span>
+              <span>{prix_lieu ? prix_lieu+" MAD" : "Gratuit"}</span>
             </div>
             {
               options.map((option)=>(

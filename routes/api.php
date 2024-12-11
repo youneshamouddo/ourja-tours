@@ -87,8 +87,8 @@ Route::prefix('clients')->name('clients')->group(function(){
 
 
 Route::prefix('places')->name('places')->group(function(){
-    Route::get('/',[PlaceController::class,'index'])->name('index')->middleware('auth:sanctum');
-    Route::get('/{place}',[PlaceController::class,'show'])->name('show')->middleware('auth:sanctum');
+    Route::get('/',[PlaceController::class,'index'])->name('index');
+    Route::get('/{place}',[PlaceController::class,'show'])->name('show');
     Route::post('/',[PlaceController::class,'store'])->name('store')->middleware('auth:sanctum');
     Route::put('/{place}',[PlaceController::class,'update'])->name('update')->middleware('auth:sanctum');
 });

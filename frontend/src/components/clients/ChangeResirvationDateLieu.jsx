@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setDateAndPlace } from "../../redux/slices/resirvationSlice";
-import SwipeableAlert from "../clients/SwipeableAlert";
+import SwipeableAlert from "./SwipeableAlert";
 import axiosInstance from "../../axiosConfig";
 
 export default function ChangeResirvationDateLieu() {
