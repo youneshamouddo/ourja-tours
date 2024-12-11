@@ -102,17 +102,19 @@ export default function Service() {
                   <div className="col-md-6">
                     <h3 className="mb-3">Véhicules avec chauffeur</h3>
                     <p className="mb-4">
-                      Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita
-                      erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.
+                      Ce service consiste à louer un véhicule accompagné d’un chauffeur professionnel. 
+         Ce type de location est souvent utilisé pour les déplacements privés, professionnels ou touristiques, offrant confort et tranquillité d’esprit aux clients.
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Quality Servicing
+                      <i className="fa fa-check text-danger me-3"></i>Déplacements professionnels
+
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Expert Workers
+                      <i className="fa fa-check text-danger me-3"></i>Transport VIP
+
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Modern Equipment
+                      <i className="fa fa-check text-danger me-3"></i>Circuits touristiques personnalisés
                     </p>
                     <Link to={CONTACT} className="btn btn-danger py-3 px-5 mt-3">
                       Contacter nous<i className="fa fa-arrow-right ms-3"></i>
@@ -136,17 +138,19 @@ export default function Service() {
                   <div className="col-md-6">
                     <h3 className="mb-3">Équipements supplémentaires</h3>
                     <p className="mb-4">
-                      Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita
-                      erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.
+                      Il s'agit des options ou accessoires proposés par une agence de location de voitures pour améliorer 
+                      le confort, la sécurité ou l'expérience globale des clients. 
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Quality Servicing
+                      <i className="fa fa-check text-danger me-3"></i>GPS intégré
+
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Expert Workers
+                      <i className="fa fa-check text-danger me-3"></i>Sièges pour enfants
+
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Modern Equipment
+                      <i className="fa fa-check text-danger me-3"></i>Wi-Fi embarqué
                     </p>
                     <Link to={CONTACT} className="btn btn-danger py-3 px-5 mt-3">
                       Contacter nous<i className="fa fa-arrow-right ms-3"></i>
@@ -170,17 +174,20 @@ export default function Service() {
                   <div className="col-md-6">
                     <h3 className="mb-3">Surclassement et promotions</h3>
                     <p className="mb-4">
-                      Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita
-                      erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.
+                    Le surclassement permet d'obtenir un véhicule de catégorie supérieure sans frais supplémentaires, 
+                 tandis que les promotions incluent des réductions ou des avantages spéciaux pour fidéliser ou attirer des clients.
+
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Quality Servicing
+                      <i className="fa fa-check text-danger me-3"></i>Offres saisonnières 
+
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Expert Workers
+                      <i className="fa fa-check text-danger me-3"></i>Programme de fidélité
+
                     </p>
                     <p>
-                      <i className="fa fa-check text-danger me-3"></i>Modern Equipment
+                      <i className="fa fa-check text-danger me-3"></i>Surclassements gratuits pour événements spéciaux
                     </p>
                     <Link to={CONTACT} className="btn btn-danger py-3 px-5 mt-3">
                       Contacter nous<i className="fa fa-arrow-right ms-3"></i>
