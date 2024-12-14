@@ -160,7 +160,7 @@ const AddVoitureModal = ({ show, onClose, marqueId, onAdd }) => {
               <div className="mb-3">
                 <label>Kilométrage</label>
                 <input
-                  type="text"
+                  type="number"
                   className="form-control"
                   name="klm"
                   value={formData.klm}

@@ -37,12 +37,11 @@ export default function VoituresResirvation() {
     });
     const [filterLoading, setFilterLoading] = useState(true); 
 
-    
     useEffect(() => {
-        if(lieu_prise == null){
-            navigate(HOME)
+        if (lieu_prise == null) {
+            navigate(HOME);
         }
-        setFilterLoading(true); 
+        setFilterLoading(true);
         axiosInstance.get('/voitures/filters')
             .then((response) => {
                 setFilterOptions((prev) => ({
@@ -51,17 +50,16 @@ export default function VoituresResirvation() {
                     gammes: response.data.gammes,
                     carburants: response.data.carburants,
                 }));
-                setFilterLoading(false); 
+                setFilterLoading(false);
             })
             .catch((error) => {
                 console.error('Error fetching filter options:', error);
-                setFilterLoading(false); 
+                setFilterLoading(false);
             });
     }, []);
 
-    
     useEffect(() => {
-        dispatch(setVoiture(null)); 
+        dispatch(setVoiture(null));
         const params = {
             lieu_prise,
             lieu_retour,
@@ -104,12 +102,10 @@ export default function VoituresResirvation() {
         dispatch,
     ]);
 
-   
     const handleFilterChange = (name, value) => {
         setFilters((prevFilters) => ({ ...prevFilters, [name]: value }));
     };
 
-   
     const handlePageChange = (page) => {
         setPagination((prev) => ({
             ...prev,
@@ -127,94 +123,94 @@ export default function VoituresResirvation() {
                     style={filterLoading ? { filter: 'blur(4px)' } : {}}
                 >
                     <h4 className="mb-4 text-danger">Filtres</h4>
-                    
-                            <div className="mb-3">
-                                <label htmlFor="marque" className="form-label">Marque :</label>
-                                <select
-                                    id="marque"
-                                    className="form-select"
-                                    onChange={(e) => handleFilterChange('marque', e.target.value)}
-                                >
-                                    <option value="">Sélectionnez une marque</option>
-                                    {filterOptions.marques.map((marque) => (
-                                        <option key={marque.id} value={marque.nom}>
-                                            {marque.nom}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
 
-                            <div className="mb-3">
-                                <label htmlFor="gamme" className="form-label">Gamme :</label>
-                                <select
-                                    id="gamme"
-                                    className="form-select"
-                                    onChange={(e) => handleFilterChange('gamme', e.target.value)}
-                                >
-                                    <option value="">Sélectionnez une gamme</option>
-                                    {filterOptions.gammes.map((gamme) => (
-                                        <option key={gamme.id} value={gamme.nom}>
-                                            {gamme.nom}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
+                    <div className="mb-3">
+                        <label htmlFor="marque" className="form-label">Marque :</label>
+                        <select
+                            id="marque"
+                            className="form-select"
+                            onChange={(e) => handleFilterChange('marque', e.target.value)}
+                        >
+                            <option value="">Sélectionnez une marque</option>
+                            {filterOptions.marques.map((marque) => (
+                                <option key={marque.id} value={marque.nom}>
+                                    {marque.nom}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
-                            <div className="mb-3">
-                                <label htmlFor="carburant" className="form-label">Carburant :</label>
-                                <select
-                                    id="carburant"
-                                    className="form-select"
-                                    onChange={(e) => handleFilterChange('carburant', e.target.value)}
-                                >
-                                    <option value="">Sélectionnez un carburant</option>
-                                    {filterOptions.carburants.map((carburant, index) => (
-                                        <option key={index} value={carburant}>
-                                            {carburant}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
+                    <div className="mb-3">
+                        <label htmlFor="gamme" className="form-label">Gamme :</label>
+                        <select
+                            id="gamme"
+                            className="form-select"
+                            onChange={(e) => handleFilterChange('gamme', e.target.value)}
+                        >
+                            <option value="">Sélectionnez une gamme</option>
+                            {filterOptions.gammes.map((gamme) => (
+                                <option key={gamme.id} value={gamme.nom}>
+                                    {gamme.nom}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
-                            <div className="mb-3">
-                                <label htmlFor="boite_vitesse" className="form-label">Boîte de Vitesse :</label>
-                                <select
-                                    id="boite_vitesse"
-                                    className="form-select"
-                                    onChange={(e) => handleFilterChange('boite_vitesse', e.target.value)}
-                                >
-                                    <option value="">Sélectionnez une boîte de vitesse</option>
-                                    {filterOptions.boiteVitesse.map((option, index) => (
-                                        <option key={index} value={option}>
-                                            {option}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
+                    <div className="mb-3">
+                        <label htmlFor="carburant" className="form-label">Carburant :</label>
+                        <select
+                            id="carburant"
+                            className="form-select"
+                            onChange={(e) => handleFilterChange('carburant', e.target.value)}
+                        >
+                            <option value="">Sélectionnez un carburant</option>
+                            {filterOptions.carburants.map((carburant, index) => (
+                                <option key={index} value={carburant}>
+                                    {carburant}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
-                            <div className="mb-3">
-                                <label htmlFor="priceRange" className="form-label">Plage de Prix (MAD) :</label>
-                                <div className="d-flex align-items-center">
-                                    <input
-                                        type="number"
-                                        className="form-control me-2"
-                                        id="priceMin"
-                                        placeholder="Min"
-                                        value={filters.priceMin}
-                                        onChange={(e) => handleFilterChange('priceMin', e.target.value)}
-                                    />
-                                    <span>à</span>
-                                    <input
-                                        type="number"
-                                        className="form-control ms-2"
-                                        id="priceMax"
-                                        placeholder="Max"
-                                        value={filters.priceMax}
-                                        onChange={(e) => handleFilterChange('priceMax', e.target.value)}
-                                    />
-                                </div>
-                            </div>
-                    
+                    <div className="mb-3">
+                        <label htmlFor="boite_vitesse" className="form-label">Boîte de Vitesse :</label>
+                        <select
+                            id="boite_vitesse"
+                            className="form-select"
+                            onChange={(e) => handleFilterChange('boite_vitesse', e.target.value)}
+                        >
+                            <option value="">Sélectionnez une boîte de vitesse</option>
+                            {filterOptions.boiteVitesse.map((option, index) => (
+                                <option key={index} value={option}>
+                                    {option}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="mb-3">
+                        <label htmlFor="priceRange" className="form-label">Plage de Prix (MAD) :</label>
+                        <div className="d-flex align-items-center">
+                            <input
+                                type="number"
+                                className="form-control me-2"
+                                id="priceMin"
+                                placeholder="Min"
+                                value={filters.priceMin}
+                                onChange={(e) => handleFilterChange('priceMin', e.target.value)}
+                            />
+                            <span>à</span>
+                            <input
+                                type="number"
+                                className="form-control ms-2"
+                                id="priceMax"
+                                placeholder="Max"
+                                value={filters.priceMax}
+                                onChange={(e) => handleFilterChange('priceMax', e.target.value)}
+                            />
+                        </div>
+                    </div>
+
                 </div>
 
                 {/* Main Content */}

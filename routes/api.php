@@ -96,6 +96,7 @@ Route::prefix('places')->name('places')->group(function(){
 Route::prefix('gammes')->name('gammes')->group(function(){
     Route::get('/',[GammeController::class,'index'])->name('index')->middleware('auth:sanctum');
     Route::post('/',[GammeController::class,'store'])->name('store')->middleware('auth:sanctum');
+    Route::put('/{gamme}',[GammeController::class,'update'])->name('update')->middleware('auth:sanctum');
     Route::delete('/{gamme}',[GammeController::class,'destroy'])->name('destroy')->middleware('auth:sanctum');
 });
 

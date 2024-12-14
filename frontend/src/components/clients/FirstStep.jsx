@@ -10,6 +10,7 @@ export default function FirstStep() {
   const [prix,setPrix]  = useState(0);
   const [voiture, setVoiture] = useState(null);
   const [place,setPlace] = useState({});
+  const [places,setPlaces] = useState([]);
   const [options, setOptions] = useState([]);
   const [visibleContent, setVisibleContent] = useState(1);
   const [loading, setLoading] = useState(true); 
@@ -18,6 +19,7 @@ export default function FirstStep() {
   const combinedDebutDateTime = `${date_debut}T${heure_debut}`;
   const dateDebut = new Date(combinedDebutDateTime);
   const navigate = useNavigate();
+  const { user } = useSelector(state => state.user);
 
   const formattedDebutDate = dateDebut.toLocaleString("fr-FR", {
     weekday: "short",  
@@ -45,6 +47,7 @@ export default function FirstStep() {
 
 
   useEffect(() => {
+    
     dispatch(setStep(1));
 
     const getVoiture = async () => {
@@ -80,7 +83,19 @@ export default function FirstStep() {
       }
     }
 
+
+    const getPlaces = async () =>{
+      try {
+        const response = await axiosInstance.get(`/places`);
+        setPlaces(response.data.places);
+        
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
     const fetchData = async () => {
+      await getPlaces();
       await getPlace();
       await getVoiture();
       await getOptions();
@@ -90,6 +105,8 @@ export default function FirstStep() {
     fetchData();
 
   }, [dispatch, voiture_id]);
+
+  console.log(places)
 
   const toggleVisibility = (id) => {
     setVisibleContent((prev) => (prev === id ? null : id));
@@ -117,7 +134,10 @@ export default function FirstStep() {
       if(optionsReservation.length>0){
         dispatch(setResirvationOptions(optionsReservation));
       }
+      
       navigate(RESIRVATION_ClIENT + '/2');
+      
+      
   };
   
 
@@ -178,9 +198,9 @@ export default function FirstStep() {
               <h5 className="card-title text-dark fw-bold mb-3">Reservation Details</h5>
               <p className="card-text">
                 <strong>Prise en charge:</strong> {formattedDebutDate} <br />
-                {lieu_prise} <br />
+                {places.find((place) => place.id == lieu_prise).nom} <br />
                 <strong>Restitution:</strong> {formattedFinDate}<br />
-                {lieu_retour} <br />
+                {places.find((place) => place.id == lieu_retour).nom} <br />
               </p>
             </div>
           </div>
@@ -208,7 +228,7 @@ export default function FirstStep() {
       
       <div className="row mb-4">
         <div className="col-12">
-          <h5 className="card-title text-dark fw-bold mb-3">Additional Options</h5>
+          <h5 className="card-title text-dark fw-bold mb-3">Options supplémentaires</h5>
           <div className="row">
             {options.map((option) => (
               <div className="col-md-4 mb-3" key={option.id}>

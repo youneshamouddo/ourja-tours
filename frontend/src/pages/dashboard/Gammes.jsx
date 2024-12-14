@@ -7,9 +7,12 @@ import { setTitle } from '../../redux/slices/titleSlice';
 
 export default function Gammes() {
   const [gammes, setGammes] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); // For initial data loading
   const [newGammeName, setNewGammeName] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isAdding, setIsAdding] = useState(false); // Loading state for adding
+  const [editingGamme, setEditingGamme] = useState(null); // Holds the gamme being edited
+  const [editName, setEditName] = useState(''); // Holds the updated name for editing
+  const [updatingId, setUpdatingId] = useState(null); // Tracks which gamme is being updated
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -31,32 +34,64 @@ export default function Gammes() {
   const handleAddGamme = async (e) => {
     e.preventDefault();
     if (!newGammeName.trim()) {
-      return; // Prevent submission if input is empty
+      return; 
     }
 
-    setIsSubmitting(true);
+    setIsAdding(true);
     try {
-      // Retrieve CSRF token from cookies
       const csrfToken = Cookies.get('XSRF-TOKEN');
-
-      // Make POST request with CSRF token in headers
       const response = await axiosInstance.post(
         '/gammes',
         { nom: newGammeName },
         {
           headers: {
-            'X-XSRF-TOKEN': csrfToken, // Set CSRF token in request headers
+            'X-XSRF-TOKEN': csrfToken, 
           },
         }
       );
 
-      // Update the list of gammes
       setGammes((prevGammes) => [...prevGammes, response.data.gamme]);
-      setNewGammeName(''); // Clear input field
+      setNewGammeName('');
     } catch (error) {
       console.error('Failed to add gamme:', error);
     } finally {
-      setIsSubmitting(false);
+      setIsAdding(false);
+    }
+  };
+
+  const handleEditGamme = (gamme) => {
+    setEditingGamme(gamme);
+    setEditName(gamme.nom);
+  };
+
+  const handleUpdateGamme = async (e) => {
+    e.preventDefault();
+    if (!editName.trim()) {
+      return;
+    }
+
+    setUpdatingId(editingGamme.id); // Set the ID of the gamme being updated
+    try {
+      const csrfToken = Cookies.get('XSRF-TOKEN');
+      const response = await axiosInstance.put(
+        `/gammes/${editingGamme.id}`,
+        { nom: editName },
+        {
+          headers: {
+            'X-XSRF-TOKEN': csrfToken, 
+          },
+        }
+      );
+
+      setGammes((prevGammes) =>
+        prevGammes.map((g) => (g.id === editingGamme.id ? response.data.gamme : g))
+      );
+      setEditingGamme(null);
+      setEditName('');
+    } catch (error) {
+      console.error('Failed to update gamme:', error);
+    } finally {
+      setUpdatingId(null); // Clear the updating state
     }
   };
 
@@ -75,10 +110,10 @@ export default function Gammes() {
               placeholder="Nom de la gamme"
               value={newGammeName}
               onChange={(e) => setNewGammeName(e.target.value)}
-              disabled={isSubmitting}
+              disabled={isAdding}
             />
-            <button className="btn btn-primary" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Ajout en cours...' : 'Ajouter'}
+            <button className="btn btn-primary" type="submit" disabled={isAdding}>
+              {isAdding ? 'Ajout en cours...' : 'Ajouter'}
             </button>
           </div>
         </form>
@@ -89,7 +124,34 @@ export default function Gammes() {
           <div className="col-md-3 mb-3" key={gamme.id}>
             <div className="card shadow-sm">
               <div className="card-body">
-                <span>{gamme.nom}</span>
+                {editingGamme && editingGamme.id === gamme.id ? (
+                  <form onSubmit={handleUpdateGamme}>
+                    <input
+                      type="text"
+                      className="form-control mb-2"
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                      disabled={updatingId === gamme.id}
+                    />
+                    <button
+                      className="btn btn-success btn-sm"
+                      type="submit"
+                      disabled={updatingId === gamme.id}
+                    >
+                      {updatingId === gamme.id ? 'Mise à jour...' : 'Enregistrer'}
+                    </button>
+                  </form>
+                ) : (
+                  <>
+                    <span>{gamme.nom}</span>
+                    <button
+                      className="btn btn-link btn-sm text-primary float-end"
+                      onClick={() => handleEditGamme(gamme)}
+                    >
+                      Modifier
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>

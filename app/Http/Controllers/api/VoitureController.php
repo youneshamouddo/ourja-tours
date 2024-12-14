@@ -60,6 +60,10 @@ class VoitureController extends Controller
         }
 
         
+        if ($request->filled('priceMax')) {
+            $query->where('prix', '<=', $request->priceMax);
+        }
+        
         if ($request->filled('priceMin')) {
             $query->where('prix', '>=', $request->priceMin);
         }

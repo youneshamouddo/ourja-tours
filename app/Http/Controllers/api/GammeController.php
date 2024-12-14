@@ -42,6 +42,22 @@ class GammeController extends Controller
         ]);
     }
 
+
+    public function update(Request $request,Gamme $gamme){
+        $validatedData = $request->validate([
+            "nom" => "required|string"
+        ]);
+
+        $gamme->fill($validatedData);
+        $gamme->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'La gamme a été modifier avec succès.',
+            'gamme' => $gamme ,
+        ]);
+    }
+
     public function destroy(Gamme $gamme){
         $gamme->delete();
 

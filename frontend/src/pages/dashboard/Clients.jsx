@@ -238,7 +238,7 @@ export default function Clients() {
                         '-'
                       )}
                     </p>
-                    <p><strong>Marocain:</strong> {selectedClient.marocain ? 'Oui' : 'Non'}</p>
+                    <p><strong>Marocain:</strong> {selectedClient.marocain == 'true' ? 'Oui' : 'Non'}</p>
                   </>
                 ) : (
                   <>
